@@ -1,5 +1,5 @@
 /* VOID service worker v5. App shell only. Notes live in localStorage and are never touched here. */
-const CACHE = 'void-shell-v10';
+const CACHE = 'void-shell-v12';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', e => {
@@ -10,6 +10,7 @@ self.addEventListener('install', e => {
     await self.skipWaiting();
   })());
 });
+self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k.startsWith('void-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
