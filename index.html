@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#040406">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1559,6 +1560,85 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
 .vs-url{margin-bottom:0}
 .vs-steps{margin:12px 0 0;padding:0 0 0 18px;font-size:13px;line-height:1.6;color:var(--muted)}
 .vs-steps li+li{margin-top:2px}
+
+/* ============ VOID LIQUID 1.0 - floating nav (phase 1) ============ */
+.bottom-nav{left:12px;transform:none;width:calc(100% - 90px);max-width:400px;padding:6px;border-radius:30px;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),var(--nav-bg);
+  box-shadow:var(--nav-shadow),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.25);
+  transition:transform .35s var(--ease),opacity .25s ease}
+.nav-btn{height:50px;border-radius:24px}
+.nav-indicator{top:6px;left:6px;height:calc(100% - 12px);border-radius:24px}
+.fab-plus{position:fixed;z-index:21;right:12px;bottom:calc(var(--safe-b) + 14px);width:58px;height:58px;border-radius:50%;
+  box-shadow:0 10px 26px -8px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(0,0,0,.18);
+  transition:transform .2s var(--ease),opacity .25s ease}
+.fab-plus:before{display:none}
+.fab-plus:active{transform:scale(.92);border-radius:50%}
+body.editor-open .bottom-nav{transform:translateY(150%)}
+body.editor-open .fab-plus,body.kb-open .fab-plus{transform:translateY(160%);opacity:0;pointer-events:none}
+body.kb-open .bottom-nav{transform:translateY(150%);opacity:0;pointer-events:none}
+
+.vp-hit{touch-action:none}
+.vp-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.vp-hud{position:absolute;left:50%;top:40%;z-index:3;width:min(76%,300px);margin-left:calc(min(76%,300px)/-2);display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05)),rgba(24,22,32,.55);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 40px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);opacity:0;transform:scale(.94);transition:opacity .2s,transform .2s;pointer-events:none}
+.vp-hud.on{opacity:1;transform:none}
+.vp-hi{width:24px;height:24px;flex:none;color:var(--accent,#a78bfa)}.vp-hi svg{width:100%;height:100%}
+.vp-hb{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.vp-hb i{display:block;height:100%;width:100%;transform-origin:left;border-radius:6px;background:linear-gradient(90deg,var(--accent-2,#c4adff),var(--accent,#a78bfa));box-shadow:0 0 12px var(--accent-glow,rgba(139,108,246,.45));transition:transform .06s linear}
+.vp-hud b{min-width:44px;text-align:right;font:700 14px/1 inherit;font-variant-numeric:tabular-nums}
+.vp:after{content:"VOID";position:absolute;right:16px;bottom:calc(var(--safe-b,0px) + 92px);font:800 11px/1 inherit;letter-spacing:.3em;opacity:.16;pointer-events:none}
+.vp-loop[aria-pressed=true]{background:var(--accent-soft,rgba(167,139,250,.2));box-shadow:inset 0 0 0 1.5px var(--accent,#a78bfa);color:#fff}
+/* LIQUID: unified press feedback + offline pill */
+button:active:not(:disabled){transition-duration:.09s}
+
+/* ============ VOID LIQUID 1.0 - glass popups, home, settings polish ============ */
+.scrim{z-index:118;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sheet{z-index:119;border-radius:32px 32px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 38%),var(--sheet);
+  box-shadow:var(--sh-2),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .38s var(--ease),visibility 0s linear .38s}
+.sheet.open{transition:transform .42s var(--ease),visibility 0s}
+.sheet:before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--line-strong);margin:0 auto 14px}
+.vs-card,.guide-card{border-radius:32px 32px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 38%),var(--sheet);box-shadow:var(--sh-2),inset 0 1px 0 rgba(255,255,255,.14)}
+.vs-opt{border-radius:20px;transition:transform .15s var(--ease),background .15s}
+.guide-card.vm{border-radius:28px}
+.toast,.net-pill{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02)),var(--nav-bg);border:1px solid var(--nav-line);box-shadow:var(--nav-shadow),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%)}
+.list-row,.btn,.icon-btn,.qa-btn,.vs-opt,.vm-row{transition:transform .15s var(--ease),background .2s,border-color .2s,color .2s}
+.list-row:active,.vs-opt:active,.vm-row:active{transform:scale(.985)}
+.btn:active,.icon-btn:active,.qa-btn:active{transform:scale(.95)}
+.hero h1{letter-spacing:-.05em}
+.list-row{border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),var(--surface);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+:root[data-theme=light] .sheet,:root[data-theme=light] .vs-card,:root[data-theme=light] .guide-card,:root[data-theme=light] .list-row{background-image:none}
+body{padding-bottom:0}
+@media(prefers-reduced-motion:reduce){.sheet,.vs-opt,.list-row,.btn{transition:none}}
+
+/* ============ VOID LIQUID 1.0 - Home + Settings ============ */
+#homeStats,.create-wrap{display:none!important}
+.home-search{display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:18px 16px 6px;height:52px;padding:0 18px;border-radius:26px;color:var(--muted);font:600 15px var(--font);text-align:left;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015)),var(--surface);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:transform .15s var(--ease)}
+.home-search:active{transform:scale(.98)}.home-search .ic{width:20px;height:20px;color:var(--accent)}
+.home-over{margin:6px 22px 4px;font:700 12px var(--font);letter-spacing:.04em;color:var(--faint)}.home-over:empty{display:none}
+.home-empty{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),var(--surface);border:1px solid var(--glass-line)}
+.home-empty .wm{position:absolute;right:14px;bottom:6px;font:800 44px/1 var(--font);letter-spacing:.2em;font-style:normal;opacity:.05;pointer-events:none}
+.recent-card{border-radius:24px}
+.page-title{letter-spacing:-.05em}
+.group{font:800 11px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:26px 6px 10px}
+.pref-row,.bk-card,.theme-opt{border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),var(--surface);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.seg-mini{border-radius:16px}.seg-mini button{border-radius:13px;transition:background .2s,color .2s,transform .12s}.seg-mini button:active{transform:scale(.94)}
+.row-tile{border-radius:14px}
+:root[data-theme=light] .home-search,:root[data-theme=light] .pref-row,:root[data-theme=light] .bk-card,:root[data-theme=light] .theme-opt,:root[data-theme=light] .home-empty{background-image:none}
+
+/* ============ VOID LIQUID 1.0 - perf + web preview ============ */
+.recent-card,#notesGrid>*,.list-row{content-visibility:auto;contain-intrinsic-size:auto 84px}
+.wp{display:flex;gap:12px;align-items:stretch;margin:10px 16px 0;padding:10px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),var(--surface);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);text-decoration:none;color:inherit}
+.wp[hidden]{display:none}
+.wp-img{width:64px;height:64px;flex:none;border-radius:14px;background:var(--surface-3) center/cover no-repeat}
+.wp-tx{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.wp-tx b{font:700 14px/1.25 var(--font);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wp-tx small{font:500 12px/1.35 var(--font);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wp-tx i{display:flex;align-items:center;gap:6px;font:600 11px var(--font);font-style:normal;color:var(--faint)}
+.wp-tx i img{width:14px;height:14px;border-radius:4px}
+.wp-rf{align-self:center;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:var(--accent-soft)}
+.wp-rf:active{transform:scale(.9)}.wp-rf.spin .ic{animation:ptrSpin .8s linear infinite}
 </style>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
@@ -1634,6 +1714,8 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
       <p>Write it down and keep it close. Everything stays on your device.</p>
     </div>
 
+    <button type="button" class="home-search" id="homeSearchPill" aria-label="Search notes"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Search your notes</span></button>
+    <p class="home-over" id="homeOver"></p>
     <div class="stats" id="homeStats">
       <div class="stat" data-cat="ideas">
         <span class="stat-num" id="statNotes">0</span>
@@ -1658,6 +1740,7 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
 
     <div class="qa" id="qaRow">
       <button type="button" class="qa-btn" id="qcBtn"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>Quick capture</button>
+      <button type="button" class="qa-btn" id="foldersQuick"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Folders</button>
     </div>
     <div class="recent-wrap" id="pinWrap" hidden><div class="recent-head"><h2>Quick access</h2></div><div class="qchips" id="pinList"></div></div>
     <div class="recent-wrap" id="recentWrap" hidden>
@@ -1667,7 +1750,7 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
       </div>
       <div class="recent-list"><button class="recent-card" id="recentCard"></button><div class="recent-list" id="recentMore"></div></div>
     </div>
-    <div class="home-empty" id="homeEmpty" hidden><b>Your first note starts here</b><span>Tap New note above, or use Quick capture for a fast thought.</span></div>
+    <div class="home-empty" id="homeEmpty" hidden><i class="wm" aria-hidden="true">VOID</i><b>Your first note starts here</b><span>Tap the + button to start writing, or use Quick capture for a fast thought.</span></div>
   </section>
 
   <!-- ============ NOTES (overlay) ============ -->
@@ -1684,6 +1767,7 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
         <button type="button" class="text-btn" id="searchCancel">Cancel</button>
       </div>
       <div class="head-right">
+        <button type="button" class="icon-btn" id="notesFoldersBtn" aria-label="Folders"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></button>
         <button class="icon-btn" id="sortBtn" aria-label="Sort">
           <svg class="ic" aria-hidden="true"><use href="#i-sort"/></svg>
         </button>
@@ -1771,9 +1855,9 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
             <button class="list-row" id="shareAppBtn"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span class="row-body"><b>Share VOID</b><small>Send the website link to a friend</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
 
       <h3 class="group">About VOID</h3>
-      <button class="list-row" id="wnRow" hidden><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span><span class="row-body"><b>What’s new in 0.9</b><small id="wnSub">Writing, selecting and video</small></span></button>
+      <button class="list-row" id="wnRow" hidden><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span><span class="row-body"><b>What’s new in 1.0</b><small id="wnSub">Writing, selecting and video</small></span></button>
       <button class="list-row" id="tipsRow"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b>Feature tips</b><small>Replay a short walkthrough</small></span></button>
-      <div class="list-row static"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b>VOID Mobile · 0.9</b><small>Offline-first notepad. Notes stay on this device.</small></span></div>
+      <div class="list-row static"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b>VOID LIQUID 1.0</b><small>Offline-first notepad. Notes stay on this device.</small></span></div>
     </div>
   </section>
 
@@ -1894,10 +1978,9 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
     <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
     <button class="nav-btn active" data-nav="home" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><small>Home</small></button>
     <button class="nav-btn" data-nav="notes"><svg class="ic" aria-hidden="true"><use href="#i-library"/></svg><small>Notes</small></button>
-    <button class="add-btn" id="navCreateBtn" aria-label="Create note"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
-    <button class="nav-btn" data-nav="folders"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><small>Folders</small></button>
     <button class="nav-btn" data-nav="settings"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg><small>Settings</small></button>
   </nav>
+  <button class="add-btn fab-plus" id="navCreateBtn" aria-label="New note"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
 
   <!-- ============ ACTION MENU ============ -->
   <div class="action-menu" id="actionMenu" role="dialog" aria-modal="true" aria-hidden="true">
@@ -1936,12 +2019,9 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
 
   <!-- ============ PULL TO REFRESH ============ -->
   <div class="wn" id="wn" role="dialog" aria-modal="true" aria-labelledby="wnT" aria-hidden="true"><div class="wn-card">
-  <img class="wn-logo" src="icon-192.png" alt="" width="72" height="72"><small class="wn-k">VOID Mobile · 0.9</small><h2 id="wnT">Write on, right where you left off</h2>
+  <img class="wn-logo" src="icon-192.png" alt="" width="72" height="72"><small class="wn-k">VOID LIQUID 1.0</small><h2 id="wnT">Welcome to VOID LIQUID</h2>
   <div class="wn-count" role="timer" aria-live="off"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.2V12l3.2 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>This notice goes away in</span><b id="wnTime">24:00:00</b></div>
-  <ul><li style="--i:0"><svg class="ic"><use href="#i-pencil"/></svg><span><b>iPhone-style writing page</b>A clean page, a toolbar that sits on top of the keyboard, and a Done button.</span></li>
-  <li style="--i:1"><svg class="ic"><use href="#i-check"/></svg><span><b>Select and delete, fixed</b>Touch and hold a note to select. Select all, deselect, pin or delete. Recently deleted works the same way.</span></li>
-  <li style="--i:2"><svg class="ic"><use href="#i-restore"/></svg><span><b>Picks up where you left off</b>VOID reopens the screen or note you were on, and your back button goes back one step.</span></li>
-  <li style="--i:3"><svg class="ic"><use href="#i-spark"/></svg><span><b>Built-in video player</b>Double-tap to skip, change speed, scrub, picture-in-picture. No more browser controls.</span></li></ul>
+  <ul><li style="--i:0"><svg class="ic"><use href="#i-spark"/></svg><span><b>Liquid Glass design</b>A floating glass navigation capsule, a separate + button and calmer sheets and popups.</span></li><li style="--i:1"><svg class="ic"><use href="#i-spark"/></svg><span><b>New video player controls</b>Swipe for brightness, volume and seeking, with liquid sliders and rotation controls.</span></li><li style="--i:2"><svg class="ic"><use href="#i-link"/></svg><span><b>Web Preview</b>Pasted links show a saved preview card that works offline.</span></li><li style="--i:3"><svg class="ic"><use href="#i-share"/></svg><span><b>Web Capture</b>Share a page from your browser to VOID to save it as a note.</span></li></ul>
   <button type="button" class="btn primary" id="wnGo">Continue</button><span class="wn-mark">VOID</span></div></div>
 
   <div class="ptr" id="ptr" data-state="pull" aria-hidden="true">
@@ -2189,10 +2269,9 @@ function anyTabOpen() { return TABS.find(t => $('#' + t).classList.contains('ope
 function syncNav() {
   const open = anyTabOpen();
   document.body.classList.toggle('tab-open', !!open);
-  const cur = open === 'notesScreen' ? 'notes'
-           : open === 'foldersScreen' ? 'folders'
+  const cur = (open === 'notesScreen' || open === 'foldersScreen') ? 'notes'
            : (open === 'settingsScreen' || open === 'privacyScreen') ? 'settings'
-           : open === 'deletedScreen' ? 'notes'
+           : open === 'deletedScreen' ? 'settings'
            : 'home';
   $$('.nav-btn').forEach(b => {
     const on = b.dataset.nav === cur;
@@ -2921,6 +3000,9 @@ $('#navCreateBtn').onclick = () => openEditor(null, null);
 $('#homeCreateBtn').onclick = () => openEditor(null, null);
 $('#homeSettingsBtn').onclick = () => openScreen('settingsScreen');
 $('#openNotesBtn').onclick = () => openLibrary();
+const goFolders = () => { renderFolders(); openScreen('foldersScreen'); };
+$('#foldersQuick').onclick = goFolders;
+$('#notesFoldersBtn').onclick = goFolders;
 
 // Screen close buttons
 $$('[data-close]').forEach(b => {
@@ -3709,6 +3791,14 @@ function refreshFromStorage() {
     if ($('#onboard').classList.contains('open')) return;
     if (id) openById(id);
     else if (a === 'new') openEditor(null, null);
+    else if (a === 'share') {
+      const t = (q.get('title') || '').trim(), x = (q.get('text') || '').trim(), u = (q.get('url') || (x.match(/https?:\/\/\S+/) || [''])[0]).trim();
+      const rest = x.replace(u, '').trim(), now = Date.now();
+      const body = [u, rest && rest !== t ? rest : '', 'Saved ' + new Date(now).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })].filter(Boolean).join('\n\n');
+      const n = ensureNoteFields({ id: uid(), title: (t || u || 'Web capture').slice(0, 120), body, tags: [], created: now, updated: now });
+      notes.unshift(n);
+      if (!persistNotes()) { notes.shift(); toast("Couldn't save the shared page.", 'warn'); } else { freshId = n.id; refresh(); openById(n.id); if (u && window.__wpFetch) window.__wpFetch(u); }
+    }
     else if (a === 'notes') openLibrary();
     else if (a === 'search') { openLibrary(); setTimeout(() => $('#searchBtn').click(), 350); }
   }
@@ -3822,7 +3912,7 @@ function refreshFromStorage() {
   paintPrefs();
 
   /* What's New: shown once per release, entry in Settings for 24h */
-  const WK = 'void.whatsnew.v1', REL = '0.9', DAY = 864e5, wn = $('#wn');
+  const WK = 'void.whatsnew.v1', REL = '1.0', DAY = 864e5, wn = $('#wn');
   let rec = null; try { rec = JSON.parse(localStorage.getItem(WK)); } catch {}
   const saveRec = () => { try { localStorage.setItem(WK, JSON.stringify(rec)); } catch {} };
   const left = () => (rec && rec.id === REL && rec.at) ? rec.at + DAY - Date.now() : 0;
@@ -4161,15 +4251,43 @@ syncNav();
       if (now - lastTap < 300) { clearTimeout(tapT); lastTap = 0; if (x < .33) nudge(-10); else if (x > .67) nudge(10); else toggle(); showUi(); }
       else { lastTap = now; tapT = setTimeout(() => { if (root.classList.contains('show') && !v.paused) root.classList.remove('show'); else showUi(); }, 230); }
     });
-    /* swipe down to close */
-    hit.addEventListener('pointerdown', e => { g = { x: e.clientX, y: e.clientY, dy: 0, on: false }; });
+    /* VOID LIQUID gestures: left = brightness, right = volume, horizontal = seek, centre swipe down = close */
+    const dim = document.createElement('div'); dim.className = 'vp-dim'; v.after(dim);
+    const hud = document.createElement('div'); hud.className = 'vp-hud'; hud.hidden = true;
+    hud.innerHTML = '<span class="vp-hi"></span><span class="vp-hb"><i></i></span><b></b>'; root.appendChild(hud);
+    const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>';
+    const SKP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    let br = 1, hudT = 0; const cl = (n, a, b) => Math.max(a, Math.min(b, n));
+    const showHud = (kind, p, label) => {
+      hud.hidden = false; hud.dataset.k = kind; hud.querySelector('.vp-hi').innerHTML = kind === 'bri' ? SUN : kind === 'vol' ? SPK : SKP;
+      hud.querySelector('i').style.transform = 'scaleX(' + cl(p, 0, 1) + ')'; hud.querySelector('b').textContent = label;
+      requestAnimationFrame(() => hud.classList.add('on')); clearTimeout(hudT);
+    };
+    const hideHud = () => { clearTimeout(hudT); hudT = setTimeout(() => { hud.classList.remove('on'); setTimeout(() => { if (!hud.classList.contains('on')) hud.hidden = true; }, 220); }, 700); };
+    hit.addEventListener('pointerdown', e => { const r = hit.getBoundingClientRect(), x = (e.clientX - r.left) / r.width; g = { x: e.clientX, y: e.clientY, dy: 0, on: false, mode: '', zone: x < .33 ? 'l' : x > .67 ? 'r' : 'c', b0: br, v0: v.volume, t0: v.currentTime, h: r.height, w: r.width }; });
     hit.addEventListener('pointermove', e => {
       if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
-      if (!g.on && dy > 14 && dy > Math.abs(dx) * 1.5) { g.on = true; root.style.transition = 'none'; try { hit.setPointerCapture(e.pointerId); } catch {} }
-      if (g.on) { g.dy = dy; root.style.transform = `translateY(${Math.max(0, dy)}px)`; root.style.opacity = String(Math.max(.3, 1 - dy / 520)); }
+      if (!g.mode && (Math.abs(dx) > 12 || Math.abs(dy) > 12)) {
+        g.mode = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'seek' : g.zone === 'l' ? 'bri' : g.zone === 'r' ? 'vol' : dy > 0 ? 'close' : 'none';
+        if (g.mode !== 'none') { g.on = true; try { hit.setPointerCapture(e.pointerId); } catch {} }
+        if (g.mode === 'close') root.style.transition = 'none';
+      }
+      if (!g.on) return;
+      if (g.mode === 'close') { g.dy = dy; root.style.transform = `translateY(${Math.max(0, dy)}px)`; root.style.opacity = String(Math.max(.3, 1 - dy / 520)); }
+      else if (g.mode === 'bri') { br = cl(g.b0 - dy / (g.h * .6), .15, 1); dim.style.opacity = String(1 - br); showHud('bri', (br - .15) / .85, Math.round(br * 100) + '%'); }
+      else if (g.mode === 'vol') { v.muted = false; v.volume = cl(g.v0 - dy / (g.h * .6), 0, 1); showHud('vol', v.volume, Math.round(v.volume * 100) + '%'); }
+      else if (g.mode === 'seek' && isFinite(v.duration)) { const span = Math.min(v.duration, 180), t = cl(g.t0 + dx / g.w * span, 0, v.duration); v.currentTime = t; showHud('seek', t / v.duration, tm(t)); }
     });
-    const gEnd = () => { if (!g) return; const d = g; g = null; if (!d.on) return; sup = Date.now() + 400; root.style.transition = ''; if (d.dy > 130) close(); else { root.style.transform = ''; root.style.opacity = ''; } };
+    const gEnd = () => { if (!g) return; const d = g; g = null; if (!d.on) return; sup = Date.now() + 400; if (d.mode === 'close') { root.style.transition = ''; if (d.dy > 130) close(); else { root.style.transform = ''; root.style.opacity = ''; } } else hideHud(); };
     hit.addEventListener('pointerup', gEnd); hit.addEventListener('pointercancel', gEnd);
+    /* orientation: Auto / Landscape / Portrait, only where the browser allows a lock */
+    const so = screen.orientation; if (so && so.lock) {
+      const ob = document.createElement('button'); ob.type = 'button'; ob.className = 'vp-rate'; ob.textContent = 'Auto'; ob.setAttribute('aria-label', 'Screen orientation');
+      const modes = [['Auto', null], ['Land', 'landscape'], ['Port', 'portrait']]; let oi = 0;
+      ob.onclick = async () => { oi = (oi + 1) % 3; const m = modes[oi]; try { if (!m[1]) so.unlock(); else { if (!document.fullscreenElement && root.requestFullscreen) await root.requestFullscreen().catch(() => {}); await so.lock(m[1]); } ob.textContent = m[0]; } catch { oi = 0; ob.textContent = 'Auto'; try { so.unlock(); } catch {} toast('Rotation lock isn’t available here'); } showUi(); };
+      rateB.after(ob);
+    }
 
     root.addEventListener('click', e => {
       const rb = e.target.closest('[data-r]'); if (rb) { v.playbackRate = +rb.dataset.r; closePop(); showUi(); return; }
@@ -4763,5 +4881,40 @@ syncNav();
 })();
 
 </script>
+<script>(function(){var v=window.visualViewport;if(!v)return;v.addEventListener('resize',function(){document.body.classList.toggle('kb-open',v.height<innerHeight*.75)},{passive:true})})()</script>
+<script>(function(){var o=new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;var l=n.tagName==='IMG'?[n]:n.querySelectorAll?n.querySelectorAll('img'):[];for(var i=0;i<l.length;i++){var im=l[i];if(im.closest&&im.closest('.vp,.splash,#onboard'))continue;im.decoding='async';if(!im.loading)im.loading='lazy'}})})});o.observe(document.body,{childList:true,subtree:true})})()</script>
+<script>(function(){var $=function(s){return document.querySelector(s)},p=$('#homeSearchPill'),b=$('#homeSearchBtn');if(p&&b)p.onclick=function(){b.click()};
+function ov(){var n=+($('#statNotes')||{}).textContent||0,f=+($('#statFav')||{}).textContent||0,o=$('#homeOver');if(o)o.textContent=n?n+(n===1?' note':' notes')+(f?' · '+f+(f===1?' folder':' folders'):''):''}
+var s=$('#statNotes');if(s){ov();new MutationObserver(ov).observe(s,{childList:true,characterData:true,subtree:true});var q=$('#statFav');q&&new MutationObserver(ov).observe(q,{childList:true,characterData:true,subtree:true})}})()</script>
+<script>(function(){
+var K='void.previews.v1',$=function(s){return document.querySelector(s)},body=$('#noteBody'),scr=$('#editorScreen');if(!body)return;
+var store=function(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},save=function(m){try{localStorage.setItem(K,JSON.stringify(m));return true}catch(e){return false}};
+var firstUrl=function(t){var m=(t||'').match(/https?:\/\/[^\s<>"')]+/i);return m?m[0].replace(/[.,;!?]+$/,''):''};
+var host=function(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+var meta=function(d,n){var e=d.querySelector('meta[property="'+n+'"],meta[name="'+n+'"]');return e&&e.getAttribute('content')||''};
+var abs=function(u,b){try{return new URL(u,b).href}catch(e){return''}};
+var toData=function(u){return fetch(u,{mode:'cors'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(b.size>180000||b.type.indexOf('image/')!==0)throw 0;return new Promise(function(ok,no){var f=new FileReader();f.onload=function(){ok(f.result)};f.onerror=no;f.readAsDataURL(b)})})};
+function fetchPreview(url,force){
+  var m=store();if(m[url]&&!force)return Promise.resolve(m[url]);
+  if(!navigator.onLine)return Promise.resolve(m[url]||null);
+  var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},7000),o;
+  return fetch(url,{mode:'cors',signal:ac.signal}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var d=new DOMParser().parseFromString(t,'text/html'),ic=d.querySelector('link[rel~="icon"]'),im=meta(d,'og:image')||meta(d,'twitter:image');
+    o={t:(meta(d,'og:title')||(d.title||'')).trim().slice(0,160),d:(meta(d,'og:description')||meta(d,'description')).trim().slice(0,240),f:ic?abs(ic.getAttribute('href'),url):abs('/favicon.ico',url),ts:Date.now()};
+    return im?toData(abs(im,url)).then(function(x){o.i=x},function(){}):0}).catch(function(){o=m[url]||{t:'',d:'',f:abs('/favicon.ico',url),ts:Date.now(),blocked:1}}).then(function(){
+    clearTimeout(tm);var n=store();n[url]=o;save(n);return o})}
+window.__wpFetch=function(u){return fetchPreview(u).then(function(){paint()})};
+var card=document.createElement('a');card.className='wp';card.hidden=true;card.target='_blank';card.rel='noopener noreferrer';body.after(card);
+var cur='';
+function paint(){var u=firstUrl(body.value);cur=u;if(!u){card.hidden=true;return}var p=store()[u]||{t:'',d:'',f:'',ts:0};
+  card.hidden=false;card.href=u;
+  card.innerHTML=(p.i?'<span class="wp-img" style="background-image:url('+p.i+')"></span>':'')+'<span class="wp-tx"><b></b><small></small><i><img alt="" width="14" height="14" hidden><span></span></i></span><button type="button" class="wp-rf" aria-label="Refresh preview"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg></button>';
+  card.querySelector('b').textContent=p.t||host(u);card.querySelector('small').textContent=p.d||(p.blocked?'Preview not available for this site.':'');card.querySelector('i span').textContent=host(u);
+  var fi=card.querySelector('i img');if(p.f){fi.src=p.f;fi.hidden=false;fi.onerror=function(){fi.hidden=true}}
+  card.querySelector('.wp-rf').onclick=function(e){e.preventDefault();e.stopPropagation();if(!navigator.onLine){return}var b=this;b.classList.add('spin');fetchPreview(u,true).then(function(){b.classList.remove('spin');paint()})};
+  if(!store()[u]&&navigator.onLine)fetchPreview(u).then(function(){if(cur===u)paint()})}
+var t;body.addEventListener('input',function(){clearTimeout(t);t=setTimeout(paint,500)});
+new MutationObserver(function(){if(scr.classList.contains('open'))setTimeout(paint,120)}).observe(scr,{attributes:true,attributeFilter:['class']});
+})()</script>
 </body>
 </html>
