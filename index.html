@@ -1423,7 +1423,7 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
 
 /* ===== v0.9.2: one icon family, compact player, sharing sheet polish ===== */
 /* every symbol is an outline glyph: same grid, same rounded stroke (set here once; chevrons/check override via --sw) */
-#i-bell,#i-bolt,#i-cal,#i-logo,#i-home,#i-library,#i-note,#i-folder,#i-settings,#i-search,#i-plus,#i-back,#i-chev,#i-chevd,#i-pin,#i-pin-o,#i-check,#i-x,#i-trash,#i-pencil,#i-sort,#i-focus,#i-restore,#i-download,#i-upload,#i-share,#i-text,#i-pdf,#i-info,#i-person,#i-spark,#i-moon,#i-sun,#i-link,#i-checklist,#i-shield,#i-device,#i-block{fill:none;stroke:currentColor;stroke-width:var(--sw,2.4);stroke-linecap:round;stroke-linejoin:round}
+#i-bell,#i-bolt,#i-cal,#i-logo,#i-home,#i-library,#i-note,#i-notes,#i-folder,#i-settings,#i-search,#i-plus,#i-back,#i-chev,#i-chevd,#i-pin,#i-pin-o,#i-check,#i-x,#i-trash,#i-pencil,#i-sort,#i-focus,#i-restore,#i-download,#i-upload,#i-share,#i-text,#i-pdf,#i-info,#i-person,#i-spark,#i-moon,#i-sun,#i-link,#i-checklist,#i-shield,#i-device,#i-block{fill:none;stroke:currentColor;stroke-width:var(--sw,2.4);stroke-linecap:round;stroke-linejoin:round}
 .nav-btn .ic{--sw:2.3}.nav-btn.active .ic{--sw:2.6}
 .icon-btn .ic,.ed-more .ic,.ed-share .ic{--sw:2.3}
 .list-row .row-tile .ic{--sw:2.2}
@@ -1739,6 +1739,60 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
 @keyframes ptrWobble{0%,100%{transform:scale(1,1)}25%{transform:scale(1.07,.94)}50%{transform:scale(.95,1.06)}75%{transform:scale(1.04,.97)}}
 @keyframes ptrRipple{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
 @media(prefers-reduced-motion:reduce){.ptr[data-state] .ptr-orb,.ptr[data-state] .ptr-ripple,.ptr[data-state=loading] .ptr-arcwrap{animation:none}.ptr[data-state=loading] .ptr-arcwrap{opacity:1}.ptr.settle .ptr-ico,.ptr.settle .ptr-label{transition:none}}
+
+/* ============ v1.1 refinements ============ */
+:root{--cap-h:62px;--nav-h:96px}
+.bottom-nav{left:14px;right:auto;margin-inline:0;width:min(calc(100% - var(--cap-h) - 38px),330px);max-width:none;gap:4px;padding:4px;justify-content:stretch;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),rgba(20,18,30,.82)}
+:root[data-theme=light] .bottom-nav{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.78)),rgba(255,255,255,.7)}
+.nav-btn{flex:1 1 0;min-width:0;padding:0 4px;flex-direction:column;gap:3px;color:var(--muted)}
+:root[data-theme=light] .nav-btn{color:#5a5046}
+.nav-btn .ic{width:25px;height:25px;--sw:2.3}
+.nav-btn small,.nav-btn.active small{display:block;font-size:11px;font-weight:800;letter-spacing:0;line-height:1}
+:root .nav-btn.active{color:var(--accent-ink)}.nav-btn.active .ic{--sw:2.6}
+.fab-plus .ic{width:26px;height:26px;--sw:3}
+@media(max-width:340px){:root{--cap-h:56px}.nav-btn{padding:0 2px}}
+/* sheet buttons: large, easy touch targets */
+.sheet-actions{gap:12px;margin-top:4px}
+.sheet-actions .btn{height:56px;min-height:56px;padding:0 20px;border-radius:18px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+#sheetCancel{background:var(--surface-3);border:1px solid var(--line-strong);color:var(--text)}
+.sheet-input{height:54px;font-size:17px!important;font-weight:600;border-radius:16px}
+.vm-btns .btn{height:54px;font-size:15px;font-weight:800}
+/* toast + offline pill: opaque surfaces so text always reads in both themes */
+:root .toast{background:var(--toast-bg);color:var(--toast-text);border:1px solid var(--line-strong);backdrop-filter:none;-webkit-backdrop-filter:none;font-size:13.5px;font-weight:700;line-height:1.35;box-shadow:var(--sh-2)}
+:root[data-theme=dark] .net-pill{background:#1c1a2a;color:#f2f0fa;border-color:rgba(255,255,255,.2)}
+:root[data-theme=light] .net-pill{background:#fffdf8;color:#2a241e;border-color:rgba(60,45,30,.22)}
+:root .net-pill{font-size:13px;font-weight:700;padding:9px 16px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--sh-2)}
+:root[data-theme=dark] .net-pill.off{color:#ffb3c6}:root[data-theme=light] .net-pill.off{color:#a8284e}
+.ptr-label{color:var(--text);background:var(--sheet)}
+/* ============ Storage vault ============ */
+.vault{margin:8px 0 16px;padding:22px 18px 18px;border-radius:30px;color:var(--text);border:1.5px solid var(--accent-line);
+  background:radial-gradient(120% 80% at 0% 0%,var(--accent-soft),transparent 60%),var(--bg-2);box-shadow:0 22px 44px -24px var(--accent-glow),inset 0 1px 0 var(--hl)}
+.vt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--muted)}
+.vt-badge{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:800;border:1px solid var(--line-strong);color:var(--text);background:var(--surface-3)}
+.vt-badge.ok{color:var(--success);border-color:currentColor}.vt-badge .ic{width:15px;height:15px}
+.vt-fig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0}
+.vt-fig b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.vt-fig span{font-size:13.5px;font-weight:600;color:var(--muted)}
+.vt-strip{display:flex;gap:3px;height:20px;border-radius:10px;overflow:hidden;background:var(--line-strong)}
+.vt-strip i{display:block;min-width:5px;border-radius:4px;transition:flex .5s var(--ease)}
+.vt-leg{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.vt-leg li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;min-width:0}
+.vt-leg li i{flex:none;width:10px;height:10px;border-radius:50%}
+.vt-leg li span{margin-left:auto;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vt-cap{height:6px;border-radius:6px;background:var(--line-strong);margin:18px 0 8px;overflow:hidden}
+.vt-cap i{display:block;height:100%;width:1%;border-radius:6px;background:var(--grad);transition:width .5s var(--ease)}
+.vt-note{margin:0 0 4px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.vt-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.vt-acts .btn{height:52px;border-radius:16px;font-size:14px;font-weight:800;color:var(--text)}
+.vt-acts .btn.primary{grid-column:1/-1;color:var(--accent-ink);height:56px;font-size:15px}
+.vt-acts .btn{padding:0 10px;white-space:nowrap;gap:7px}.vt-acts .btn:disabled{opacity:.5}
+.vt-h{margin:20px 0 8px;font-size:13px;font-weight:800;color:var(--muted)}
+.vt-big{display:flex;flex-direction:column;gap:8px}
+.vt-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;border-radius:14px;text-align:left;font-size:14px;font-weight:700;color:var(--text);background:var(--surface-3);border:1px solid var(--line)}
+.vt-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.vt-row span{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
+.vault .bk-status{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--muted)}.vault .bk-status.err{color:var(--danger)}
 </style>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
@@ -1750,6 +1804,7 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.6 12 3.4l8.5 7.2V19a2 2 0 0 1-2 2H15v-5.6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1V21H5.5a2 2 0 0 1-2-2z"/></symbol>
 <symbol id="i-library" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="3.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M6.5 3h7.6L19 7.9v11.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3zM14 3.3V8h4.7M8.5 12.5h7M8.5 16h4.5"/></symbol>
+<symbol id="i-notes" viewBox="0 0 24 24"><path d="M9.2 3h6.3l4.5 4.4V17a3 3 0 0 1-3 3H9.2a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M15.3 3.3v3.4a1 1 0 0 0 1 1H20M9.8 12.2h6.6M9.8 15.8h4M3.6 8.2v9.3a3.4 3.4 0 0 0 2.4 3.2"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.2A2.7 2.7 0 0 1 6.2 4.5h3.2c.5 0 .9.2 1.2.5l1.4 1.5h5.8a2.7 2.7 0 0 1 2.7 2.7v8.1a2.7 2.7 0 0 1-2.7 2.7H6.2a2.7 2.7 0 0 1-2.7-2.7z"/></symbol>
 <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.9 4.9"/></symbol>
@@ -1829,7 +1884,7 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
         <button type="button" class="text-btn" id="searchCancel">Cancel</button>
       </div>
       <div class="head-right">
-        <button type="button" class="icon-btn" id="notesFoldersBtn" aria-label="Folders"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></button>
+        <button type="button" class="icon-btn" id="notesFoldersBtn" aria-label="Folders"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg></button>
         <button class="icon-btn" id="sortBtn" aria-label="Sort">
           <svg class="ic" aria-hidden="true"><use href="#i-sort"/></svg>
         </button>
@@ -1896,17 +1951,25 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
       </div></div><h3 class="group">Notes preferences</h3>
       <div class="sg">
       <div class="pref-row"><span>Sort notes by</span><div class="seg-mini" id="prefSort"><button type="button" data-sort="updated">Edited</button><button type="button" data-sort="created">Created</button><button type="button" data-sort="alpha">A–Z</button></div></div>
-      <div class="pref-row"><span>New note category</span><div class="seg-mini" id="prefCat"><button type="button" data-dc="">None</button><button type="button" data-dc="personal">Personal</button><button type="button" data-dc="ideas">Ideas</button><button type="button" data-dc="work">Projects</button></div></div></div><h3 class="group">Storage &amp; Local Backup</h3>
-      <div class="sg">
-      <div class="bk-card" id="bkCard">
-        <div class="bk-top"><span class="bk-ico"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><div><b>On this device</b><small>VOID stores notes in this browser only. Figures below cover VOID’s own data, not your phone’s storage.</small></div></div>
-        <div class="bk-stats"><div><b id="bkNotes">0</b><small>Notes</small></div><div><b id="bkPinned">0</b><small>Pinned</small></div><div><b id="bkFolders">0</b><small>Folders</small></div><div><b id="bkDeleted">0</b><small>Deleted</small></div></div>
-        <div class="bk-meta"><span id="bkUsage">Measuring…</span></div>
-        <div class="bk-bar" aria-hidden="true"><i id="bkFill"></i></div>
+      <div class="pref-row"><span>New note category</span><div class="seg-mini" id="prefCat"><button type="button" data-dc="">None</button><button type="button" data-dc="personal">Personal</button><button type="button" data-dc="ideas">Ideas</button><button type="button" data-dc="work">Projects</button></div></div></div><h3 class="group">Storage &amp; Backup</h3>
+      <div class="vault" id="vault">
+        <div class="vt-top"><span>On this device</span><span class="vt-badge" id="vtBadge">Checking…</span></div>
+        <div class="vt-fig"><b id="vtUsed">0 KB</b><span id="vtOf">Measuring…</span></div>
+        <div class="vt-strip" id="vtStrip" role="img" aria-label="Storage breakdown"></div>
+        <ul class="vt-leg" id="vtLeg"></ul>
+        <div class="vt-cap" aria-hidden="true"><i id="bkFill"></i></div>
+        <p class="vt-note" id="vtCap"></p>
+        <div class="vt-acts">
+          <button class="btn primary" id="vtOptimize" type="button"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>Optimize storage</button>
+          <button class="btn" id="clearDeletedBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Clear deleted</button>
+          <button class="btn" id="vtExport" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Back up</button>
+          <button class="btn" id="vtImport" type="button" style="grid-column:1/-1"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Restore from backup</button>
+        </div>
+        <input type="file" id="vtFile" accept="application/json,.json" hidden>
         <p class="bk-status" id="bkStatus" role="status"></p>
-        <small id="bkLarge"></small><small id="bkMedia"></small>
-        <button class="btn" id="clearDeletedBtn" type="button">Clear deleted notes…</button>
+        <p class="vt-h" id="vtBigH" hidden>Biggest items</p><div class="vt-big" id="vtBig"></div>
       </div>
+      <div class="sg">
             <button class="list-row" id="settingsDeletedBtn"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></span><span class="row-body"><b>Recently deleted</b><small>Restore or remove for good</small></span></button></div><h3 class="group">Privacy</h3>
       <div class="sg">
             <button class="list-row" id="privacyBtn"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="row-body"><b>Privacy</b><small>How VOID treats your notes</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
@@ -1935,10 +1998,10 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
         <h2>Your notes belong to you.</h2>
         <p>VOID is designed as your personal writing space. Your notes are used to provide the features of the app, such as writing, editing, searching and organizing your content.</p>
         <p>VOID does not use your private notes for advertising or sell your note content to advertisers.</p>
-        <p>Your notes remain under your control. You can export your data using Backup &amp; Restore.</p>
+        <p>Your notes remain under your control. Back them up or restore them any time from Settings, in Storage &amp; Backup.</p>
       </div>
       <p class="group pv-in" style="--d:3">How storage works</p>
-      <div class="pv-row pv-in" style="--d:4"><span class="row-tile" data-cat="ideas"><svg class="ic" aria-hidden="true"><use href="#i-device"/></svg></span><div><b>Saved on this device</b><small>Notes are stored in this browser's local storage on your device. They are not automatically backed up online.</small></div></div>
+      <div class="pv-row pv-in" style="--d:4"><span class="row-tile" data-cat="ideas"><svg class="ic" aria-hidden="true"><use href="#i-device"/></svg></span><div><b>Saved on this device</b><small>Notes are stored in this browser's on-device database (IndexedDB) with a local backup copy. They are not automatically backed up online.</small></div></div>
       <div class="pv-row pv-in" style="--d:5"><span class="row-tile" data-cat="personal"><svg class="ic" aria-hidden="true"><use href="#i-block"/></svg></span><div><b>Not used for ads</b><small>Your note content isn't used for advertising or sold to advertisers.</small></div></div>
     </div>
   </section>
@@ -2035,7 +2098,7 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
   <nav class="bottom-nav" aria-label="Main">
     <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
     <button class="nav-btn active" data-nav="home" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><small>Home</small></button>
-    <button class="nav-btn" data-nav="folders"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><small>Folders</small></button>
+    <button class="nav-btn" data-nav="folders"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg><small>Folders</small></button>
     <button class="nav-btn" data-nav="settings"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg><small>Settings</small></button>
   </nav>
   <button class="add-btn fab-plus" id="navCreateBtn" aria-label="New note"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
@@ -2196,20 +2259,20 @@ function ensureNoteFields(n) {
 
 function loadNotes() {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = VDB.read(KEY);
     const parsed = JSON.parse(raw || '[]');
     notes = Array.isArray(parsed) ? parsed.filter(n => n && typeof n === 'object' && typeof n.id === 'string').map(ensureNoteFields) : [];
   } catch { notes = []; }
 }
 function loadDeleted() {
   try {
-    const parsed = JSON.parse(localStorage.getItem(DELETED_KEY) || '[]');
+    const parsed = JSON.parse(VDB.read(DELETED_KEY) || '[]');
     deleted = Array.isArray(parsed) ? parsed.filter(n => n && typeof n === 'object' && typeof n.id === 'string').map(ensureNoteFields) : [];
   } catch { deleted = []; }
 }
 function loadFolders() {
   try {
-    const parsed = JSON.parse(localStorage.getItem(FOLDERS_KEY) || '[]');
+    const parsed = JSON.parse(VDB.read(FOLDERS_KEY) || '[]');
     folders = Array.isArray(parsed) ? parsed.filter(f => typeof f === 'string' && f.trim()) : [];
   } catch { folders = []; }
   // Merge folder names from notes
@@ -2231,27 +2294,52 @@ function savePrefs() {
   try { localStorage.setItem(PREF, JSON.stringify(prefs)); return true; } catch { return false; }
 }
 
-function persistNotes() {
+/* Data layer: IndexedDB is the primary store (hundreds of MB, not the 5 MB localStorage cap).
+   Small payloads are also mirrored to localStorage for an instant first paint and as a safety copy. */
+const VDB = (() => {
+  const MIRROR_MAX = 1000000, MARK = 'void.idb.v1', KEYS = [KEY, DELETED_KEY, FOLDERS_KEY];
+  const cache = {}; let db = null, state = 'pending', pend = {}, timer = 0, warned = false;
+  const ls = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const read = k => { const v = ls(k); return v !== null ? v : (k in cache ? cache[k] : null); };
+  const requeue = p => Object.keys(p).forEach(k => { if (!(k in pend)) pend[k] = p[k]; });
+  const flush = () => {
+    timer = 0; if (!db) return; const p = pend; pend = {};
+    try {
+      const t = db.transaction('kv', 'readwrite'), st = t.objectStore('kv'); Object.keys(p).forEach(k => st.put(p[k], k));
+      t.onabort = () => { requeue(p); if (!warned) { warned = true; toast('Storage is full. Free space in Settings, Storage.', 'danger'); } };
+    } catch { requeue(p); }
+  };
+  const write = (k, payload) => {
+    if (state === 'pending' && ls(MARK) === '1' && ls(k) === null && !(k in cache)) return false; /* never overwrite data not loaded yet */
+    let mir = false;
+    if (payload.length <= MIRROR_MAX) { try { localStorage.setItem(k, payload); mir = localStorage.getItem(k) === payload; } catch {} }
+    if (!mir) { try { localStorage.removeItem(k); } catch {} cache[k] = payload; } else delete cache[k];
+    if (state !== 'fail') { pend[k] = payload; if (db && !timer) timer = setTimeout(flush, 0); }
+    return mir || state !== 'fail';
+  };
+  const api = { read, write, get state() { return state; }, onHydrate: null };
   try {
-    const payload = JSON.stringify(notes);
-    localStorage.setItem(KEY, payload);
-    return localStorage.getItem(KEY) === payload;
-  } catch { return false; }
-}
-function persistDeleted() {
-  try {
-    const payload = JSON.stringify(deleted);
-    localStorage.setItem(DELETED_KEY, payload);
-    return localStorage.getItem(DELETED_KEY) === payload;
-  } catch { return false; }
-}
-function persistFolders() {
-  try {
-    const payload = JSON.stringify(folders);
-    localStorage.setItem(FOLDERS_KEY, payload);
-    return localStorage.getItem(FOLDERS_KEY) === payload;
-  } catch { return false; }
-}
+    const rq = indexedDB.open('void.data.v2', 1);
+    rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+    rq.onerror = rq.onblocked = () => { state = 'fail'; };
+    rq.onsuccess = () => {
+      db = rq.result; state = 'ok'; try { localStorage.setItem(MARK, '1'); } catch {}
+      db.onversionchange = () => { db.close(); db = null; state = 'fail'; };
+      const st = db.transaction('kv').objectStore('kv'), got = {}; let left = KEYS.length, changed = false;
+      KEYS.forEach(k => { const q = st.get(k); q.onsuccess = q.onerror = () => { got[k] = q.result; if (--left) return;
+        KEYS.forEach(kk => { const l = ls(kk), v = got[kk];
+          if (l !== null) { if (l !== v && !(kk in pend)) pend[kk] = l; }
+          else if (typeof v === 'string' && !(kk in cache) && !(kk in pend)) { cache[kk] = v; changed = true; } });
+        flush(); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
+        if (changed && api.onHydrate) api.onHydrate(); }; });
+    };
+  } catch { state = 'fail'; }
+  window.addEventListener('pagehide', () => { if (db && Object.keys(pend).length) flush(); });
+  return api;
+})();
+function persistNotes() { try { return VDB.write(KEY, JSON.stringify(notes)); } catch { return false; } }
+function persistDeleted() { try { return VDB.write(DELETED_KEY, JSON.stringify(deleted)); } catch { return false; } }
+function persistFolders() { try { return VDB.write(FOLDERS_KEY, JSON.stringify(folders)); } catch { return false; } }
 
 function purgeDeleted() {
   const cutoff = Date.now() - RETENTION_MS;
@@ -2320,7 +2408,7 @@ function toast(msg, kind = 'ok') {
   el.innerHTML = `<span class="t-ic">${ic(iconName)}</span><span></span>`;
   el.lastChild.textContent = msg;
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => el.classList.remove('show'), 2200);
+  toast.timer = setTimeout(() => el.classList.remove('show'), Math.min(5200, 2200 + msg.length * 40));
 }
 
 /* ============ SCREENS ============ */
@@ -3003,7 +3091,7 @@ function createFolder() {
       const input = $('#folderNameInput');
       const trimmed = input ? input.value.trim().slice(0, 40) : '';
       if (!trimmed) { toast('Enter a folder name', 'warn'); return; }
-      if (folders.includes(trimmed)) { toast('Folder already exists', 'warn'); return; }
+      if (folders.some(f => f.toLowerCase() === trimmed.toLowerCase())) { toast('Folder already exists', 'warn'); return; }
       folders.push(trimmed);
       folders.sort();
       if (!persistFolders()) { folders = folders.filter(f => f !== trimmed); closeSheet(); toast('Could not create folder', 'warn'); return; }
@@ -3515,7 +3603,7 @@ document.addEventListener('keydown', e => {
 (() => {
   if (hasOnboarded()) return;
   let existing = false;
-  try { existing = [KEY, DELETED_KEY, FOLDERS_KEY, PREF].some(k => localStorage.getItem(k) !== null); } catch { existing = true; }
+  try { existing = [KEY, DELETED_KEY, FOLDERS_KEY, PREF, 'void.idb.v1'].some(k => localStorage.getItem(k) !== null); } catch { existing = true; }
   if (existing) { markOnboarded(); return; }
   openOnboarding(false);
 })();
@@ -3524,9 +3612,9 @@ document.addEventListener('keydown', e => {
 function refreshFromStorage() {
   // Re-read everything VOID keeps on this device. Abort untouched if storage is unreadable.
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = VDB.read(KEY);
     if (raw !== null && !Array.isArray(JSON.parse(raw))) return { ok: false };
-    [DELETED_KEY, FOLDERS_KEY].forEach(k => { const v = localStorage.getItem(k); if (v !== null) JSON.parse(v); });
+    [DELETED_KEY, FOLDERS_KEY].forEach(k => { const v = VDB.read(k); if (v !== null) JSON.parse(v); });
   } catch { return { ok: false }; }
   loadNotes(); loadDeleted(); loadFolders(); purgeDeleted(); loadPrefs();
   paintThemeState(prefs.theme);
@@ -3534,6 +3622,7 @@ function refreshFromStorage() {
   renderNotes(); renderFolders(); renderDeleted(); paintHome();
   return { ok: true, count: notes.length };
 }
+VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
 (() => {
   /* VOID liquid reloader: a droplet stretches from the top edge, pinches off at the threshold, and release performs a real reload
      (service worker update + fresh app shell + page reload). Notes, folders and attachments live in localStorage/IndexedDB and are never touched. */
@@ -3897,7 +3986,7 @@ function refreshFromStorage() {
   /* ---- deep links: shortcuts + notification taps ---- */
   function openById(id) { const n = noteOf(id); if (n) openEditor(n, null); }
   function handleLink() {
-    const q = new URLSearchParams(location.search), a = q.get('action'), id = q.get('note');
+    const q = new URLSearchParams(location.search), a = q.get('action') || ((q.get('title') || q.get('text') || q.get('url')) ? 'share' : ''), id = q.get('note');
     if (!a && !id) return;
     history.replaceState(null, '', location.pathname);
     if ($('#onboard').classList.contains('open')) return;
@@ -3921,26 +4010,73 @@ function refreshFromStorage() {
   setTimeout(() => { handleLink(); if (hasOnboarded() && !notes.length && !anyTabOpen()) autoTour('create'); }, 600);
 })();
 
-/* ============ Storage center (v0.7) ============ */
+/* ============ Storage center (v1.1) ============ */
 (() => {
-  const fmt = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(2) + ' MB';
-  const size = k => { try { return (localStorage.getItem(k) || '').length * 2; } catch { return 0; } };
+  const fmt = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(b < 10240 ? 1 : 0) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(b < 10485760 ? 2 : 1) + ' MB' : (b / 1073741824).toFixed(2) + ' GB';
+  const bytes = s => { try { return new Blob([s || '']).size; } catch { return (s || '').length * 2; } };
+  const sum = a => a.reduce((t, x) => t + (x.size || 0), 0);
+  const COL = { notes: 'var(--accent)', photos: 'var(--c-personal)', videos: 'var(--c-work)', trash: 'var(--warn)', other: 'var(--faint)' };
   async function paint() {
-    $('#bkNotes').textContent = notes.length; $('#bkPinned').textContent = notes.filter(n => n.pinned).length; $('#bkFolders').textContent = folders.length; $('#bkDeleted').textContent = deleted.length;
+    const att = [...notes, ...deleted].flatMap(n => n.att || []), ph = att.filter(a => a.kind === 'image'), vd = att.filter(a => a.kind === 'video');
+    const delAtt = sum(deleted.flatMap(n => n.att || [])), text = bytes(VDB.read(KEY)) + bytes(VDB.read(FOLDERS_KEY)), trashText = bytes(VDB.read(DELETED_KEY));
+    const parts = [['notes', 'Notes', text], ['photos', 'Photos', sum(ph)], ['videos', 'Videos', sum(vd)], ['trash', 'Deleted', trashText]];
+    const used = parts.reduce((t, p) => t + p[2], 0); let quota = 0, browserUsed = 0, persisted = null;
+    try { const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; if (est) { quota = est.quota || 0; browserUsed = est.usage || 0; } } catch {}
+    try { persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch {}
+    const other = Math.max(0, browserUsed - used); if (other > 0) parts.push(['other', 'App & thumbnails', other]);
+    $('#vtUsed').textContent = fmt(Math.max(used, browserUsed));
+    $('#vtOf').textContent = quota ? 'of ' + fmt(quota) + ' available' : (VDB.state === 'ok' ? 'on-device database' : 'limited browser storage');
+    $('#vtStrip').innerHTML = parts.filter(p => p[2] > 0).map(p => `<i style="flex:${p[2]};background:${COL[p[0]]}"></i>`).join('') || '<i style="flex:1"></i>';
+    $('#vtLeg').innerHTML = parts.map(p => `<li><i style="background:${COL[p[0]]}"></i>${safe(p[1])}<span>${fmt(p[2])}</span></li>`).join('');
+    const pct = quota ? Math.min(100, Math.max(used, browserUsed) / quota * 100) : 0;
+    $('#bkFill').style.width = Math.max(1, pct) + '%';
+    $('#vtCap').textContent = quota ? `${pct < .1 ? 'Under 0.1' : pct.toFixed(1)}% of this device’s allowance used. ${notes.length} notes, ${folders.length} folders, ${deleted.length} deleted${delAtt ? ' (' + fmt(delAtt) + ' of attachments)' : ''}.` : `${notes.length} notes, ${folders.length} folders, ${deleted.length} deleted. This browser doesn’t report a limit.`;
+    const bd = $('#vtBadge');
+    if (persisted === true) { bd.className = 'vt-badge ok'; bd.innerHTML = ic('shield') + 'Protected'; bd.onclick = null; bd.removeAttribute('role'); }
+    else if (persisted === false) { bd.className = 'vt-badge'; bd.innerHTML = ic('shield') + 'Protect storage'; bd.setAttribute('role', 'button'); bd.tabIndex = 0; bd.onclick = async () => { let ok = false; try { ok = await navigator.storage.persist(); } catch {} toast(ok ? 'Storage protected from automatic clean-up' : 'Your browser decides this. Installing VOID usually helps.', ok ? 'ok' : 'warn'); paint(); }; }
+    else { bd.className = 'vt-badge'; bd.textContent = VDB.state === 'ok' ? 'Saved on device' : 'Basic storage'; bd.onclick = null; }
     $('#clearDeletedBtn').disabled = !deleted.length;
-    const own = size(KEY) + size(DELETED_KEY) + size(FOLDERS_KEY); let txt = 'VOID data: about ' + fmt(own) + ' (estimate, 2 bytes per character)';
-    let pct = 0, warn = '';
-    try { const e = navigator.storage && navigator.storage.estimate && await navigator.storage.estimate(); if (e && e.quota) { pct = Math.min(100, (e.usage || 0) / e.quota * 100); txt += ' · Browser reports ' + fmt(e.usage || 0) + ' of ' + fmt(e.quota) + ' used for this site (estimate)'; if (pct > 80) warn = 'Browser storage is almost full. Clear deleted notes or remove large notes.'; } else txt += ' · Quota not reported by this browser'; } catch {}
-    $('#bkUsage').textContent = txt; $('#bkFill').style.width = Math.max(1, pct) + '%';
+    const warn = pct > 80 ? 'Storage is almost full. Clear deleted notes or remove large attachments.' : (VDB.state === 'fail' ? 'Large storage is unavailable in this browser, so notes use the smaller 5 MB store.' : '');
     const st = $('#bkStatus'); st.textContent = warn; st.classList.toggle('err', !!warn);
-    const big = notes.map(n => ({ n, b: ((n.title || '').length + (n.body || '').length) * 2 })).filter(x => x.b > 20480).sort((a, b) => b.b - a.b).slice(0, 3);
-    $('#bkLarge').textContent = big.length ? 'Largest notes: ' + big.map(x => (x.n.title || 'Untitled') + ' (' + fmt(x.b) + ')').join(', ') : 'No unusually large notes.';
-    const A = [...notes, ...deleted].flatMap(n => n.att || []), ph = A.filter(a => a.kind === 'image'), vd = A.filter(a => a.kind === 'video'), sz = x => x.reduce((t, a) => t + (a.size || 0), 0), dm = deleted.reduce((t, n) => t + (n.att || []).length, 0), top = A.slice().sort((a, b) => (b.size || 0) - (a.size || 0))[0];
-    $('#bkMedia').textContent = `Photos: ${ph.length} (${fmt(sz(ph))}) · Videos: ${vd.length} (${fmt(sz(vd))}) · ${dm} in Recently Deleted` + (top ? ` · Largest: ${top.name} (${fmt(top.size)})` : '');
+    const items = notes.map(n => ({ n, b: bytes((n.title || '') + (n.body || '')) + sum(n.att || []) })).filter(x => x.b > 51200).sort((a, b) => b.b - a.b).slice(0, 4);
+    $('#vtBigH').hidden = !items.length;
+    $('#vtBig').innerHTML = items.map((x, i) => `<button type="button" class="vt-row" data-i="${i}"><b>${safe(x.n.title || 'Untitled')}</b><span>${fmt(x.b)}</span></button>`).join('');
+    $('#vtBig').querySelectorAll('.vt-row').forEach(r => r.onclick = () => { const n = items[+r.dataset.i].n; closeAllScreens(); openEditor(n, null); });
   }
   window.__stPaint = paint;
   $('#clearDeletedBtn').onclick = () => { if (!deleted.length) return; const c = deleted.length;
     window.__vmodal && window.__vmodal({ title: 'Clear deleted notes?', html: c + (c === 1 ? ' note' : ' notes') + ' will be removed for good. This cannot be undone.', buttons: [{ label: 'Remove for good', danger: true, fn: () => { const keep = deleted.slice(); deleted.length = 0; if (!persistDeleted()) { keep.forEach(x => deleted.push(x)); toast('Could not clear. Nothing was changed.', 'warn'); return; } try { renderDeleted(); } catch {} window.__mediaGC && window.__mediaGC(); paint(); toast('Deleted notes cleared'); } }, { label: 'Keep them' }] }); };
+  $('#vtOptimize').onclick = async () => {
+    const b = $('#vtOptimize'); b.disabled = true;
+    const before = bytes(VDB.read(KEY));
+    notes.forEach(n => { n.body = n.body.replace(/\s+$/, ''); n.tags = [...new Set(n.tags.map(x => x.trim()))]; });
+    persistNotes(); persistFolders(); persistDeleted();
+    const gone = window.__mediaGC ? await window.__mediaGC() : 0;
+    const saved = Math.max(0, before - bytes(VDB.read(KEY)));
+    b.disabled = false; await paint();
+    toast(gone > 0 || saved > 0 ? `Optimized. ${gone > 0 ? 'Removed ' + gone + ' unused file' + (gone === 1 ? '' : 's') : 'No unused files'}${saved ? ', trimmed ' + fmt(saved) : ''}.` : 'Already optimized. Nothing to clean up.');
+  };
+  $('#vtExport').onclick = () => {
+    try {
+      const blob = new Blob([JSON.stringify({ app: 'VOID', version: 1, exported: new Date().toISOString(), notes, deleted, folders })], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'void-backup-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast('Backup saved. Attachments are not included.');
+    } catch { toast('Could not create the backup', 'warn'); }
+  };
+  $('#vtImport').onclick = () => $('#vtFile').click();
+  $('#vtFile').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (!d || d.app !== 'VOID' || !Array.isArray(d.notes)) throw 0;
+      const have = new Set([...notes, ...deleted].map(n => n.id)), add = d.notes.filter(n => n && typeof n.id === 'string' && !have.has(n.id)).map(ensureNoteFields);
+      if (!add.length) { toast('Everything in this backup is already here'); return; }
+      const pn = notes, pf = folders; notes = [...notes, ...add];
+      add.forEach(n => { if (n.folder && !folders.includes(n.folder)) folders = [...folders, n.folder].sort(); });
+      if (!persistNotes() || !persistFolders()) { notes = pn; folders = pf; toast('Not enough space to restore. Nothing was changed.', 'warn'); return; }
+      notesHtml = ''; renderNotes(); renderFolders(); paintHome(); paint(); toast('Restored ' + add.length + (add.length === 1 ? ' note' : ' notes'));
+    } catch { toast('That file isn’t a VOID backup', 'warn'); }
+  };
   const el = $('#settingsScreen'); let was = false;
   new MutationObserver(() => { const on = el.classList.contains('open'); if (on && !was) paint(); was = on; }).observe(el, { attributes: true, attributeFilter: ['class'] });
 })();
@@ -4121,9 +4257,10 @@ syncNav();
   const put = r => tx('readwrite', s => s.put(r)), get = id => tx('readonly', s => s.get(id)), del = id => tx('readwrite', s => s.delete(id)), keys = () => tx('readonly', s => s.getAllKeys());
   const fmt = b => b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1073741824).toFixed(2) + ' GB';
   window.__mediaGC = async () => {
-    try { const ref = new Set([...notes, ...deleted].flatMap(n => (n.att || []).map(a => a.id))); cur.forEach(a => ref.add(a.id)); const ks = await keys(); await Promise.all(ks.filter(k => !ref.has(k)).map(del)); }
-    catch { toast('Could not remove some attachment files. Try again from Storage.', 'warn'); }
-    window.__stPaint && window.__stPaint();
+    let removed = 0;
+    try { const ref = new Set([...notes, ...deleted].flatMap(n => (n.att || []).map(a => a.id))); cur.forEach(a => ref.add(a.id)); const ks = await keys(), dl = ks.filter(k => !ref.has(k)); await Promise.all(dl.map(del)); removed = dl.length; }
+    catch { removed = -1; toast('Could not remove some attachment files. Try again from Storage.', 'warn'); }
+    window.__stPaint && window.__stPaint(); return removed;
   };
   const jpeg = (c, qual) => new Promise(r => c.toBlob(r, 'image/jpeg', qual));
   const thumbOf = async (src, w, h) => { const sc = Math.min(1, 220 / Math.max(w, h, 1)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc)); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return jpeg(c, .72); };
@@ -4909,7 +5046,7 @@ syncNav();
   function restore() {
     if (!hasOnboarded()) return;
     const qp = new URLSearchParams(location.search);
-    if (qp.get('action') || qp.get('note')) return;           /* shortcuts and notification taps win */
+    if (qp.get('action') || qp.get('note') || qp.get('title') || qp.get('text') || qp.get('url')) return;           /* shortcuts and notification taps win */
     let r = null; try { r = JSON.parse(localStorage.getItem(NK)); } catch {}
     if (!r || typeof r !== 'object' || !r.s) return;
     if (r.s === 'home' && !r.id) return;

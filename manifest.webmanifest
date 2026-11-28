@@ -85,7 +85,7 @@
   },
   "prefer_related_applications": false,
   "share_target": {
-    "action": "./?action=share",
+    "action": "./",
     "method": "GET",
     "params": {
       "title": "title",
