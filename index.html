@@ -1503,42 +1503,104 @@ html.pwa .splash{display:none!important}
 .mascot:active svg{transform:scale(.94) rotate(-4deg)}
 body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.mascot .sprout{animation:none}}
+
+/* ===== v0.9.2: one icon family, compact player, sharing sheet polish ===== */
+/* every symbol is an outline glyph: same grid, same rounded stroke (set here once; chevrons/check override via --sw) */
+#i-bell,#i-bolt,#i-cal,#i-logo,#i-home,#i-library,#i-note,#i-folder,#i-settings,#i-search,#i-plus,#i-back,#i-chev,#i-chevd,#i-pin,#i-pin-o,#i-check,#i-x,#i-trash,#i-pencil,#i-sort,#i-focus,#i-restore,#i-download,#i-upload,#i-share,#i-text,#i-pdf,#i-info,#i-person,#i-spark,#i-moon,#i-sun,#i-link,#i-checklist,#i-shield,#i-device,#i-block{fill:none;stroke:currentColor;stroke-width:var(--sw,2.1);stroke-linecap:round;stroke-linejoin:round}
+.nav-btn .ic{--sw:2.3}.nav-btn.active .ic{--sw:2.6}
+.icon-btn .ic,.ed-more .ic,.ed-share .ic{--sw:2.3}
+.list-row .row-tile .ic{--sw:2.2}
+.ed-more,.ed-share,.vs-x,.vs-back{position:relative}
+.ed-more:after,.ed-share:after,.vs-x:after,.vs-back:after{content:"";position:absolute;inset:-5px}
+.icon-btn:active,.ed-more:active,.ed-share:active,.vs-x:active,.vs-back:active{transform:scale(.92)}
+.icon-btn,.ed-more,.ed-share{transition:transform .18s var(--ease),background .2s}
+
+/* --- player: compact controls --- */
+.vp-mid{gap:20px}
+.vp-mid .vp-btn{width:42px;height:42px}
+.vp-mid .vp-btn svg{width:27px;height:27px}
+.vp-play{width:56px!important;height:56px!important}
+.vp-play svg{width:25px!important;height:25px!important}
+.vp-mid .vp-glass,.vp-pop,.vp-load i{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,24,.6)}
+.vp-top .vp-btn.vp-glass{width:38px;height:38px;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,24,.55)}
+.vp-top .vp-btn svg{width:20px;height:20px}
+.vp-sharebtn{background:linear-gradient(135deg,rgba(224,143,196,.7),rgba(169,139,232,.7))!important}
+.vp-panel{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(16,16,22,.58);border-radius:20px;padding:2px 12px 6px}
+.vp-seek{height:30px}
+.vp-times{margin:0 1px 0;font-size:11.5px;font-weight:600;align-items:center}
+.vp-times span{display:inline-flex;align-items:center}
+.vp-tools{gap:2px;margin-top:-1px}
+.vp-tools .vp-btn{width:36px;height:36px}
+.vp-tools .vp-btn svg{width:19px;height:19px}
+.vp-rate{height:28px;min-width:44px;padding:0 10px;font-size:12px;border-radius:14px}
+.vp-loop{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .2s,color .2s}
+.vp-loop svg{width:19px;height:19px}
+.vp-loop[aria-pressed=true]{background:rgba(217,200,255,.2);color:#e3d6ff}
+.vp-loop[aria-pressed=true]:after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#d9c8ff}
+.vp-title{font-size:14px}.vp-meta{font-size:11px}
+.sw svg{animation:vpSw .16s ease-out}
+@keyframes vpSw{from{transform:scale(.82);opacity:.55}}
+.vp-prog,.vp-knob{transition:width .22s linear,left .22s linear}
+.vp-seek.drag .vp-prog,.vp-seek.drag .vp-knob{transition:none}
+.vp.playing .vp-knob{box-shadow:0 0 0 4px rgba(169,139,232,.28),0 1px 4px rgba(0,0,0,.5)}
+.vp-eq{display:none;gap:2px;align-items:flex-end;height:10px;margin-right:7px}
+.vp.playing .vp-eq{display:inline-flex}
+.vp-eq b{width:2px;height:10px;border-radius:1px;background:#d9c8ff;transform-origin:50% 100%;animation:vpEq .9s ease-in-out infinite}
+.vp-eq b:nth-child(2){animation-delay:-.3s}.vp-eq b:nth-child(3){animation-delay:-.6s}
+@keyframes vpEq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.vp:not(.show) .vp-eq b{animation-play-state:paused}
+.vp-pop{bottom:calc(var(--safe-b,0px) + 104px)}
+@media(orientation:landscape) and (max-height:520px){
+  .vp-mid .vp-btn{width:38px;height:38px}.vp-play{width:50px!important;height:50px!important}
+  .vp-pop{bottom:calc(var(--safe-b,0px) + 84px)}
+  .vp-times{display:flex}
+}
+@media(prefers-reduced-motion:reduce){.vp-eq b,.sw svg,.vp-prog,.vp-knob{animation:none;transition:none}}
+.vs-url{margin-bottom:0}
+.vs-steps{margin:12px 0 0;padding:0 0 0 18px;font-size:13px;line-height:1.6;color:var(--muted)}
+.vs-steps li+li{margin-top:2px}
 </style>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-logo" viewBox="0 0 24 24"><path d="M6.5 3.5h7.6L18.5 8v11.5a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 19.5v-14A1.5 1.5 0 0 1 6.5 3.5zM14 3.7V8.5h4.4M8.5 12.5h7M8.5 16h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M11.3 2.9a1.1 1.1 0 0 1 1.4 0l8 6.9c.2.2.3.5.3.8V19a2.2 2.2 0 0 1-2.2 2.2h-4.3v-5.5c0-.6-.5-1-1-1h-3c-.6 0-1 .4-1 1v5.5H5.2A2.2 2.2 0 0 1 3 19v-8.4c0-.3.1-.6.3-.8z"/></symbol>
-<symbol id="i-library" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.5 2.5h9a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3zM8.4 7.4a.85.85 0 0 0 0 1.7h7.2a.85.85 0 0 0 0-1.7zM8.4 11.2a.85.85 0 0 0 0 1.7h7.2a.85.85 0 0 0 0-1.7zM8.4 15a.85.85 0 0 0 0 1.7h4.2a.85.85 0 0 0 0-1.7z"/></symbol>
-<symbol id="i-note" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.5 2.5h9a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3zM8.4 7.4a.85.85 0 0 0 0 1.7h7.2a.85.85 0 0 0 0-1.7zM8.4 11.2a.85.85 0 0 0 0 1.7h7.2a.85.85 0 0 0 0-1.7zM8.4 15a.85.85 0 0 0 0 1.7h4.2a.85.85 0 0 0 0-1.7z"/></symbol>
-<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.2A2.7 2.7 0 0 1 5.7 4.5h3.4c.5 0 .9.2 1.2.5l1.3 1.4h6.7A2.7 2.7 0 0 1 21 9.1v8.2a2.7 2.7 0 0 1-2.7 2.7H5.7A2.7 2.7 0 0 1 3 17.3z"/></symbol>
-<symbol id="i-settings" viewBox="0 0 24 24"><mask id="gm"><rect width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="3.2" fill="#000"/></mask><g mask="url(#gm)"><circle cx="12" cy="12" r="7"/><rect x="10.4" y="1.8" width="3.2" height="20.4" rx="1.6" transform="rotate(0 12 12)"/><rect x="10.4" y="1.8" width="3.2" height="20.4" rx="1.6" transform="rotate(45 12 12)"/><rect x="10.4" y="1.8" width="3.2" height="20.4" rx="1.6" transform="rotate(90 12 12)"/><rect x="10.4" y="1.8" width="3.2" height="20.4" rx="1.6" transform="rotate(135 12 12)"/></g></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.4 15.4 4.9 4.9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.5a1.4 1.4 0 0 1 1.4 1.4v4.7h4.7a1.4 1.4 0 0 1 0 2.8h-4.7v4.7a1.4 1.4 0 0 1-2.8 0v-4.7H5.9a1.4 1.4 0 0 1 0-2.8h4.7V5.9A1.4 1.4 0 0 1 12 4.5z"/></symbol>
-<symbol id="i-back" viewBox="0 0 24 24"><path d="m14.8 5.2-6.8 6.8 6.8 6.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.2 5.2 6.8 6.8-6.8 6.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M8.2 3.4a1 1 0 0 1 1-.9h5.6a1 1 0 0 1 1 .9l.1 1.2a1 1 0 0 1-.3.8L14.7 7v3.3l2.4 2.1c.6.4.9 1 .9 1.7v.5a.8.8 0 0 1-.8.8h-4.4v5.1a.8.8 0 0 1-1.6 0v-5.1H6.8a.8.8 0 0 1-.8-.8v-.5c0-.7.3-1.3.9-1.7l2.4-2.1V7L8.4 5.4a1 1 0 0 1-.3-.8z"/></symbol>
-<symbol id="i-pin-o" viewBox="0 0 24 24"><path d="M8.2 3.4a1 1 0 0 1 1-.9h5.6a1 1 0 0 1 1 .9l.1 1.2a1 1 0 0 1-.3.8L14.7 7v3.3l2.4 2.1c.6.4.9 1 .9 1.7v.5a.8.8 0 0 1-.8.8h-4.4v5.1a.8.8 0 0 1-1.6 0v-5.1H6.8a.8.8 0 0 1-.8-.8v-.5c0-.7.3-1.3.9-1.7l2.4-2.1V7L8.4 5.4a1 1 0 0 1-.3-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="m5.2 12.6 4.4 4.4 9.2-9.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9.5 3h5A1.5 1.5 0 0 1 16 4.5V5h3.6a.9.9 0 0 1 0 1.8h-.5l-.8 11.6A2.6 2.6 0 0 1 15.7 21H8.3a2.6 2.6 0 0 1-2.6-2.6L4.9 6.8h-.5a.9.9 0 0 1 0-1.8H8v-.5A1.5 1.5 0 0 1 9.5 3zM10 10a.8.8 0 0 0-.8.8v5.4a.8.8 0 0 0 1.6 0v-5.4A.8.8 0 0 0 10 10zm4 0a.8.8 0 0 0-.8.8v5.4a.8.8 0 0 0 1.6 0v-5.4A.8.8 0 0 0 14 10z"/></symbol>
-<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16.9 3.6a2.4 2.4 0 0 1 3.4 0l.1.1a2.4 2.4 0 0 1 0 3.4L19 8.5 15.5 5zM14.3 6.2l3.5 3.5-9.2 9.2a2 2 0 0 1-.9.5l-3.9 1a.6.6 0 0 1-.7-.7l1-3.9c.1-.3.3-.6.5-.9z"/></symbol>
-<symbol id="i-sort" viewBox="0 0 24 24"><path d="M4.9 5.4h14.2a1.2 1.2 0 0 1 0 2.4H4.9a1.2 1.2 0 0 1 0-2.4zM7.4 10.8h9.2a1.2 1.2 0 0 1 0 2.4H7.4a1.2 1.2 0 0 1 0-2.4zM9.9 16.2h4.2a1.2 1.2 0 0 1 0 2.4H9.9a1.2 1.2 0 0 1 0-2.4z"/></symbol>
-<symbol id="i-focus" viewBox="0 0 24 24"><path d="M3.5 9V6a2.5 2.5 0 0 1 2.5-2.5h3M20.5 9V6A2.5 2.5 0 0 0 18 3.5h-3M3.5 15v3A2.5 2.5 0 0 0 6 20.5h3M20.5 15v3a2.5 2.5 0 0 1-2.5 2.5h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="i-restore" viewBox="0 0 24 24"><path d="M8.6 6.4 4.2 10.8l4.4 4.4M4.8 10.8h9a4.3 4.3 0 0 1 0 8.6H11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.4 10.8l4.6 4.6 4.6-4.6M5 19.6h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.4V4.4M7.4 8.6 12 4l4.6 4.6M5 19.6h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-info" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM12 10.6a.95.95 0 0 0-.95.95v4.4a.95.95 0 0 0 1.9 0v-4.4A.95.95 0 0 0 12 10.6zM12 7a1.15 1.15 0 1 0 0 2.3A1.15 1.15 0 0 0 12 7z"/></symbol>
-<symbol id="i-person" viewBox="0 0 24 24"><path d="M12 3.2a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.6zM12 13.6c4.2 0 7.5 2.2 7.5 4.9 0 1.4-1 2.3-2.4 2.3H6.9c-1.4 0-2.4-.9-2.4-2.3 0-2.7 3.3-4.9 7.5-4.9z"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.6Q13 10.6 21.4 12Q13 13.4 12 21.4Q11 13.4 2.6 12Q11 10.6 12 2.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a.7.7 0 0 0-.9-.9A9.6 9.6 0 1 0 21.3 15.5a.7.7 0 0 0-.9-.9z"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M13.8 10.2a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-checklist" viewBox="0 0 24 24"><path d="m3.8 7 1.7 1.7L9 5.2M3.8 16.6l1.7 1.7L9 14.8M12.5 7h8M12.5 16.6h8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><mask id="sm"><rect width="24" height="24" fill="#fff"/><path d="m8.4 12.1 2.5 2.5 4.7-4.9" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></mask><path mask="url(#sm)" d="M12 2.5c-.2 0-.4 0-.6.1L5 5.1c-.6.2-1 .8-1 1.4v4.9c0 4.8 3 8.6 7.6 10.3.3.1.5.1.8 0C16.9 20 20 16.2 20 11.4V6.5c0-.6-.4-1.2-1-1.4l-6.4-2.5c-.2-.1-.4-.1-.6-.1z"/></symbol>
-<symbol id="i-chevd" viewBox="0 0 24 24"><path d="m5.2 9.2 6.8 6.8 6.8-6.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-device" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="17.6" r="1.1"/></symbol>
-<symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="m6.2 6.2 11.6 11.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.8 8.5 2.8 8.5H3.2S6 15 6 8.5M10.2 20.5a2 2 0 0 0 3.6 0"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4 13.5h7.5L10.5 21.5 20 10h-7.5z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><path d="M3.5 10h17M8 2.8v3.4M16 2.8v3.4"/></symbol>
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="M6.5 3h7.6L19 7.9v11.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3zM14 3.3V8h4.7M8.5 12.5h7M8.5 16h4.5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.6 12 3.4l8.5 7.2V19a2 2 0 0 1-2 2H15v-5.6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1V21H5.5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="3.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M6.5 3h7.6L19 7.9v11.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3zM14 3.3V8h4.7M8.5 12.5h7M8.5 16h4.5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.2A2.7 2.7 0 0 1 6.2 4.5h3.2c.5 0 .9.2 1.2.5l1.4 1.5h5.8a2.7 2.7 0 0 1 2.7 2.7v8.1a2.7 2.7 0 0 1-2.7 2.7H6.2a2.7 2.7 0 0 1-2.7-2.7z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.9 4.9"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.5)"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.6)"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.6)"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+<symbol id="i-chevd" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.6)"><path d="m5.5 9.5 6.5 6.5 6.5-6.5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2v.8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.7l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+<symbol id="i-pin-o" viewBox="0 0 24 24"><path d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2v.8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.7l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.8)"><path d="m5 12.6 4.5 4.5L19 7.6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.6)"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6.5v-2A1.5 1.5 0 0 1 11 3h2a1.5 1.5 0 0 1 1.5 1.5v2M6.5 6.5l.8 12.2A2 2 0 0 0 9.3 20.5h5.4a2 2 0 0 0 2-1.8l.8-12.2M10 11v5M14 11v5"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 1-4.2L16.6 4.2a2.2 2.2 0 0 1 3.2 3.2L8.2 19zM14.5 6.3l3.2 3.2"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M4.5 6.5h15M7.5 12h9M10.5 17.5h3"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><path d="M3.5 9V6A2.5 2.5 0 0 1 6 3.5h3M20.5 9V6A2.5 2.5 0 0 0 18 3.5h-3M3.5 15v3A2.5 2.5 0 0 0 6 20.5h3M20.5 15v3a2.5 2.5 0 0 1-2.5 2.5h-3"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M8.5 6 4 10.5 8.5 15M4.5 10.5h9a4.5 4.5 0 0 1 0 9H10"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M5 20h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.8M7.6 8.2 12 3.8l4.4 4.4M5 12.5V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-5.5"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5v-2h14v2M12 4.5v15M9 19.5h6"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6.5 3h7.6L19 7.9v11.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3zM14 3.3V8h4.7M12 11.5v5M9.7 14.4l2.3 2.3 2.3-2.3"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4M12 7.7v.1"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-3.6 3.7-5.5 7.5-5.5s6.9 1.9 7.5 5.5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.8 5.6 3.4 8.2 9 9-5.6.8-8.2 3.4-9 9-.8-5.6-3.4-8.2-9-9 5.6-.8 8.2-3.4 9-9z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M13.8 10.2a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></symbol>
+<symbol id="i-checklist" viewBox="0 0 24 24"><path d="m3.8 7 1.7 1.7L9 5.2M3.8 16.6l1.7 1.7L9 14.8M12.5 7h8M12.5 16.6h8"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6zM8.8 12l2.4 2.4 4-4.4"/></symbol>
+<symbol id="i-device" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m6.2 6.2 11.6 11.6"/></symbol>
 <linearGradient id="og-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rose)"/><stop offset="1" style="stop-color:var(--accent)"/></linearGradient>
 </defs></svg>
 
@@ -1706,6 +1768,7 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
       <h3 class="group">Privacy</h3>
             <button class="list-row" id="privacyBtn"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="row-body"><b>Privacy</b><small>How VOID treats your notes</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
             <button class="list-row" id="installBtn" hidden><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><span class="row-body"><b>Install VOID</b><small id="installSub">Add VOID to your home screen</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <button class="list-row" id="shareAppBtn"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span class="row-body"><b>Share VOID</b><small>Send the website link to a friend</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
 
       <h3 class="group">About VOID</h3>
       <button class="list-row" id="wnRow" hidden><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span><span class="row-body"><b>What’s new in 0.9</b><small id="wnSub">Writing, selecting and video</small></span></button>
@@ -1762,7 +1825,7 @@ body.tab-open .mascot .sprout,body.editor-open .mascot .sprout{animation-play-st
       <div class="head-right">
         <span id="saveState" data-state="editing">Editing</span>
         <button type="button" class="ed-done" id="doneBtn" hidden>Done</button>
-        <button class="ed-share" id="shareNoteBtn" type="button" aria-label="Share this note" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></button>
+        <button class="ed-share" id="shareNoteBtn" type="button" aria-label="Share this note" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></button>
         <button class="ed-more" id="moreBtn" type="button" aria-label="More options" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></svg></button>
       </div>
     </div>
@@ -3975,7 +4038,7 @@ syncNav();
 (() => {
   if (window.__vplayer) return;
   const PK = 'void.player.v1', RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
-  const pref = { rate: 1, muted: false, vol: 1 };
+  const pref = { rate: 1, muted: false, vol: 1, loop: false };
   try { Object.assign(pref, JSON.parse(localStorage.getItem(PK) || '{}')); } catch {}
   const savePref = () => { try { localStorage.setItem(PK, JSON.stringify(pref)); } catch {} };
   const tm = s => { s = isFinite(s) && s > 0 ? Math.floor(s) : 0; const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
@@ -3992,6 +4055,7 @@ syncNav();
     fs: S('<path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
     close: S('<path d="m6.5 6.5 11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'),
     share: S('<path d="M12 15.4V4.4M7.4 8.6 12 4l4.6 4.6M5 12.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
+    repeat: S('<path d="M4 11.5V10a3.5 3.5 0 0 1 3.5-3.5H18M15 3.5l3 3-3 3M20 12.5V14a3.5 3.5 0 0 1-3.5 3.5H6M9 20.5l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
     info: S('<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="currentColor"/>')
   };
   let cur = null;
@@ -4022,8 +4086,8 @@ syncNav();
         <div class="vp-mid"><button type="button" class="vp-btn vp-glass" data-a="back" aria-label="Back 10 seconds">${skip(false)}</button><button type="button" class="vp-btn vp-glass vp-play" data-a="play" aria-label="Play">${I.play}</button><button type="button" class="vp-btn vp-glass" data-a="fwd" aria-label="Forward 10 seconds">${skip(true)}</button></div>
         <div class="vp-bot"><div class="vp-panel vp-glass">
           <div class="vp-seek"><div class="vp-track"><div class="vp-buf"></div><div class="vp-prog"></div></div><i class="vp-knob"></i><b class="vp-bub">0:00</b><input class="vp-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek"></div>
-          <div class="vp-times"><span class="vp-cur">0:00</span><span class="vp-rem">-0:00</span></div>
-          <div class="vp-tools"><button type="button" class="vp-rate" data-a="rate" aria-label="Playback speed" aria-haspopup="menu">1×</button><span class="sp"></span>
+          <div class="vp-times"><span><i class="vp-eq" aria-hidden="true"><b></b><b></b><b></b></i><span class="vp-cur">0:00</span></span><span class="vp-rem">-0:00</span></div>
+          <div class="vp-tools"><button type="button" class="vp-rate" data-a="rate" aria-label="Playback speed" aria-haspopup="menu">1×</button><button type="button" class="vp-loop" data-a="loop" aria-label="Repeat video" aria-pressed="false">${I.repeat}</button><span class="sp"></span>
             <input class="vp-vol" type="range" min="0" max="1" step="0.05" aria-label="Volume">
             <button type="button" class="vp-btn" data-a="mute" aria-label="Mute">${I.vol}</button>
             ${pipOK ? `<button type="button" class="vp-btn" data-a="pip" aria-label="Picture in picture">${I.pip}</button>` : ''}
@@ -4048,7 +4112,7 @@ syncNav();
     const spin = on => { clearTimeout(loadT); if (on) loadT = setTimeout(() => { load.hidden = false; }, 280); else load.hidden = true; };   /* no flicker on quick seeks */
     const paintBar = () => { const d = v.duration, p = isFinite(d) && d > 0 ? v.currentTime / d : 0; q('.vp-prog').style.width = p * 100 + '%'; q('.vp-knob').style.left = p * 100 + '%'; if (!dragging) rng.value = Math.round(p * 1000); q('.vp-cur').textContent = tm(v.currentTime); q('.vp-rem').textContent = '-' + tm((v.duration || 0) - v.currentTime); };
     const paintBuf = () => { const d = v.duration; if (!isFinite(d) || !d || !v.buffered.length) return; q('.vp-buf').style.width = v.buffered.end(v.buffered.length - 1) / d * 100 + '%'; };
-    const paintPlay = () => { const k = v.ended ? 'replay' : v.paused ? 'play' : 'pause'; playB.innerHTML = I[k]; playB.setAttribute('aria-label', k === 'pause' ? 'Pause' : k === 'replay' ? 'Replay' : 'Play'); root.classList.toggle('playing', k === 'pause'); };
+    const paintPlay = () => { const k = v.ended ? 'replay' : v.paused ? 'play' : 'pause'; playB.innerHTML = I[k]; playB.setAttribute('aria-label', k === 'pause' ? 'Pause' : k === 'replay' ? 'Replay' : 'Play'); root.classList.toggle('playing', k === 'pause'); playB.classList.remove('sw'); void playB.offsetWidth; playB.classList.add('sw'); };
     const paintMute = () => { const m = v.muted || v.volume === 0; muteB.innerHTML = m ? I.mute : I.vol; muteB.setAttribute('aria-label', m ? 'Unmute' : 'Mute'); vol.value = m ? 0 : v.volume; };
     const paintRate = () => { rateB.textContent = (v.playbackRate + '').replace(/^0\./, '.') + '×'; root.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.r === v.playbackRate))); };
     const infoRows = () => {
@@ -4077,7 +4141,9 @@ syncNav();
     v.addEventListener('volumechange', () => { paintMute(); pref.muted = v.muted; pref.vol = v.volume; savePref(); });
     v.addEventListener('ratechange', () => { pref.rate = v.playbackRate; paintRate(); savePref(); });
     v.muted = !!pref.muted; v.volume = Math.max(0, Math.min(1, +pref.vol)); v.defaultPlaybackRate = v.playbackRate = RATES.includes(+pref.rate) ? +pref.rate : 1;
-    paintPlay(); paintMute(); paintRate(); paintMeta();
+    const loopB = q('[data-a=loop]'); v.loop = !!pref.loop;
+    const paintLoop = () => { loopB.setAttribute('aria-pressed', String(!!v.loop)); loopB.setAttribute('aria-label', v.loop ? 'Repeat is on. Tap to turn off' : 'Repeat video'); };
+    paintPlay(); paintMute(); paintRate(); paintMeta(); paintLoop();
 
     /* seek bar: native range drawn invisibly over our track (tall touch target) */
     const bubAt = x => { const d = v.duration; if (!isFinite(d)) return; const p = Math.max(0, Math.min(1, x)); bub.textContent = tm(p * d); bub.style.left = p * 100 + '%'; };
@@ -4117,6 +4183,7 @@ syncNav();
       else if (a === 'back') nudge(-10);
       else if (a === 'fwd') nudge(10);
       else if (a === 'saveorig') saveOriginal();
+      else if (a === 'loop') { v.loop = !v.loop; pref.loop = v.loop; savePref(); paintLoop(); toast(v.loop ? 'Repeat on' : 'Repeat off'); }
       else if (a === 'mute') { if (v.muted || v.volume === 0) { v.muted = false; if (v.volume === 0) v.volume = 1; } else v.muted = true; }
       else if (a === 'rate') { const p = q('[data-pop=rate]'), was = !p.hidden; closePop(); p.hidden = was; rateB.setAttribute('aria-expanded', String(!was)); sched(); }
       else if (a === 'info') { const p = q('[data-pop=info]'), was = !p.hidden; closePop(); if (!was) { p.innerHTML = infoRows(); p.hidden = false; } sched(); }
@@ -4165,7 +4232,7 @@ syncNav();
   const vs = $('#vs'), vb = $('#vsBody');
   let urls = [], sharing = false, token = 0, ctx = null, theme = null;
   const bytes = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1073741824).toFixed(2) + ' GB';
-  const slug = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'note';
+  const slug = s => String(s || '').normalize('NFC').replace(/[\\/:*?"<>|\x00-\x1f]/g, '').replace(/[^\p{L}\p{N}\s._-]/gu, '').trim().replace(/\s+/g, '-').slice(0, 48) || 'note';
   const IMG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="10" r="1.7"/><path d="m4 17 5-4.5 3.5 3 3-2.5L20 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const readable = s => String(s || '').replace(/<\/?u>/g, '').replace(/^(\s*)- \[ \] /gm, '$1☐ ').replace(/^(\s*)- \[[xX]\] /gm, '$1☑ ');
 
@@ -4194,7 +4261,7 @@ syncNav();
     if (!canFiles(fs)) { fallbackFiles(fs, o, 'unsupported'); return; }
     native({ files: fs, title: o.title || undefined }).then(r => {
       if (r === 'failed') fallbackFiles(fs, o, 'failed');
-      else if (r === 'shared' && o.closeOnShare) close();   /* cancelled / busy: stay put, no message */
+      else if (r === 'shared') { if (o.okMsg) toast(o.okMsg); if (o.closeOnShare) close(); }   /* cancelled / busy: stay put, no message */
     });
   }
   function fallbackFiles(fs, o, why) {
@@ -4209,12 +4276,12 @@ syncNav();
 
   function text(title, body) {
     const t = readable(body), full = title ? title + '\n\n' + t : t;
-    if (navigator.share) native({ title: title || 'VOID note', text: full }).then(r => { if (r === 'failed') fallbackText(title, full); else if (r === 'shared') close(); });
+    if (navigator.share) native({ title: title || 'VOID note', text: full }).then(r => { if (r === 'failed') fallbackText(title, full); else if (r === 'shared') { close(); toast('Note shared'); } });
     else fallbackText(title, full);
   }
   function fallbackText(title, full) {
     show(`<div class="vs-h"><h3 id="vsT">Share as text</h3></div>
-      <p class="vs-p">This browser can’t open Android’s share sheet here. Copy the text and paste it into any app, or save it as a file.</p>
+      <p class="vs-p">Sharing isn’t available in this browser, so copy the note and paste it into any app, or save it as a text file.</p>
       <div class="vs-btns"><button type="button" class="btn primary grow" data-a="copy">Copy text</button><button type="button" class="btn grow" data-a="savetxt">Save as .txt</button></div>
       <div class="vs-btns"><button type="button" class="btn grow" data-a="close">Not now</button></div>`);
     ctx = Object.assign(ctx || {}, { full, title });
@@ -4237,10 +4304,10 @@ syncNav();
     urls.splice(0).forEach(u => URL.revokeObjectURL(u));
     const t = ctx.title || 'Untitled';
     show(`<div class="vs-h"><h3 id="vsT">Share this note</h3><button type="button" class="vs-x" data-a="close" aria-label="Close">${ic('x')}</button></div>
-      <p class="vs-p">Choose how to send “${safe(t.length > 40 ? t.slice(0, 40) + '…' : t)}”. Everything is created on this device.</p>
-      <button type="button" class="vs-opt" data-a="text"><span class="vs-ico">${ic('note')}</span><span class="vs-tx"><b>Share as Text</b><small>Title and full note with line breaks. Pick any app Android offers.</small></span>${ic('chev', 'vs-chev')}</button>
+      <p class="vs-p">Choose how to send “${safe(t.length > 40 ? t.slice(0, 40) + '…' : t)}”. Everything is made on this device.</p>
+      <button type="button" class="vs-opt" data-a="text"><span class="vs-ico">${ic('text')}</span><span class="vs-tx"><b>Share as Text</b><small>Title and full note with line breaks. Pick any app Android offers.</small></span>${ic('chev', 'vs-chev')}</button>
       <button type="button" class="vs-opt" data-a="image"><span class="vs-ico">${IMG}</span><span class="vs-tx"><b>Share as Image</b><small>A designed picture of your note. Long notes become several pages.</small></span>${ic('chev', 'vs-chev')}</button>
-      <button type="button" class="vs-opt" data-a="link"><span class="vs-ico">${ic('link')}</span><span class="vs-tx"><b>Share as Link</b><small>A local link. It only opens this note on a device where it already exists.</small></span>${ic('chev', 'vs-chev')}</button>`);
+      <button type="button" class="vs-opt" data-a="pdf"><span class="vs-ico">${ic('pdf')}</span><span class="vs-tx"><b>Share as PDF</b><small>A clean, paginated A4 document you can open in any PDF viewer.</small></span>${ic('chev', 'vs-chev')}</button>`);
   }
 
   /* ---- image ---- */
@@ -4261,7 +4328,7 @@ syncNav();
       <div class="vs-seg" role="radiogroup" aria-label="Image style"><button type="button" role="radio" aria-checked="${theme === 'dark'}" data-a="theme" data-t="dark">Dark</button><button type="button" role="radio" aria-checked="${theme === 'light'}" data-a="theme" data-t="light">Light</button></div>
       <div class="vs-prev">${us.map((u, i) => `<img src="${u}" alt="Image ${i + 1} of ${n}">`).join('')}</div>
       <p class="vs-p">${n} image${n > 1 ? 's' : ''} · 1620 px wide · JPG · ${bytes(total)}${n > 1 ? '. Your note is long, so it’s split into pages.' : ''}</p>
-      <div class="vs-btns"><button type="button" class="btn primary grow" data-a="imgshare">${ic('upload')}<span>Share${n > 1 ? ' ' + n + ' images' : ''}</span></button><button type="button" class="btn grow" data-a="imgsave">Save</button></div>`);
+      <div class="vs-btns"><button type="button" class="btn primary grow" data-a="imgshare">${ic('share')}<span>Share${n > 1 ? ' ' + n + ' images' : ''}</span></button><button type="button" class="btn grow" data-a="imgsave">Save</button></div>`);
   }
 
   /* Draws the note with canvas text (sharp at any size), never a screenshot of the editor. */
@@ -4373,21 +4440,195 @@ syncNav();
     return out;
   }
 
-  /* ---- local link (honest) ---- */
-  async function linkView() {
-    if (!editingId) {
-      show('<div class="vs-h"><h3 id="vsT">Share as link</h3></div><div class="vs-load"><i></i><span>Saving your note…</span></div>');
-      try { saveEditor({ closeAfter: false, silent: true }); } catch {}
-      for (let i = 0; i < 12 && !editingId; i++) await new Promise(r => setTimeout(r, 100));
-      if (!isOpen()) return;
+  /* ---- PDF: a real, hand-built PDF 1.4 file ----
+     Notes made of ordinary Latin text become selectable text pages (standard Helvetica, no embedding needed).
+     Notes with emoji or other scripts become sharp page images inside the PDF so every character still shows. */
+  const HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+  const W1252 = { 8364: 128, 8218: 130, 402: 131, 8222: 132, 8230: 133, 8224: 134, 8225: 135, 710: 136, 8240: 137, 352: 138, 8249: 139, 338: 140, 381: 142, 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149, 8211: 150, 8212: 151, 732: 152, 8482: 153, 353: 154, 8250: 155, 339: 156, 382: 158, 376: 159 };
+  const W1252W = { 128: 556, 133: 1000, 145: 222, 146: 222, 147: 333, 148: 333, 149: 350, 150: 556, 151: 1000, 153: 1000 };
+  const LAT = { 223: 611, 230: 889, 198: 1000, 248: 611, 216: 778, 215: 584, 247: 584, 169: 737, 174: 737, 176: 400, 177: 584, 161: 333, 191: 611, 171: 556, 187: 556, 160: 278 };
+  const enc = c => c >= 32 && c <= 126 ? c : c >= 160 && c <= 255 ? c : (W1252[c] || -1);
+  const wOf = code => { if (code <= 126) return HW[code - 32]; if (code >= 128 && code <= 159) return W1252W[code] || 556; if (LAT[code]) return LAT[code]; const b = String.fromCharCode(code).normalize('NFD')[0]; const bc = b.charCodeAt(0); return bc >= 32 && bc <= 126 ? HW[bc - 32] : 556; };
+  const bin = s => { const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; };
+  const pdfStr = s => { let o = ''; for (const ch of s) { const k = enc(ch.codePointAt(0)); if (k < 0) continue; o += (k < 32 || k > 126 || k === 40 || k === 41 || k === 92) ? '\\' + k.toString(8).padStart(3, '0') : String.fromCharCode(k); } return o; };
+  const PW = 595.28, PH = 841.89, PM = 56, PT = 60, PB = 70, PCW = PW - 2 * PM;
+  const TXT = [.114, .106, .18], MUT = [.47, .44, .55], ACC = [.56, .45, .84], LNE = [.88, .87, .92];
+
+  function pdfBlocks(body) {
+    const clean = s => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/<\/?u>/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1$2');
+    const out = []; let m;
+    for (const raw of String(body || '').replace(/\r/g, '').replace(/\t/g, '    ').split('\n')) {
+      const ln = raw.replace(/\s+$/, '');
+      if (!ln.trim()) { out.push({ k: 'gap' }); continue; }
+      if ((m = ln.match(/^\s*(#{1,3})\s+(.*)$/))) out.push({ k: m[1].length === 1 ? 'h1' : 'h2', t: clean(m[2]) });
+      else if ((m = ln.match(/^\s*[-*•]\s+\[( |x|X)\]\s*(.*)$/))) out.push({ k: 'todo', done: m[1] !== ' ', t: clean(m[2]) });
+      else if ((m = ln.match(/^\s*[-*•]\s+(.*)$/))) out.push({ k: 'li', t: clean(m[1]) });
+      else if ((m = ln.match(/^\s*(\d+)[.)]\s+(.*)$/))) out.push({ k: 'num', n: m[1] + '.', t: clean(m[2]) });
+      else out.push({ k: 'p', t: clean(ln) });
     }
-    if (!editingId) { menuView(); toast('Save the note first, then share its link', 'warn'); return; }
-    const url = location.origin + location.pathname.replace(/[^/]*$/, '') + '?note=' + encodeURIComponent(editingId);
-    ctx.url = url;
-    show(`<div class="vs-h"><button type="button" class="vs-back" data-a="menu" aria-label="Back">${ic('back')}</button><h3 id="vsT">Share as link</h3></div>
-      <div class="vs-warn">${ic('info')}<div><b>This is a local link, not a public one.</b><p>It contains only this note’s ID, never its text, so nothing private is placed in the link. It opens the note only on a device and browser where this note already exists, like this phone. Anyone else will just see VOID.</p><p>A link that anyone can open needs a real publishing service. VOID has no server and does not upload your notes, so it can’t make one.</p></div></div>
-      <div class="vs-url" id="vsUrl">${safe(url)}</div>
-      <div class="vs-btns"><button type="button" class="btn primary grow" data-a="linkshare">${ic('upload')}<span>Share local link</span></button><button type="button" class="btn grow" data-a="linkcopy">Copy link</button></div>`);
+    while (out.length && out[out.length - 1].k === 'gap') out.pop();
+    return out;
+  }
+
+  /* one layout for both modes; meas(text,size,bold) returns width in points */
+  function pdfLayout(title, blocks, meas) {
+    const pages = [[]]; let y = PT, p = 0;
+    const put = op => pages[p].push(op);
+    const room = h => y + h <= PH - PB;
+    const next = () => { pages.push([]); p++; y = PT; };
+    const wrap = (txt, size, bold, w) => {
+      const out = []; let line = '';
+      for (const wd of txt.split(' ')) {
+        const t = line ? line + ' ' + wd : wd;
+        if (meas(t, size, bold) <= w) { line = t; continue; }
+        if (line) { out.push(line); line = ''; }
+        if (meas(wd, size, bold) <= w) { line = wd; continue; }
+        for (const ch of Array.from(wd)) { const t2 = line + ch; if (line && meas(t2, size, bold) > w) { out.push(line); line = ch; } else line = t2; }
+      }
+      out.push(line); return out;
+    };
+    /* title block */
+    if (title) {
+      const tl = wrap(title, 22, true, PCW);
+      tl.forEach(l => { if (!room(28)) next(); y += 22; put({ t: 'text', x: PM, y, s: l, size: 22, bold: true, c: TXT }); y += 6; });
+      y += 4; put({ t: 'rect', x: PM, y, w: 34, h: 3, c: ACC, fill: true }); y += 3 + 18;
+    }
+    const BS = 11, BL = 16.5;
+    const lines = (txt, size, bold, w, lead, x, col, before) => {
+      const ls = wrap(txt, size, bold, w);
+      ls.forEach((l, i) => { if (!room(lead + (i === 0 ? before : 0))) { next(); } else if (i === 0) y += before; y += lead; put({ t: 'text', x, y: y - (lead - size) / 2 - size * .12, s: l, size, bold, c: col }); });
+      return ls.length;
+    };
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (b.k === 'gap') { y += 8; continue; }
+      if (b.k === 'h1' || b.k === 'h2') { const sz = b.k === 'h1' ? 16 : 13.5, ld = b.k === 'h1' ? 22 : 19; if (!room(ld + BL + 8)) next(); lines(b.t, sz, true, PCW, ld, PM, TXT, 8); continue; }
+      if (b.k === 'p') { lines(b.t, BS, false, PCW, BL, PM, TXT, 0); continue; }
+      const IND = 18, x = PM + IND;
+      if (!room(BL)) next();
+      const top = y;
+      const n = lines(b.t, BS, false, PCW - IND, BL, x, b.k === 'todo' && b.done ? MUT : TXT, 0);
+      /* marker is drawn on the first line of the item; it may have moved to a new page with it */
+      const fy = pages[p].filter(o => o.t === 'text').slice(-n)[0];
+      const by = fy ? fy.y : y;
+      if (b.k === 'li') put({ t: 'dot', x: PM + 5, y: by - 3.6, r: 1.7, c: ACC });
+      else if (b.k === 'num') put({ t: 'text', x: PM, y: by, s: b.n, size: BS, bold: true, c: ACC });
+      else { put({ t: 'box', x: PM, y: by - 8.6, w: 9.5, h: 9.5, c: b.done ? ACC : MUT, fill: b.done }); if (b.done) put({ t: 'tick', x: PM, y: by - 8.6 }); }
+    }
+    return pages;
+  }
+
+  const rgb = c => c.map(v => v.toFixed(3)).join(' ');
+  function pdfTextStream(ops, n, N, title) {
+    let s = '1 J 1 j\n';
+    const txt = (x, y, str, size, bold, c) => { s += `BT /F${bold ? 2 : 1} ${size} Tf ${rgb(c)} rg 1 0 0 1 ${x.toFixed(2)} ${(PH - y).toFixed(2)} Tm (${pdfStr(str)}) Tj ET\n`; };
+    for (const o of ops) {
+      if (o.t === 'text') txt(o.x, o.y, o.s, o.size, o.bold, o.c);
+      else if (o.t === 'rect') s += `${rgb(o.c)} rg ${o.x.toFixed(2)} ${(PH - o.y - o.h).toFixed(2)} ${o.w} ${o.h} re f\n`;
+      else if (o.t === 'line') s += `${rgb(o.c)} RG ${o.w} w ${o.x1.toFixed(2)} ${(PH - o.y1).toFixed(2)} m ${o.x2.toFixed(2)} ${(PH - o.y2).toFixed(2)} l S\n`;
+      else if (o.t === 'dot') txt(o.x - 1.7, o.y + 3.3, '•', 11, false, o.c);
+      else if (o.t === 'box') { s += `${rgb(o.c)} ${o.fill ? 'rg' : 'RG'} 1.1 w ${o.x.toFixed(2)} ${(PH - o.y - o.h).toFixed(2)} ${o.w} ${o.h} re ${o.fill ? 'f' : 'S'}\n`; }
+      else if (o.t === 'tick') s += `1 1 1 RG 1.3 w ${(o.x + 2).toFixed(2)} ${(PH - o.y - 5).toFixed(2)} m ${(o.x + 4.1).toFixed(2)} ${(PH - o.y - 7.2).toFixed(2)} l ${(o.x + 7.6).toFixed(2)} ${(PH - o.y - 2.4).toFixed(2)} l S\n`;
+    }
+    return s;
+  }
+  function footerOps(n, N, title, meas) {
+    const ops = [{ t: 'line', x1: PM, y1: PH - 52, x2: PW - PM, y2: PH - 52, w: .6, c: LNE }];
+    let tt = title || 'Untitled'; while (tt.length > 2 && meas(tt, 8.5, false) > PCW * .6) tt = tt.slice(0, -2);
+    if (tt !== (title || 'Untitled')) tt += '…';
+    ops.push({ t: 'text', x: PM, y: PH - 36, s: 'VOID', size: 8, bold: true, c: ACC });
+    ops.push({ t: 'text', x: PM + 30, y: PH - 36, s: tt, size: 8.5, bold: false, c: MUT });
+    const lab = N > 1 ? n + ' / ' + N : ''; if (lab) ops.push({ t: 'text', x: PW - PM - meas(lab, 8.5, false), y: PH - 36, s: lab, size: 8.5, bold: false, c: MUT });
+    return ops;
+  }
+
+  function assemblePdf(title, pageSpecs) {
+    const parts = []; let len = 0; const offs = [];
+    const add = x => { const u = typeof x === 'string' ? bin(x) : x; parts.push(u); len += u.length; };
+    const N = pageSpecs.length, base = 6;
+    const obj = (n, body) => { offs[n] = len; add(n + ' 0 obj\n' + body + '\nendobj\n'); };
+    const stream = (n, dict, data) => { offs[n] = len; const u = typeof data === 'string' ? bin(data) : data; add(n + ' 0 obj\n<<' + dict + '/Length ' + u.length + '>>\nstream\n'); add(u); add('\nendstream\nendobj\n'); };
+    add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    obj(1, '<</Type/Catalog/Pages 2 0 R>>');
+    obj(2, '<</Type/Pages/Count ' + N + '/Kids[' + pageSpecs.map((_, i) => (base + i * 3) + ' 0 R').join(' ') + ']/MediaBox[0 0 ' + PW + ' ' + PH + ']>>');
+    obj(3, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');
+    obj(4, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');
+    let hex = 'FEFF'; for (const u of (title || 'Untitled')) { const c = u.codePointAt(0); if (c > 0xFFFF) { const t = c - 0x10000; hex += (0xD800 + (t >> 10)).toString(16).padStart(4, '0') + (0xDC00 + (t & 1023)).toString(16).padStart(4, '0'); } else hex += c.toString(16).padStart(4, '0'); }
+    const d = new Date(), z = n => String(n).padStart(2, '0');
+    obj(5, '<</Title<' + hex.toUpperCase() + '>/Producer(VOID)/Creator(VOID)/CreationDate(D:' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()) + ')>>');
+    pageSpecs.forEach((ps, i) => {
+      const pn = base + i * 3, cn = pn + 1, im = pn + 2;
+      obj(pn, '<</Type/Page/Parent 2 0 R/Contents ' + cn + ' 0 R/Resources<<' + (ps.jpeg ? '/XObject<</Im0 ' + im + ' 0 R>>' : '/Font<</F1 3 0 R/F2 4 0 R>>') + '>>>>');
+      stream(cn, '', ps.jpeg ? 'q ' + PW + ' 0 0 ' + PH + ' 0 0 cm /Im0 Do Q' : ps.content);
+      if (ps.jpeg) stream(im, '/Type/XObject/Subtype/Image/Width ' + ps.w + '/Height ' + ps.h + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode', ps.jpeg);
+      else obj(im, 'null');
+    });
+    const total = base + N * 3, xo = len;
+    let x = 'xref\n0 ' + total + '\n0000000000 65535 f \n';
+    for (let n = 1; n < total; n++) x += String(offs[n]).padStart(10, '0') + ' 00000 n \n';
+    add(x + 'trailer\n<</Size ' + total + '/Root 1 0 R/Info 5 0 R>>\nstartxref\n' + xo + '\n%%EOF\n');
+    const out = new Uint8Array(len); let p = 0; for (const u of parts) { out.set(u, p); p += u.length; }
+    return new Blob([out], { type: 'application/pdf' });
+  }
+
+  async function makePdf(title, body) {
+    const blocks = pdfBlocks(body);
+    const all = (title || '') + blocks.map(b => b.t || '').join('');
+    const simple = Array.from(all).every(ch => enc(ch.codePointAt(0)) >= 0);
+    if (simple) {
+      const meas = (t, size, bold) => { let w = 0; for (const ch of t) w += wOf(enc(ch.codePointAt(0))); return w * size / 1000 * (bold ? 1.08 : 1.01); };
+      const pages = pdfLayout(title, blocks, meas), N = pages.length;
+      return { blob: assemblePdf(title, pages.map((ops, i) => ({ content: pdfTextStream(ops.concat(footerOps(i + 1, N, title, meas))) }))), pages: N, mode: 'text' };
+    }
+    try { if (document.fonts && document.fonts.load) await Promise.all(['400 16px Manrope', '700 16px Manrope'].map(f => document.fonts.load(f))); } catch {}
+    const FONT = '"Manrope",-apple-system,Roboto,"Noto Sans","Segoe UI","Helvetica Neue",Arial,sans-serif', S = 2.2;
+    const mc = document.createElement('canvas').getContext('2d');
+    const meas = (t, size, bold) => { mc.font = (bold ? '700 ' : '400 ') + size * 10 + 'px ' + FONT; return mc.measureText(t).width / 10; };
+    const pages = pdfLayout(title, blocks, meas), N = pages.length, specs = [];
+    for (let i = 0; i < N; i++) {
+      const cv = document.createElement('canvas'); cv.width = Math.round(PW * S); cv.height = Math.round(PH * S);
+      const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.scale(S, S); g.textBaseline = 'alphabetic'; g.lineCap = g.lineJoin = 'round';
+      const col = c => 'rgb(' + c.map(v => Math.round(v * 255)).join(',') + ')';
+      for (const o of pages[i].concat(footerOps(i + 1, N, title, meas))) {
+        if (o.t === 'text') { g.font = (o.bold ? '700 ' : '400 ') + o.size + 'px ' + FONT; g.fillStyle = col(o.c); g.fillText(o.s, o.x, o.y); }
+        else if (o.t === 'rect') { g.fillStyle = col(o.c); g.fillRect(o.x, o.y, o.w, o.h); }
+        else if (o.t === 'line') { g.strokeStyle = col(o.c); g.lineWidth = o.w; g.beginPath(); g.moveTo(o.x1, o.y1); g.lineTo(o.x2, o.y2); g.stroke(); }
+        else if (o.t === 'dot') { g.fillStyle = col(o.c); g.beginPath(); g.arc(o.x, o.y, o.r, 0, 7); g.fill(); }
+        else if (o.t === 'box') { g.lineWidth = 1.1; g.strokeStyle = col(o.c); g.fillStyle = col(o.c); g.beginPath(); g.roundRect(o.x, o.y, o.w, o.h, 2); o.fill ? g.fill() : g.stroke(); }
+        else if (o.t === 'tick') { g.strokeStyle = '#fff'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(o.x + 2, o.y + 5); g.lineTo(o.x + 4.1, o.y + 7.2); g.lineTo(o.x + 7.6, o.y + 2.4); g.stroke(); }
+      }
+      const jb = await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('jpeg')), 'image/jpeg', .9));
+      specs.push({ jpeg: new Uint8Array(await jb.arrayBuffer()), w: cv.width, h: cv.height }); cv.width = cv.height = 1;
+    }
+    return { blob: assemblePdf(title, specs), pages: N, mode: 'image' };
+  }
+
+  async function pdfView() {
+    const my = ++token;
+    urls.splice(0).forEach(u => URL.revokeObjectURL(u));
+    const head = t => `<div class="vs-h"><button type="button" class="vs-back" data-a="menu" aria-label="Back">${ic('back')}</button><h3 id="vsT">${t}</h3></div>`;
+    show(head('Share as PDF') + '<div class="vs-load"><i></i><span>Building your PDF…</span></div>');
+    let r;
+    try { r = await makePdf(ctx.title, ctx.body); } catch { if (my === token) show(head('Couldn’t make the PDF') + '<p class="vs-p">Something went wrong while building the file. Try sharing as text instead.</p><div class="vs-btns"><button type="button" class="btn primary grow" data-a="text">Share as text</button></div>'); return; }
+    if (my !== token) return;
+    const name = slug(ctx.title) + '.pdf';
+    ctx.files = [new File([r.blob], name, { type: 'application/pdf' })];
+    show(head('Share as PDF') + `<div class="vs-files"><div class="vs-file"><span>${safe(name)}</span><small>${bytes(r.blob.size)}</small></div></div>
+      <p class="vs-p">${r.pages} page${r.pages > 1 ? 's' : ''} · A4 · ${r.mode === 'text' ? 'Selectable text, so it opens fast in any PDF viewer.' : 'Your note has emoji or non-Latin characters, so each page is stored as a sharp picture to keep every character correct. The text won’t be selectable.'}</p>
+      <div class="vs-btns"><button type="button" class="btn primary grow" data-a="pdfshare">${ic('share')}<span>Share PDF</span></button><button type="button" class="btn grow" data-a="imgsave">Save</button></div>`);
+  }
+  window.__makePdf = makePdf;
+
+  /* ---- share VOID itself (the public website, honestly) ---- */
+  const SITE = 'https://wizy235-pixel.github.io/VOID/';
+  function app() {
+    ctx = { site: SITE };
+    show(`<div class="vs-h"><h3 id="vsT">Share VOID</h3><button type="button" class="vs-x" data-a="close" aria-label="Close">${ic('x')}</button></div>
+      <p class="vs-p">VOID is a website app, not an APK file. Send this link, and your friend can open it in Chrome and install it from there.</p>
+      <div class="vs-url" id="vsUrl">${safe(SITE)}</div>
+      <ol class="vs-steps"><li>Open the link in Chrome on Android.</li><li>Tap the ⋮ menu, then <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open VOID from the home screen. It works offline after the first load.</li></ol>
+      <p class="vs-note" style="margin-top:12px">Android can’t pass an installed website app to another phone as a file, and a phone that’s sent one may report “App not installed”. Send the link instead.</p>
+      <div class="vs-btns"><button type="button" class="btn primary grow" data-a="siteshare">${ic('share')}<span>Share link</span></button><button type="button" class="btn grow" data-a="sitecopy">Copy link</button></div>`);
   }
 
   /* ---- clicks ---- */
@@ -4399,19 +4640,21 @@ syncNav();
     else if (a === 'menu') menuView();
     else if (a === 'text') text(ctx.title, ctx.body);                 /* straight from the tap → native sheet */
     else if (a === 'image') imageView();
-    else if (a === 'link') linkView();
+    else if (a === 'pdf') pdfView();
+    else if (a === 'pdfshare') files(ctx.files, { title: ctx.title, closeOnShare: true, okMsg: 'PDF shared', note: 'The app you send it to opens it in its own PDF viewer.' });
     else if (a === 'theme') imageView(b.dataset.t);
-    else if (a === 'imgshare') files(ctx.files, { title: ctx.title, closeOnShare: true, note: 'Saved exactly as generated. The app you send it to may compress it.' });
+    else if (a === 'imgshare') files(ctx.files, { title: ctx.title, closeOnShare: true, okMsg: 'Image shared', note: 'Saved exactly as generated. The app you send it to may compress it.' });
     else if (a === 'imgsave') { ctx.files.forEach((f, i) => setTimeout(() => dl(f, f.name), i * 350)); toast(ctx.files.length > 1 ? 'Downloading ' + ctx.files.length + ' images' : 'Download started'); }
     else if (a === 'save') { (ctx.saveFiles || []).forEach((f, i) => setTimeout(() => dl(f, f.name), i * 350)); toast('Download started'); }
     else if (a === 'copy') copy(ctx.full);
     else if (a === 'savetxt') { dl(new Blob([ctx.full], { type: 'text/plain' }), slug(ctx.title) + '.txt'); toast('Download started'); }
-    else if (a === 'linkshare') { if (navigator.share) native({ title: ctx.title || 'VOID note', url: ctx.url }).then(r => { if (r === 'failed') { copy(ctx.url); } }); else copy(ctx.url); }
-    else if (a === 'linkcopy') copy(ctx.url);
+    else if (a === 'siteshare') { if (navigator.share) native({ title: 'VOID', text: 'VOID, a private notepad that works offline:', url: ctx.site }).then(r => { if (r === 'failed') copy(ctx.site); }); else copy(ctx.site); }
+    else if (a === 'sitecopy') copy(ctx.site);
   });
   $('#shareNoteBtn').onclick = menu;
+  $('#shareAppBtn').onclick = app;
 
-  window.VoidShare = { files, text, close, isOpen, active: () => sharing };
+  window.VoidShare = { files, text, app, close, isOpen, active: () => sharing };
 })();
 
 /* ============ v0.9: global navigation ============
