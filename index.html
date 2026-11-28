@@ -1793,6 +1793,25 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
 .vt-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .vt-row span{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
 .vault .bk-status{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--muted)}.vault .bk-status.err{color:var(--danger)}
+
+/* ============ v1.2: calmer reload + theme fade ============ */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition:background-color .42s ease,color .42s ease,border-color .42s ease,fill .42s ease,stroke .42s ease,box-shadow .42s ease,opacity .25s ease!important}
+.ptr-glow{opacity:calc(var(--p)*.32);background:radial-gradient(60% 100% at 50% 0,var(--accent-glow),transparent 70%)}
+.ptr-svg{filter:drop-shadow(0 6px 12px rgba(0,0,0,.28))}
+.ptr-svg .rim{stroke:rgba(255,255,255,.22)}
+.ptr-svg .spec{fill:rgba(255,255,255,.4)}
+.ptr-svg .spec2{fill:rgba(255,255,255,.12)}
+.ptr-arc{stroke-width:3;filter:none}
+.ptr-label{font-weight:700;opacity:.92}
+.ptr[data-state=loading] .ptr-arcwrap{animation-duration:1.3s}
+.ptr[data-state=loading] .i-rf{animation-duration:1.3s}
+.ptr[data-state=loading] .ptr-orb{animation:ptrWobble 2.4s ease-in-out infinite}
+@keyframes ptrPop{0%{transform:scale(1)}40%{transform:scale(1.07,.95)}70%{transform:scale(.98,1.03)}100%{transform:scale(1)}}
+@keyframes ptrWobble{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.975)}}
+@keyframes ptrRipple{0%{opacity:.28;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+.ptr.leave .ptr-svg,.ptr.leave .ptr-ico,.ptr.leave .ptr-label{transition:opacity .4s ease}
+@media(prefers-reduced-motion:reduce){.theme-fade *{transition:none!important}}
 </style>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
@@ -1859,7 +1878,7 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
     <div class="hx-tiles" id="qaRow">
       <button type="button" class="hx-tile pri" id="homeCreateBtn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><b>New note</b></button>
       <button type="button" class="hx-tile" id="qcBtn"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b>Quick</b></button>
-      <button type="button" class="hx-tile" id="foldersQuick"><svg class="ic" aria-hidden="true"><use href="#i-library"/></svg><b>Notes</b></button>
+      <button type="button" class="hx-tile" id="foldersQuick"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><b>Folders</b></button>
     </div>
     <div class="stats" id="homeStats"><span id="statNotes">0</span><span id="statPinned">0</span><span id="statFav">0</span></div>
     <div class="recent-wrap" id="pinWrap" hidden><div class="recent-head"><h2>Pinned</h2></div><div class="qchips" id="pinList"></div></div>
@@ -1884,7 +1903,7 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
         <button type="button" class="text-btn" id="searchCancel">Cancel</button>
       </div>
       <div class="head-right">
-        <button type="button" class="icon-btn" id="notesFoldersBtn" aria-label="Folders"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg></button>
+        <button type="button" class="icon-btn" id="notesFoldersBtn" aria-label="Folders"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></button>
         <button class="icon-btn" id="sortBtn" aria-label="Sort">
           <svg class="ic" aria-hidden="true"><use href="#i-sort"/></svg>
         </button>
@@ -2098,7 +2117,7 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
   <nav class="bottom-nav" aria-label="Main">
     <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
     <button class="nav-btn active" data-nav="home" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><small>Home</small></button>
-    <button class="nav-btn" data-nav="folders"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg><small>Folders</small></button>
+    <button class="nav-btn" data-nav="notes"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg><small>Notes</small></button>
     <button class="nav-btn" data-nav="settings"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg><small>Settings</small></button>
   </nav>
   <button class="add-btn fab-plus" id="navCreateBtn" aria-label="New note"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
@@ -2421,8 +2440,7 @@ function anyTabOpen() { return TABS.find(t => $('#' + t).classList.contains('ope
 function syncNav() {
   const open = anyTabOpen();
   document.body.classList.toggle('tab-open', !!open);
-  const cur = open === 'notesScreen' ? 'home'
-           : open === 'foldersScreen' ? 'folders'
+  const cur = (open === 'notesScreen' || open === 'foldersScreen') ? 'notes'
            : (open === 'settingsScreen' || open === 'privacyScreen') ? 'settings'
            : open === 'deletedScreen' ? 'settings'
            : 'home';
@@ -3115,14 +3133,24 @@ function setTheme(t) {
   prefs.theme = t;
   savePrefs();
   const html = document.documentElement;
-  // Kill transitions during swap to prevent flicker
-  html.classList.add('theme-switching');
-  paintThemeState(t);
-  // Force style recalc
-  void html.offsetHeight;
-  // Restore transitions after a short delay
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   clearTimeout(setTheme._t);
-  setTheme._t = setTimeout(() => html.classList.remove('theme-switching'), 90);
+  if (!calm && document.startViewTransition) {
+    /* the browser cross-fades the old and new theme as one picture, so nothing flickers */
+    html.classList.add('theme-vt');
+    const vt = document.startViewTransition(() => paintThemeState(t));
+    const done = () => html.classList.remove('theme-vt');
+    vt.finished.then(done, done);
+  } else if (!calm) {
+    html.classList.add('theme-fade');
+    paintThemeState(t);
+    setTheme._t = setTimeout(() => html.classList.remove('theme-fade'), 520);
+  } else {
+    html.classList.add('theme-switching');
+    paintThemeState(t);
+    void html.offsetHeight;
+    setTheme._t = setTimeout(() => html.classList.remove('theme-switching'), 90);
+  }
   toast(THEMES[t].n + ' theme on');
 }
 
@@ -3140,7 +3168,6 @@ $$('.nav-btn').forEach(btn => {
     const target = btn.dataset.nav;
     if (target === 'home') { closeAllScreens(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     else if (target === 'notes') { openLibrary(); }
-    else if (target === 'folders') { renderFolders(); openScreen('foldersScreen'); }
     else if (target === 'settings') { openScreen('settingsScreen'); }
   });
 });
@@ -3149,8 +3176,8 @@ $('#navCreateBtn').onclick = () => openEditor(null, null);
 $('#homeCreateBtn').onclick = () => openEditor(null, null);
 $('#homeSettingsBtn').onclick = () => openScreen('settingsScreen');
 $('#openNotesBtn').onclick = () => openLibrary();
-const goFolders = () => { renderFolders(); openScreen('foldersScreen'); };
-$('#foldersQuick').onclick = () => openLibrary();
+const goFolders = () => { const cur = anyTabOpen(); PARENT.foldersScreen = cur === 'notesScreen' ? cur : ''; renderFolders(); openScreen('foldersScreen'); };
+$('#foldersQuick').onclick = () => goFolders();
 $('#notesFoldersBtn').onclick = goFolders;
 
 // Screen close buttons
@@ -3158,6 +3185,7 @@ $$('[data-close]').forEach(b => {
   b.onclick = () => {
     const id = b.dataset.close;
     if (id === 'deletedScreen') { openScreen(PARENT.deletedScreen || 'notesScreen'); return; }
+    if (id === 'foldersScreen' && PARENT.foldersScreen) { PARENT.foldersScreen = ''; openScreen('notesScreen'); return; }
     setOpen($('#' + id), false);
     syncNav();
     if (id === 'notesScreen') { paintHome(); }
