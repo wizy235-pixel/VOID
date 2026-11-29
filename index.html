@@ -18,7 +18,8 @@ try{
   var p = JSON.parse(localStorage.getItem('void.prefs.v3') || '{}');
   var t = p && p.theme;
   if(t === 'obsidian' || t === 'aurora' || t === 'paper') t = (t === 'paper') ? 'light' : 'dark';
-  if(t !== 'dark' && t !== 'light') t = 'dark';
+  if(t !== 'dark' && t !== 'light' && t !== 'system') t = 'system';
+  if(t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', t);
   var m = document.querySelector('meta[name=theme-color]');
   if(m) m.setAttribute('content', t === 'light' ? '#f4f1ec' : '#040406');
@@ -1812,6 +1813,110 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
 @keyframes ptrRipple{0%{opacity:.28;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
 .ptr.leave .ptr-svg,.ptr.leave .ptr-ico,.ptr.leave .ptr-label{transition:opacity .4s ease}
 @media(prefers-reduced-motion:reduce){.theme-fade *{transition:none!important}}
+
+/* ============ v1.3 ============ */
+.themes{grid-template-columns:repeat(3,1fr);max-width:420px}
+.theme-opt{padding:0 6px;gap:6px}
+[data-theme-pick=system]{--p-bg:linear-gradient(90deg,#08080c 50%,#f4f1ec 50%);--p-acc:#a78bfa}
+/* compact liquid-glass info sheet */
+.vp-infop{left:12px;right:12px;top:auto;bottom:calc(var(--safe-b,0px) + 12px);width:auto;max-width:380px;margin:0 auto;padding:6px 18px 12px;border-radius:26px;transform-origin:50% 100%;font-size:14px;animation:vpSheet .32s cubic-bezier(.2,1.25,.35,1) both;box-shadow:0 18px 50px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
+.vp-infop.out{animation:vpSheetOut .17s ease-in both}
+@keyframes vpSheet{from{opacity:0;transform:translateY(26px) scale(.97)}}
+@keyframes vpSheetOut{to{opacity:0;transform:translateY(18px) scale(.98)}}
+.vp-grab{display:block;width:34px;height:4px;border-radius:2px;margin:4px auto 6px;background:rgba(255,255,255,.3)}
+.vp:after{content:none!important}
+.vp-infop{background:rgba(24,22,34,.94);z-index:6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.vp:has(.vp-infop:not([hidden])) .vp-bot{opacity:0;pointer-events:none;transition:opacity .2s}
+.vp-infop h4{display:flex;align-items:center;justify-content:space-between;margin:0 0 2px;font-size:15px;font-weight:750}
+.vp-infop h4 button{width:auto;height:34px;min-width:56px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:750;justify-content:center;background:rgba(255,255,255,.16)}
+.vp-infop div{padding:9px 0;font-size:14px}
+/* liquid wave progress */
+.vp-track .vp-prog{top:50%;bottom:auto;height:14px;margin-top:-7px;background:none;overflow:hidden;border-radius:0;filter:drop-shadow(0 0 3px rgba(196,163,240,.75))}
+.vp-prog::before{content:"";position:absolute;left:0;top:0;height:14px;width:calc(100% + 28px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 7Q7 1 14 7T28 7' fill='none' stroke='%23d9c4ff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/28px 14px;animation:vpWave 1.3s linear infinite;animation-play-state:paused;will-change:transform}
+.vp.playing .vp-prog::before{animation-play-state:running}
+.vp-prog::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 72%,rgba(255,255,255,.9) 1.1px,transparent 1.7px),radial-gradient(circle at 52% 30%,rgba(255,255,255,.75) 1px,transparent 1.6px),radial-gradient(circle at 84% 68%,rgba(255,255,255,.85) 1.2px,transparent 1.8px);animation:vpBub 2.8s ease-in-out infinite;animation-play-state:paused}
+.vp.playing .vp-prog::after{animation-play-state:running}
+@keyframes vpWave{to{transform:translateX(-28px)}}
+@keyframes vpBub{0%,100%{transform:translateY(3px);opacity:.5}50%{transform:translateY(-3px);opacity:1}}
+.vp-knob{background:radial-gradient(circle at 35% 30%,#fff,#e9dcff 70%);box-shadow:0 0 0 4px rgba(196,163,240,.22),0 0 14px rgba(196,163,240,.8),0 2px 6px rgba(0,0,0,.5)}
+.vp-track{background:rgba(255,255,255,.2)}
+/* quiet watermark */
+.vp-wm{position:absolute;left:16px;top:calc(var(--safe-t,0px) + 70px);font:800 9px/1 var(--font);letter-spacing:.34em;font-style:normal;color:#fff;opacity:.3;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.5);transition:opacity .25s}
+.vp.show .vp-wm{opacity:.16}
+/* export card */
+.xfer{position:fixed;left:14px;right:14px;bottom:calc(var(--nav-h,96px) + 12px);z-index:95;margin:0 auto;max-width:400px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:22px;overflow:hidden;color:var(--text);background:var(--bg-2);border:1px solid var(--line-strong);box-shadow:var(--sh-2);opacity:0;transform:translateY(18px) scale(.97);transition:opacity .2s,transform .4s cubic-bezier(.2,1.3,.35,1)}
+.xfer.show{opacity:1;transform:none}
+.xf-ic{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);overflow:hidden}
+.xf-ic i{position:absolute;bottom:-4px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.9;animation:xfB 1.6s ease-in infinite}
+.xf-ic i:nth-child(1){left:7px}.xf-ic i:nth-child(2){left:15px;animation-delay:.5s}.xf-ic i:nth-child(3){left:23px;animation-delay:1s}
+@keyframes xfB{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-38px);opacity:0}}
+.xfer:not(.busy) .xf-ic i{animation:none;opacity:0}
+.xfer.ok .xf-ic{background:var(--success);}.xfer.err .xf-ic{background:var(--danger)}
+.xf-t{flex:1;min-width:0}.xf-t b{display:block;font-size:14px;font-weight:800}.xf-t small{display:block;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xf-a{display:flex;gap:6px}.xf-a button{height:40px;min-width:56px;padding:0 14px;border-radius:14px;font-size:13.5px;font-weight:800;background:var(--surface-3);border:1px solid var(--line-strong);color:var(--text)}
+.xf-a button:first-child{background:var(--grad);color:var(--accent-ink);border:0}
+.xf-bar{position:absolute;left:0;bottom:0;height:3px;width:40%;background:var(--grad);border-radius:3px;animation:xfBar 1.4s ease-in-out infinite;display:none}
+.xfer.busy .xf-bar{display:block}
+@keyframes xfBar{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+/* spring press feedback */
+.btn,.icon-btn,.nav-btn,.hx-tile,.list-row,.fab-plus{transition:transform .38s cubic-bezier(.34,1.56,.64,1),background-color .2s,box-shadow .2s}
+.btn:active,.icon-btn:active,.nav-btn:active,.list-row:active,.fab-plus:active{transform:scale(.93);transition-duration:.07s}
+.vt-strip i{position:relative;overflow:hidden}
+.vt-strip i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-100%);animation:vtSheen 5s ease-in-out infinite}
+@keyframes vtSheen{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.note-row,.recent-card,.list-row{content-visibility:auto;contain-intrinsic-size:auto 72px}
+@media(prefers-reduced-motion:reduce){.vp-prog::before,.vp-prog::after,.xf-ic i,.xf-bar,.vt-strip i::after,.vp-infop{animation:none!important}.xfer,.btn,.icon-btn,.nav-btn{transition:none!important}}
+
+/* ============ v1.4: split-screen, floating-window and resizable layouts ============ */
+:root{--shell:760px;--gap:max(0px,calc((100vw - var(--shell))/2))}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+/* wide windows: nav, + button and every page share one centred column */
+.bottom-nav{left:calc(var(--gap) + 14px);width:min(calc(100vw - 2*var(--gap) - var(--cap-h) - 38px),330px)}
+.fab-plus{right:calc(var(--gap) + 14px)}
+.screen:not(.editor)>:not(.screen-head){margin-inline:var(--gap)}
+.screen:not(.editor)>.screen-head{padding-inline:calc(var(--gap) + 14px)}
+.screen.editor{padding-inline:var(--gap)}
+/* popups never outgrow the window */
+.sheet,.vm{max-height:calc(var(--app-h,100dvh) - 20px);overflow-y:auto;overscroll-behavior:contain}
+.vm-wrap,.vm-back{overflow-y:auto}
+/* short windows: top/bottom split screen, small floating windows, landscape */
+@media(max-height:560px){
+  :root{--cap-h:52px;--nav-h:80px}
+  .nav-btn small,.nav-btn.active small{display:none}.nav-btn,.nav-btn.active{flex-direction:row}.nav-btn .ic{width:24px;height:24px}
+  .hx-hero{padding:14px 16px 12px;border-radius:28px}.hx-tile{height:68px;gap:8px;padding:10px 12px;border-radius:22px}
+  .screen-head{padding-top:calc(var(--safe-t) + 6px);padding-bottom:6px}
+  .vault{padding:16px 14px 14px}.vt-fig{margin:8px 0}.vt-fig b{font-size:34px}
+  .sheet{padding-top:8px;padding-bottom:calc(var(--safe-b) + 12px)}
+  .sheet-actions .btn{height:50px;min-height:50px}
+  .xfer{bottom:calc(var(--nav-h,80px) + 6px)}
+  .vp-top{padding:calc(var(--safe-t,0px) + 4px) 12px 16px}
+  .vp-mid .vp-btn{width:44px;height:44px}.vp-play{width:56px!important;height:56px!important}
+  .vp-panel{padding:2px 12px 4px;border-radius:20px}.vp-seek{height:30px}
+  .vp-pop{bottom:calc(var(--safe-b,0px) + 80px)}.vp-wm{top:calc(var(--safe-t,0px) + 56px)}
+  .vp-infop{padding-bottom:6px}.vp-infop div{padding:6px 0}
+}
+@media(max-height:380px){.nav-btn .ic{width:22px;height:22px}:root{--cap-h:46px}.hx-tiles{display:none}}
+/* narrow windows: side-by-side split screen and slim floating windows */
+@media(max-width:380px){
+  :root{--px:14px}
+  .screen-head{gap:6px;padding-inline:10px;flex-wrap:wrap;row-gap:6px}
+  .head-right{margin-left:auto;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .screen-head>strong{flex:0 0 auto;max-width:100%}
+  .icon-btn,.back{width:40px;height:40px}
+  .hx-tiles{grid-template-columns:1fr 1fr}.hx-tile.pri{grid-column:1/-1;height:64px;flex-direction:row;align-items:center}
+  .vt-fig b{font-size:36px}
+  .vp-tools .vp-btn{width:38px}.vp-rate{min-width:44px;padding:0 8px}
+}
+@media(max-width:320px){
+  :root{--cap-h:50px}
+  .nav-btn{padding:0 1px}.nav-btn small{font-size:10px}.nav-btn .ic{width:22px;height:22px}
+  .themes{grid-template-columns:1fr}.tsw{display:none}.theme-opt{justify-content:space-between;padding:0 14px}
+  .vt-leg,.vt-acts{grid-template-columns:1fr}.vt-acts .btn.primary,.vt-acts .btn{grid-column:auto}
+  .sheet-actions{flex-direction:column}.sheet-actions .btn{width:100%}
+  .vp-loop,.vp-vol{display:none}
+}
+@media(max-width:240px){.nav-btn small,.nav-btn.active small{display:none}.hx-tiles{grid-template-columns:1fr}.hx-tile{height:56px;flex-direction:row;align-items:center}}
 </style>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
@@ -1965,6 +2070,7 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
       <h3 class="group">Appearance</h3>
       <div class="sg">
       <div class="themes" id="themes" role="radiogroup" aria-label="Theme">
+        <button class="theme-opt" data-theme-pick="system" role="radio" aria-checked="false"><span class="tsw"><i></i></span><span class="tname">System</span><svg class="ic tck" aria-hidden="true"><use href="#i-check"/></svg></button>
         <button class="theme-opt" data-theme-pick="dark" role="radio" aria-checked="true"><span class="tsw"><i></i></span><span class="tname">Dark</span><svg class="ic tck" aria-hidden="true"><use href="#i-check"/></svg></button>
         <button class="theme-opt" data-theme-pick="light" role="radio" aria-checked="false"><span class="tsw"><i></i></span><span class="tname">Light</span><svg class="ic tck" aria-hidden="true"><use href="#i-check"/></svg></button>
       </div></div><h3 class="group">Notes preferences</h3>
@@ -2228,7 +2334,9 @@ const DELETED_KEY = 'void.deleted.v2';
 const FOLDERS_KEY = 'void.folders.v2';
 const PREF = 'void.prefs.v3';
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
-const THEMES = { dark: { n: 'Dark', c: '#040406' }, light: { n: 'Light', c: '#f4f1ec' } };
+const THEMES = { system: { n: 'System', c: '' }, dark: { n: 'Dark', c: '#040406' }, light: { n: 'Light', c: '#f4f1ec' } };
+const sysMQ = matchMedia('(prefers-color-scheme: light)');
+const resolveTheme = t => t === 'system' ? (sysMQ.matches ? 'light' : 'dark') : t;
 const CATS = { personal: { label: 'Personal', icon: 'person' }, ideas: { label: 'Ideas', icon: 'spark' }, work: { label: 'Projects', icon: 'folder' } };
 const SORTS = {
   updated: { label: 'Last edited', icon: 'sort' },
@@ -2242,7 +2350,7 @@ const PARENT = { deletedScreen: 'notesScreen', privacyScreen: 'settingsScreen' }
 let notes = [];
 let deleted = [];
 let folders = [];
-let prefs = { theme: 'dark', sort: 'updated' };
+let prefs = { theme: 'system', sort: 'updated' };
 let editingId = null;
 let activeFilter = 'all';
 let editingNote = null;
@@ -2305,9 +2413,9 @@ function loadPrefs() {
     const p = JSON.parse(localStorage.getItem(PREF) || '{}');
     let t = p && p.theme;
     if (t === 'obsidian' || t === 'aurora' || t === 'paper') t = (t === 'paper') ? 'light' : 'dark';
-    prefs.theme = (t === 'dark' || t === 'light') ? t : 'dark';
+    prefs.theme = (t === 'dark' || t === 'light' || t === 'system') ? t : 'system';
     prefs.sort = ['updated','created','alpha'].includes(p.sort) ? p.sort : 'updated'; prefs.defCat = ['personal','ideas','work'].includes(p.defCat) ? p.defCat : '';
-  } catch { prefs.theme = 'dark'; prefs.sort = 'updated'; }
+  } catch { prefs.theme = 'system'; prefs.sort = 'updated'; }
 }
 function savePrefs() {
   try { localStorage.setItem(PREF, JSON.stringify(prefs)); return true; } catch { return false; }
@@ -3123,36 +3231,36 @@ function createFolder() {
 
 /* ============ THEME ============ */
 function paintThemeState(t) {
-  document.documentElement.setAttribute('data-theme', t);
+  const r = resolveTheme(t);
+  document.documentElement.setAttribute('data-theme', r);
   const m = $('meta[name=theme-color]');
-  if (m) m.setAttribute('content', THEMES[t].c);
+  if (m) m.setAttribute('content', THEMES[r].c);
   $$('[data-theme-pick]').forEach(b => b.setAttribute('aria-checked', b.dataset.themePick === t));
+}
+function swapTheme(t) {
+  const html = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  clearTimeout(setTheme._t);
+  if (!calm && document.startViewTransition) {
+    html.classList.add('theme-vt');
+    const vt = document.startViewTransition(() => paintThemeState(t)), done = () => html.classList.remove('theme-vt');
+    vt.finished.then(done, done);
+  } else if (!calm) {
+    html.classList.add('theme-fade'); paintThemeState(t);
+    setTheme._t = setTimeout(() => html.classList.remove('theme-fade'), 520);
+  } else {
+    html.classList.add('theme-switching'); paintThemeState(t); void html.offsetHeight;
+    setTheme._t = setTimeout(() => html.classList.remove('theme-switching'), 90);
+  }
 }
 function setTheme(t) {
   if (!THEMES[t] || t === prefs.theme) return;
-  prefs.theme = t;
-  savePrefs();
-  const html = document.documentElement;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  clearTimeout(setTheme._t);
-  if (!calm && document.startViewTransition) {
-    /* the browser cross-fades the old and new theme as one picture, so nothing flickers */
-    html.classList.add('theme-vt');
-    const vt = document.startViewTransition(() => paintThemeState(t));
-    const done = () => html.classList.remove('theme-vt');
-    vt.finished.then(done, done);
-  } else if (!calm) {
-    html.classList.add('theme-fade');
-    paintThemeState(t);
-    setTheme._t = setTimeout(() => html.classList.remove('theme-fade'), 520);
-  } else {
-    html.classList.add('theme-switching');
-    paintThemeState(t);
-    void html.offsetHeight;
-    setTheme._t = setTimeout(() => html.classList.remove('theme-switching'), 90);
-  }
-  toast(THEMES[t].n + ' theme on');
+  const before = resolveTheme(prefs.theme);
+  prefs.theme = t; savePrefs();
+  if (resolveTheme(t) === before) paintThemeState(t); else swapTheme(t);
+  toast(THEMES[t].n + (t === 'system' ? ' theme on. Following your device.' : ' theme on'));
 }
+/* live: follow the device when System is selected */
+sysMQ.addEventListener('change', () => { if (prefs.theme === 'system') swapTheme('system'); });
 
 /* ============ WIRING ============ */
 loadNotes();
@@ -4038,6 +4146,30 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
   setTimeout(() => { handleLink(); if (hasOnboarded() && !notes.length && !anyTabOpen()) autoTour('create'); }, 600);
 })();
 
+/* ============ Export card (honest progress: busy until the file really exists) ============ */
+window.__xfer = (o) => {
+  let el = document.getElementById('xfer'); if (el) el.remove();
+  el = document.createElement('div'); el.id = 'xfer'; el.className = 'xfer busy'; el.setAttribute('role', 'status');
+  el.innerHTML = '<div class="xf-ic"><i></i><i></i><i></i></div><div class="xf-t"><b></b><small></small></div><div class="xf-a"></div><span class="xf-bar" aria-hidden="true"></span>';
+  document.querySelector('.app, body').appendChild(el);
+  const T = el.querySelector('b'), S = el.querySelector('small'), A = el.querySelector('.xf-a'); let timer = 0;
+  const set = (c, t, sub) => { el.className = 'xfer ' + c + ' show'; T.textContent = t; S.textContent = sub || ''; };
+  const hide = () => { el.classList.remove('show'); setTimeout(() => el.remove(), 320); };
+  requestAnimationFrame(() => set('busy', o.title, o.sub));
+  const api = {
+    ready(d) {
+      set('ok', d.title, d.sub); A.innerHTML = '';
+      const mk = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = fn; A.appendChild(b); };
+      const done = () => { set('ok', 'Saved', d.name); A.innerHTML = ''; clearTimeout(timer); timer = setTimeout(hide, 1800); };
+      mk('Save', () => { const u = URL.createObjectURL(d.blob), a = document.createElement('a'); a.href = u; a.download = d.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000); done(); });
+      try { const f = new File([d.blob], d.name, { type: d.blob.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) mk('Share', () => navigator.share({ files: [f], title: d.name }).then(done, () => {})); } catch {}
+      mk('Close', hide); timer = setTimeout(hide, 20000);
+    },
+    fail(t, sub) { set('err', t, sub); A.innerHTML = '<button type="button">OK</button>'; A.firstChild.onclick = hide; timer = setTimeout(hide, 5000); }
+  };
+  return api;
+};
+
 /* ============ Storage center (v1.1) ============ */
 (() => {
   const fmt = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(b < 10240 ? 1 : 0) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(b < 10485760 ? 2 : 1) + ' MB' : (b / 1073741824).toFixed(2) + ' GB';
@@ -4085,11 +4217,16 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
     toast(gone > 0 || saved > 0 ? `Optimized. ${gone > 0 ? 'Removed ' + gone + ' unused file' + (gone === 1 ? '' : 's') : 'No unused files'}${saved ? ', trimmed ' + fmt(saved) : ''}.` : 'Already optimized. Nothing to clean up.');
   };
   $('#vtExport').onclick = () => {
-    try {
-      const blob = new Blob([JSON.stringify({ app: 'VOID', version: 1, exported: new Date().toISOString(), notes, deleted, folders })], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'void-backup-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      toast('Backup saved. Attachments are not included.');
-    } catch { toast('Could not create the backup', 'warn'); }
+    const btn = $('#vtExport'); if (btn.disabled) return; btn.disabled = true;
+    const card = window.__xfer({ title: 'Preparing backup', sub: 'Gathering your notes…' });
+    setTimeout(() => {
+      try {
+        const blob = new Blob([JSON.stringify({ app: 'VOID', version: 1, exported: new Date().toISOString(), notes, deleted, folders })], { type: 'application/json' });
+        const name = 'void-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        card.ready({ title: 'Backup ready', sub: fmt(blob.size) + ' · notes only, no attachments', blob, name });
+      } catch { card.fail('Couldn’t create the backup', 'Nothing was changed. Try again.'); }
+      btn.disabled = false;
+    }, 60);
   };
   $('#vtImport').onclick = () => $('#vtFile').click();
   $('#vtFile').onchange = async e => {
@@ -4442,7 +4579,7 @@ syncNav();
     root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Video player');
     const fsOK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled), pipOK = !!document.pictureInPictureEnabled;
     root.innerHTML = `<video class="vp-v" playsinline webkit-playsinline preload="auto"></video><div class="vp-hit"></div>
-      <div class="vp-flash l"></div><div class="vp-flash r"></div>
+      <i class="vp-wm" aria-hidden="true">VOID</i><div class="vp-flash l"></div><div class="vp-flash r"></div>
       <div class="vp-load" hidden><i></i></div>
       <div class="vp-err" hidden><div class="vp-errc"><b>Can’t play this video</b><p></p><div class="vp-errb"></div></div></div>
       <div class="vp-ui">
@@ -4470,7 +4607,7 @@ syncNav();
     let hideT = 0, dragging = false, sup = 0, lastTap = 0, tapT = 0, g = null, failed = false, loadT = 0;
 
     const popOpen = () => root.querySelector('.vp-pop:not([hidden])');
-    const closePop = () => { const p = popOpen(); if (p) p.hidden = true; rateB.setAttribute('aria-expanded', 'false'); };
+    const closePop = () => { const p = popOpen(); if (p) { if (p.dataset.pop === 'info' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { p.classList.add('out'); setTimeout(() => { p.hidden = true; p.classList.remove('out'); }, 170); } else p.hidden = true; } rateB.setAttribute('aria-expanded', 'false'); };
     const showUi = () => { root.classList.add('show'); sched(); };
     const sched = () => { clearTimeout(hideT); if (!v.paused && !dragging && !v.ended && !popOpen()) hideT = setTimeout(() => root.classList.remove('show'), 3200); };
     const flash = (side, txt) => { const f = q('.vp-flash.' + side); f.textContent = txt; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
@@ -4485,7 +4622,7 @@ syncNav();
     const infoRows = () => {
       const w = v.videoWidth, h = v.videoHeight, d = v.duration;
       const rows = [['Duration', isFinite(d) ? tm(d) : '—'], ['Resolution', w ? w + ' × ' + h : '—'], ['File size', bytes(blob.size)], ['Format', (blob.type || 'video').replace('video/', '').toUpperCase()]];
-      return rows.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('') + '<p>Shared as the original file, with no re-encoding. The app you send it to may compress it.</p>';
+      return '<i class="vp-grab" aria-hidden="true"></i><h4>Video details<button type="button" data-a="closepop" aria-label="Close details">Done</button></h4>' + rows.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
     };
     const paintMeta = () => { const w = v.videoWidth, d = v.duration; q('.vp-meta').textContent = [isFinite(d) && d ? tm(d) : '', w ? v.videoWidth + '×' + v.videoHeight : '', bytes(blob.size)].filter(Boolean).join(' · '); };
     function saveOriginal() { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = o.title || 'video'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000); toast('Download started'); }
@@ -4581,6 +4718,7 @@ syncNav();
       else if (a === 'loop') { v.loop = !v.loop; pref.loop = v.loop; savePref(); paintLoop(); toast(v.loop ? 'Repeat on' : 'Repeat off'); }
       else if (a === 'mute') { if (v.muted || v.volume === 0) { v.muted = false; if (v.volume === 0) v.volume = 1; } else v.muted = true; }
       else if (a === 'rate') { const p = q('[data-pop=rate]'), was = !p.hidden; closePop(); p.hidden = was; rateB.setAttribute('aria-expanded', String(!was)); sched(); }
+      else if (a === 'closepop') closePop();
       else if (a === 'info') { const p = q('[data-pop=info]'), was = !p.hidden; closePop(); if (!was) { p.innerHTML = infoRows(); p.hidden = false; } sched(); }
       else if (a === 'pip') { (document.pictureInPictureElement ? document.exitPictureInPicture() : v.requestPictureInPicture()).catch(() => toast('Picture in picture isn’t available here', 'warn')); }
       else if (a === 'fs') { const d = document; if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const f = root.requestFullscreen || root.webkitRequestFullscreen; try { const r = f.call(root); r && r.catch && r.catch(() => {}); } catch {} } }
