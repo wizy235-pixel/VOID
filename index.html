@@ -1917,6 +1917,26 @@ body{overflow-x:clip}
   .vp-loop,.vp-vol{display:none}
 }
 @media(max-width:240px){.nav-btn small,.nav-btn.active small{display:none}.hx-tiles{grid-template-columns:1fr}.hx-tile{height:56px;flex-direction:row;align-items:center}}
+
+/* ============ v1.5: accessibility ============ */
+:where(button,[role=button],a,input,select,textarea,summary):focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:inherit}
+.vp :focus-visible{outline-color:#d9c4ff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-delay:0s!important}
+  *:not(.vp-spin):not(.att-spin):not(.xf-bar):not(.ptr-arcwrap):not(.i-rf),*:not(.vp-spin):not(.att-spin)::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* ============ v1.6: consistency fixes ============ */
+.sg .themes{grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;max-width:none}
+@media(max-width:320px){.sg .themes{grid-template-columns:1fr}}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
+.sheet-input:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#selNotesBtn,#selDelBtn{height:34px;padding:0 13px;border-radius:17px;background:var(--surface-3);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--text);margin-right:0}
+#selNotesBtn{margin-left:8px}.screen-head .head-right{margin-left:auto}
+.sheet.open{transition-duration:.46s;transition-timing-function:cubic-bezier(.2,1.12,.35,1)}
+.att-tile{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}.att-tile:active{transform:scale(.96);transition-duration:.07s}
+
+@media(max-width:420px){.screen-head{gap:6px}.screen-head .icon-btn,.screen-head .back{width:40px;height:40px}.screen-head .head-right{gap:6px}}
+.screen-head>strong{flex:0 0 auto}
+.sheet .sheet-input,input.sheet-input{border-radius:16px!important}
 </style>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
@@ -2384,18 +2404,24 @@ function ensureNoteFields(n) {
   };
 }
 
+function quarantine(key, raw) {
+  window.__loadFailed = true;
+  if (raw) { try { if (localStorage.getItem(key + '.bad') === null) localStorage.setItem(key + '.bad', raw); } catch { try { VDB.write(key + '.bad', raw); } catch {} } }
+  setTimeout(() => toast('Some saved data couldn’t be read. A copy was kept on this device.', 'warn'), 1400);
+}
 function loadNotes() {
   try {
     const raw = VDB.read(KEY);
     const parsed = JSON.parse(raw || '[]');
     notes = Array.isArray(parsed) ? parsed.filter(n => n && typeof n === 'object' && typeof n.id === 'string').map(ensureNoteFields) : [];
-  } catch { notes = []; }
+    if (!Array.isArray(parsed)) quarantine(KEY, raw);
+  } catch { notes = []; quarantine(KEY, VDB.read(KEY)); }
 }
 function loadDeleted() {
   try {
     const parsed = JSON.parse(VDB.read(DELETED_KEY) || '[]');
     deleted = Array.isArray(parsed) ? parsed.filter(n => n && typeof n === 'object' && typeof n.id === 'string').map(ensureNoteFields) : [];
-  } catch { deleted = []; }
+  } catch { deleted = []; quarantine(DELETED_KEY, VDB.read(DELETED_KEY)); }
 }
 function loadFolders() {
   try {
@@ -4423,6 +4449,7 @@ syncNav();
   const fmt = b => b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1073741824).toFixed(2) + ' GB';
   window.__mediaGC = async () => {
     let removed = 0;
+    if (window.__loadFailed || VDB.state === 'pending') return 0;   /* never delete files while the note list may be incomplete */
     try { const ref = new Set([...notes, ...deleted].flatMap(n => (n.att || []).map(a => a.id))); cur.forEach(a => ref.add(a.id)); const ks = await keys(), dl = ks.filter(k => !ref.has(k)); await Promise.all(dl.map(del)); removed = dl.length; }
     catch { removed = -1; toast('Could not remove some attachment files. Try again from Storage.', 'warn'); }
     window.__stPaint && window.__stPaint(); return removed;
@@ -4535,7 +4562,9 @@ syncNav();
   sc.addEventListener('click', e => { if (e.target === sc) { body.focus(); const l = body.value.length; body.setSelectionRange(l, l); } });
   sc.addEventListener('scroll', () => ed.classList.toggle('scrolled', sc.scrollTop > 4), { passive: true });
   /* a quick save when the app is backgrounded so nothing typed is lost */
-  document.addEventListener('visibilitychange', () => { if (document.hidden && dirty && ed.classList.contains('open')) saveEditor({ closeAfter: false, silent: true }); });
+  const quick = () => { if (dirty && ed.classList.contains('open')) saveEditor({ closeAfter: false, silent: true }); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) quick(); });
+  addEventListener('pagehide', quick); document.addEventListener('freeze', quick);
 })();
 
 /* ============ v0.9.1: built-in video player (glass UI) ============ */
