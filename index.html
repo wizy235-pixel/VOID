@@ -1937,6 +1937,47 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 @media(max-width:420px){.screen-head{gap:6px}.screen-head .icon-btn,.screen-head .back{width:40px;height:40px}.screen-head .head-right{gap:6px}}
 .screen-head>strong{flex:0 0 auto}
 .sheet .sheet-input,input.sheet-input{border-radius:16px!important}
+
+/* ============ v1.7: update system ============ */
+.upd-pop{position:fixed;z-index:88;left:12px;right:12px;bottom:calc(var(--nav-h,96px) + 10px);max-width:420px;margin:0 auto;padding:12px 14px 10px;border-radius:24px;color:var(--text);background:var(--bg-2);border:1px solid var(--accent-line);box-shadow:var(--sh-2),0 14px 36px -18px var(--accent-glow);opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .42s cubic-bezier(.2,1.2,.35,1),visibility 0s .42s}
+.upd-pop.show{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
+.up-row{display:flex;align-items:center;gap:11px}
+.up-ic{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}.up-ic .ic{width:20px;height:20px}
+.up-t{flex:1;min-width:0}.up-t b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em}.up-t small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.up-chip{flex:none;height:24px;padding:0 9px;border-radius:12px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;background:var(--surface-3);border:1px solid var(--line-strong);color:var(--text)}
+.up-bar{height:4px;border-radius:4px;margin:10px 0 2px;background:var(--line-strong);overflow:hidden}.up-bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--grad);transition:width .35s var(--ease)}
+.up-bar.ind i{width:38%;animation:xfBar 1.4s ease-in-out infinite}.up-bar.off{display:none}
+.up-act{display:flex;align-items:center;gap:8px;margin-top:8px}.up-act span{flex:1}
+.up-act button{height:42px;padding:0 16px;border-radius:15px;font-size:14px;font-weight:800;color:var(--text);background:var(--surface-3);border:1px solid var(--line-strong)}
+.up-act #upGo{background:var(--grad);color:var(--accent-ink);border:0}.up-act #upGo:disabled{opacity:.45}
+.up-act .up-link{background:none;border:0;padding:0 6px;color:var(--accent);font-weight:700}
+.upd-ov{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+.upd-ov.show{opacity:1;visibility:visible;transition-delay:0s}
+.uo-card{width:min(300px,100%);padding:26px 22px 20px;border-radius:28px;text-align:center;color:var(--text);background:var(--bg-2);border:1px solid var(--accent-line);box-shadow:var(--sh-2);transform:scale(.94);transition:transform .45s cubic-bezier(.2,1.25,.35,1)}
+.upd-ov.show .uo-card{transform:none}
+.uo-ring{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--line-strong);border-top-color:var(--accent);animation:uoSpin 1s linear infinite}
+.uo-ring.ok,.uo-ring.err{animation:none;border-color:var(--success);display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--success)}
+.uo-ring.err{border-color:var(--danger);color:var(--danger)}
+@keyframes uoSpin{to{transform:rotate(360deg)}}
+.uo-card b{display:block;font-size:16px;font-weight:800}.uo-card small{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--muted)}
+.uo-card button{margin-top:16px;height:46px;min-width:120px;padding:0 20px;border-radius:16px;font-weight:800;color:var(--text);background:var(--surface-3);border:1px solid var(--line-strong)}
+.upd-wn{position:fixed;inset:0;z-index:125;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .3s}
+.upd-wn.show{opacity:1;visibility:visible;transition-delay:0s}
+.wn-card{text-align:left;width:min(440px,100%);max-height:calc(var(--app-h,100dvh) - 24px);overflow-y:auto;overscroll-behavior:contain;padding:8px 20px calc(var(--safe-b,0px) + 16px);border-radius:28px 28px 0 0;color:var(--text);background:var(--bg-2);border:1px solid var(--line-strong);border-bottom:0;transform:translateY(40px);transition:transform .46s cubic-bezier(.2,1.12,.35,1)}
+.upd-wn.show .wn-card{transform:none}
+.wn-top{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.wn-ok{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--success);background:var(--surface-3);border:2px solid var(--success)}
+.wn-top b{display:block;font-size:17px;font-weight:800}.wn-top small{color:var(--muted);font-size:13px}
+.wn-list{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:9px}
+.wn-list li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.45}.wn-list li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.upd-wn .btn{width:100%;height:54px;border-radius:18px;font-size:16px;font-weight:800}
+.rel{margin:0 0 14px;padding:16px;border-radius:22px;background:var(--surface-2);border:1px solid var(--line)}
+.rel.cur{border-color:var(--accent-line)}
+.rel-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.rel-h b{font-size:16px;font-weight:800}
+.rel-h small{margin-left:auto;color:var(--muted);font-size:12.5px}
+.rel-tag{height:22px;padding:0 9px;border-radius:11px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;background:var(--surface-3);border:1px solid var(--line-strong)}
+.rel-tag.on{color:var(--success);border-color:currentColor}
+@media(prefers-reduced-motion:reduce){.uo-ring{animation:uoSpin 1.6s linear infinite!important}.up-bar.ind i{animation:none!important;width:100%!important;opacity:.5}}
 </style>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
@@ -2085,7 +2126,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
       <strong>Settings</strong>
     </div>
     <div class="screen-content">
-      <div class="set-hero"><img src="icon-192.png" alt="" width="56" height="56"><div><b>VOID</b><small>Version 1.0 · Private · Works offline</small></div></div>
+      <div class="set-hero"><img src="icon-192.png" alt="" width="56" height="56"><div><b>VOID</b><small><span id="heroVer">Version 1.0</span> · Private · Works offline</small></div></div>
 
       <h3 class="group">Appearance</h3>
       <div class="sg">
@@ -2120,10 +2161,29 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
             <button class="list-row" id="privacyBtn"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="row-body"><b>Privacy</b><small>How VOID treats your notes</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
             <button class="list-row" id="installBtn" hidden><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><span class="row-body"><b>Install VOID</b><small id="installSub">Add VOID to your home screen</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
             <button class="list-row" id="shareAppBtn"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span class="row-body"><b>Share VOID</b><small>Send the website link to a friend</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button></div><h3 class="group">About VOID</h3>
+      <h3 class="group">Updates</h3>
+      <div class="sg">
+        <button class="list-row" id="updCheckBtn" type="button"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><span class="row-body"><b>Check for updates</b><small id="updSub">Checking…</small></span></button>
+        <button class="list-row" id="updInstallBtn" type="button" hidden><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="row-body"><b id="updInstallT">Install update</b><small>Ready. Your notes stay safe</small></span></button>
+        <button class="list-row" id="updHistoryBtn" type="button"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b>Update history</b><small>What changed in each release</small></span></button>
+      </div>
       <div class="sg">
       <button class="list-row" id="wnRow" hidden><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span><span class="row-body"><b>What’s new in VOID 1.0</b><small id="wnSub">Writing, selecting and video</small></span></button>
       <button class="list-row" id="tipsRow"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b>Feature tips</b><small>Replay a short walkthrough</small></span></button>
-      <div class="list-row static"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b>VOID 1.0</b><small>Offline-first notepad. Notes stay on this device.</small></span></div></div>
+      <div class="list-row static"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b id="aboutVer">VOID 1.0</b><small>Offline-first notepad. Notes stay on this device.</small></span></div></div>
+    </div>
+  </section>
+
+  <!-- ============ UPDATE HISTORY ============ -->
+  <section class="screen" id="historyScreen" aria-hidden="true">
+    <div class="screen-head">
+      <button class="back" id="historyBack" aria-label="Back to settings"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <strong>Update history</strong>
+    </div>
+    <div class="screen-content">
+      <h1 class="page-title">Update history</h1>
+      <p class="page-sub">Every VOID release and what changed.</p>
+      <div id="historyList"></div>
     </div>
   </section>
 
@@ -2363,8 +2423,8 @@ const SORTS = {
   created: { label: 'Date created', icon: 'sort' },
   alpha:   { label: 'A to Z', icon: 'sort' }
 };
-const TABS = ['notesScreen', 'foldersScreen', 'settingsScreen', 'deletedScreen', 'privacyScreen'];
-const PARENT = { deletedScreen: 'notesScreen', privacyScreen: 'settingsScreen' };
+const TABS = ['notesScreen', 'foldersScreen', 'settingsScreen', 'deletedScreen', 'privacyScreen', 'historyScreen'];
+const PARENT = { deletedScreen: 'notesScreen', privacyScreen: 'settingsScreen', historyScreen: 'settingsScreen' };
 
 /* ============ STATE ============ */
 let notes = [];
@@ -2575,7 +2635,7 @@ function syncNav() {
   const open = anyTabOpen();
   document.body.classList.toggle('tab-open', !!open);
   const cur = (open === 'notesScreen' || open === 'foldersScreen') ? 'notes'
-           : (open === 'settingsScreen' || open === 'privacyScreen') ? 'settings'
+           : (open === 'settingsScreen' || open === 'privacyScreen' || open === 'historyScreen') ? 'settings'
            : open === 'deletedScreen' ? 'settings'
            : 'home';
   $$('.nav-btn').forEach(b => {
@@ -3846,21 +3906,14 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
       try {
         const files = ['index.html', 'manifest.webmanifest'];
         const resps = await withTimeout(Promise.all(files.map(f => fetch(new URL(f, location.href).href, { cache: 'reload' }))), 6000);
-        if (resps && resps.every(r => r && r.ok)) {
-          fresh = true;
-          if (window.caches) {
-            const keys = (await caches.keys()).filter(k => k.startsWith('void-'));
-            for (const k of keys) { const c = await caches.open(k); await Promise.all(files.map((f, i) => c.put(f, resps[i].clone()))); }
-          }
-        }
+        if (resps && resps.every(r => r && r.ok)) fresh = true;
       } catch {}
       try {
         if ('serviceWorker' in navigator) {
           const reg = await withTimeout(navigator.serviceWorker.getRegistration(), 1500);
           if (reg) {
             await withTimeout(reg.update(), 3500);
-            const w = reg.installing || reg.waiting;
-            if (w) { await withTimeout(new Promise(res => { if (w.state === 'activated') return res(); w.addEventListener('statechange', () => { if (w.state === 'activated') res(); }); try { w.postMessage({ type: 'SKIP_WAITING' }); } catch {} }), 2500); }
+            window.__updCheck && window.__updCheck({ manual: false });   /* only looks for an update. Installing is always the user's choice */
           }
         }
       } catch {}
@@ -4028,17 +4081,229 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
   paint();
   setTimeout(maybeShowCard, 4000);
 
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js', { scope: './' }).then(reg => {
-        let had = !!navigator.serviceWorker.controller;
-        navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) toast('VOID updated. Reopen to use the latest version.'); had = true; });
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
-      }).catch(() => {});
-    });
-  }
+  /* service worker registration and updates: see the update system below */
 })();
 
+
+/* ============ Update system (optional, user-controlled) ============ */
+(() => {
+  const KEY = 'void.upd.v1', POLL = 30 * 60 * 1000, MIN_GAP = 10 * 60 * 1000;
+  const st = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+  const nums = v => String(v || '0').split('.').map(n => parseInt(n, 10) || 0);
+  const cmp = (a, b) => { const x = nums(a), y = nums(b); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
+  const kindOf = (from, to, fallback) => { if (!from || from === '0.0.0') return fallback || 'minor'; const a = nums(from), b = nums(to); return b[0] > a[0] ? 'major' : b[1] > a[1] ? 'minor' : 'fix'; };
+  const KL = { major: 'Major update', minor: 'Minor update', fix: 'Bug fixes' };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const fmtDate = d => { try { return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch { return d || ''; } };
+  const U = { reg: null, installed: null, latest: null, phase: 'idle', reason: '', done: 0, total: 0, manual: false, installing: false, checking: false, last: 0, offline: false, supported: false };
+  const ed = $('#editorScreen'), pop = $('#updPop') || (() => {
+    const d = document.createElement('div'); d.id = 'updPop'; d.className = 'upd-pop'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
+    d.innerHTML = '<div class="up-row"><div class="up-ic"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></div><div class="up-t"><b id="upT"></b><small id="upS"></small></div><span class="up-chip" id="upK"></span></div><div class="up-bar" id="upBar"><i></i></div><div class="up-act"><button type="button" class="up-link" id="upMore">What’s new</button><span></span><button type="button" id="upLater">Later</button><button type="button" id="upGo">Update now</button></div>';
+    document.body.appendChild(d); return d; })();
+  const ov = (() => { const d = document.createElement('div'); d.id = 'updOv'; d.className = 'upd-ov'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'uoT');
+    d.innerHTML = '<div class="uo-card"><div class="uo-ring" id="uoRing" aria-hidden="true"></div><b id="uoT"></b><small id="uoS"></small><button type="button" id="uoX" hidden>Close</button></div>'; document.body.appendChild(d); return d; })();
+  const wn = (() => { const d = document.createElement('div'); d.id = 'updWn'; d.className = 'upd-wn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'updWnT');
+    d.innerHTML = '<div class="wn-card"><div class="wn-top"><span class="wn-ok" id="updWnIc" aria-hidden="true">✓</span><div><b id="updWnT"></b><small id="updWnD"></small></div></div><ul class="wn-list" id="updWnL"></ul><button type="button" class="btn primary" id="updWnDone">Done</button></div>'; document.body.appendChild(d); return d; })();
+
+  /* ---- talking to the service worker ---- */
+  const ask = (w, msg, ms = 1800) => new Promise(res => {
+    if (!w) return res(null);
+    const ch = new MessageChannel(), t = setTimeout(() => res(null), ms);
+    ch.port1.onmessage = e => { clearTimeout(t); res(e.data); };
+    try { w.postMessage(msg, [ch.port2]); } catch { clearTimeout(t); res(null); }
+  });
+  const getInstalled = async () => {
+    const s = await ask(U.reg && U.reg.active, { type: 'GET_STATE' });
+    U.installed = s ? (s.active || s.version) : '0.0.0';   /* an older service worker that can't answer is treated as the pre-update-system version */
+    return U.installed;
+  };
+  const fetchLatest = async () => {
+    const r = await fetch('version.json?cb=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!j || typeof j.version !== 'string' || !Array.isArray(j.notes)) throw new Error('bad manifest');
+    return j;
+  };
+  const fetchInstalledManifest = async () => { try { const r = await fetch('version.json'); if (r.ok) return await r.json(); } catch {} return null; };
+  const newer = () => !!(U.latest && U.installed && cmp(U.latest.version, U.installed) > 0);
+
+  /* ---- state ---- */
+  function setPhase(p, reason) { U.phase = p; U.reason = reason || ''; render(); queuePrompt(); }
+  function render() {
+    const sub = $('#updSub'), ib = $('#updInstallBtn'); if (!sub) return;
+    const v = U.latest && U.latest.version, n = newer();
+    ib.hidden = !(n && U.phase === 'ready');
+    if (!ib.hidden) $('#updInstallT').textContent = 'Install VOID ' + v;
+    let t;
+    if (!U.supported) t = 'Available in the installed or hosted app';
+    else if (U.installing) t = 'Installing…';
+    else if (U.checking) t = 'Checking…';
+    else if (n && U.phase === 'ready') t = 'VOID ' + v + ' is ready to install';
+    else if (n && U.phase === 'preparing') t = 'Downloading VOID ' + v + (U.total ? ' (' + U.done + ' of ' + U.total + ')' : '…');
+    else if (n && U.phase === 'failed') t = 'Couldn’t prepare VOID ' + v + '. Tap to retry';
+    else if (U.offline) t = 'You’re offline. Showing VOID ' + (U.installed || '') ;
+    else t = 'VOID ' + (U.installed && U.installed !== '0.0.0' ? U.installed : '') + ' · Up to date';
+    sub.textContent = t.replace('  ', ' ');
+    const hv = $('#heroVer'), av = $('#aboutVer');
+    if (U.installed && U.installed !== '0.0.0') { if (hv) hv.textContent = 'Version ' + U.installed; if (av) av.textContent = 'VOID ' + U.installed; }
+    paintPop();
+  }
+
+  /* ---- compact popup (never over the editor, a sheet, the player or another card) ---- */
+  let popOn = false, ticker = 0;
+  const blocked = () => ed.classList.contains('open') || document.hidden || U.installing
+    || !!document.querySelector('.vp:not(.out),.sheet.open,#onboard.open,#tour.open,#wn.open,.guide.open,#xfer.show,#updOv.show,#updWn.show,.att-view');
+  const wantPop = () => newer() && ['preparing', 'ready', 'failed'].includes(U.phase) && (U.manual || (st.dismissed !== U.latest.version && U.phase !== 'failed'));
+  function paintPop() {
+    const show = wantPop() && !blocked();
+    if (show) {
+      const v = U.latest.version, k = kindOf(U.installed, v, U.latest.type), ready = U.phase === 'ready', fail = U.phase === 'failed';
+      $('#upT').textContent = fail ? 'Couldn’t prepare the update' : 'VOID ' + v + ' is available';
+      $('#upS').textContent = fail ? (U.reason || 'Your current version keeps working.') : ready ? 'Ready to install. Your notes stay safe' : (U.total ? 'Downloading ' + U.done + ' of ' + U.total + ' files' : 'Getting ready…');
+      $('#upK').textContent = KL[k] || 'Update'; $('#upK').hidden = fail;
+      const bar = $('#upBar'); bar.className = 'up-bar' + (fail || ready ? ' off' : U.total ? '' : ' ind'); bar.firstChild.style.width = U.total ? Math.round(U.done / U.total * 100) + '%' : '';
+      const go = $('#upGo'); go.disabled = !ready && !fail; go.textContent = fail ? 'Retry' : ready ? 'Update now' : 'Preparing…';
+      $('#upLater').textContent = fail ? 'Close' : 'Later'; $('#upMore').hidden = fail;
+    }
+    pop.classList.toggle('show', show); popOn = show;
+  }
+  function queuePrompt() { clearInterval(ticker); if (wantPop()) ticker = setInterval(() => { paintPop(); if (!wantPop()) clearInterval(ticker); }, 1500); }
+  $('#upLater').onclick = () => { if (U.latest) { st.dismissed = U.latest.version; save(); } U.manual = false; paintPop(); queuePrompt(); };
+  $('#upGo').onclick = () => { if (U.phase === 'failed') { U.manual = true; check({ manual: true }); } else installNow(); };
+  $('#upMore').onclick = () => showNotes(U.latest, 'preview');
+
+  /* ---- what's new ---- */
+  const wnClose = () => { wn.classList.remove('show'); };
+  function showNotes(rel, mode) {
+    if (!rel) return;
+    const done = mode === 'installed';
+    $('#updWnIc').hidden = !done;
+    $('#updWnT').textContent = done ? 'VOID updated to ' + rel.version : 'What’s new in ' + rel.version;
+    $('#updWnD').textContent = (KL[rel.type] || '') + (rel.date ? ' · ' + fmtDate(rel.date) : '');
+    $('#updWnL').innerHTML = rel.notes.map(x => '<li>' + safe(x) + '</li>').join('');
+    $('#updWnDone').textContent = done ? 'Done' : 'Close';
+    wn.classList.add('show'); $('#updWnDone').focus();
+  }
+  $('#updWnDone').onclick = wnClose;
+  wn.addEventListener('click', e => { if (e.target === wn) wnClose(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (wn.classList.contains('show')) wnClose(); else if (popOn) $('#upLater').click(); } });
+
+  /* ---- tracking a prepared update ---- */
+  function watch(w) {
+    if (!w || w._void) return; w._void = 1;
+    w.addEventListener('statechange', () => { if (w.state === 'installed') track(); else if (w.state === 'redundant' && U.phase === 'preparing') setPhase('failed', U.reason || 'The new files could not be verified'); });
+  }
+  async function track() {
+    const reg = U.reg, want = U.latest.version;
+    const s = await ask(reg.waiting, { type: 'GET_STATE' });
+    if (s && s.version === want && s.complete) return setPhase('ready');
+    const a = await ask(reg.active, { type: 'GET_STATE' });
+    if (a && a.version === want && a.complete && a.active !== want) return setPhase('ready');
+    if (reg.installing) { watch(reg.installing); return setPhase('preparing'); }
+    setPhase('preparing');
+    try { await reg.update(); } catch { return setPhase('failed', 'Couldn’t reach the update server'); }
+    if (reg.installing) { watch(reg.installing); return; }
+    if (reg.waiting) return track();
+    await wait(2500);
+    if (reg.installing) return watch(reg.installing);
+    if (U.phase === 'preparing') setPhase('failed', 'The update files aren’t published yet. Try again shortly');
+  }
+
+  /* ---- checking ---- */
+  async function check(o = {}) {
+    if (!U.supported || U.checking || U.installing) return;
+    U.checking = true; if (o.manual) U.manual = true; render();
+    try {
+      if (!U.installed) await getInstalled();
+      try { U.latest = await fetchLatest(); U.offline = false; }
+      catch { U.offline = true; U.checking = false; render(); if (o.manual) toast(navigator.onLine === false ? 'You’re offline. Try again when connected.' : 'Couldn’t reach the update server. Try again later.', 'warn'); return; }
+      U.last = Date.now();
+      if (newer()) { U.checking = false; if (U.phase === 'idle' || U.phase === 'failed') await track(); else render(); }
+      else { U.checking = false; U.phase = 'idle'; render(); if (o.manual) toast('VOID is up to date'); }
+    } catch { U.checking = false; render(); }
+    U.checking = false; render();
+  }
+  window.__updCheck = check;
+
+  /* ---- installing (only ever started by the user) ---- */
+  const ovShow = (t, s, mode, close) => { $('#uoT').textContent = t; $('#uoS').textContent = s || ''; const r = $('#uoRing'); r.className = 'uo-ring' + (mode ? ' ' + mode : ''); r.textContent = mode === 'ok' ? '✓' : mode === 'err' ? '!' : ''; $('#uoX').hidden = !close; ov.classList.add('show'); if (close) $('#uoX').focus(); };
+  $('#uoX').onclick = () => ov.classList.remove('show');
+  async function installNow() {
+    if (U.installing || U.phase !== 'ready' || !newer()) return;
+    U.installing = true; paintPop(); render();
+    const v = U.latest.version;
+    ovShow('Installing VOID ' + v + '…', 'Your notes are being saved first');
+    try {
+      try { window.dispatchEvent(new Event('pagehide')); } catch {}        /* saves an open note and flushes storage */
+      await wait(350);
+      const reg = U.reg; let w = null;
+      for (const c of [reg.waiting, reg.active]) { const s = await ask(c, { type: 'GET_STATE' }); if (s && s.version === v && s.complete) { w = c; break; } }
+      if (!w) throw new Error('The prepared update is no longer available.');
+      const swap = new Promise(res => navigator.serviceWorker.addEventListener('controllerchange', res, { once: true }));
+      const r = await ask(w, { type: 'ACTIVATE_RELEASE' }, 8000);
+      if (!r || !r.ok) throw new Error('The update could not be activated.');
+      st.pendingNotes = v; save();
+      await Promise.race([swap, wait(3500)]);
+      ovShow('VOID ' + v + ' installed', 'Restarting…', 'ok');
+      await wait(650);
+      location.reload();
+    } catch (e) {
+      U.installing = false; delete st.pendingNotes; save();
+      ovShow('Update not installed', 'Your current version keeps working and nothing was changed. ' + ((e && e.message) || ''), 'err', true);
+      render();
+    }
+  }
+  $('#updInstallBtn').onclick = installNow;
+  $('#updCheckBtn').onclick = () => { if (U.phase === 'ready' && newer()) return installNow(); U.manual = true; if (U.phase === 'failed') U.phase = 'idle'; check({ manual: true }); };
+
+  /* ---- history ---- */
+  async function renderHistory() {
+    const box = $('#historyList'); box.innerHTML = '';
+    const m = (await fetchInstalledManifest()) || U.latest;
+    if (!m) { box.innerHTML = '<p class="page-sub">History isn’t available yet. Open VOID once while online.</p>'; return; }
+    const list = [{ version: m.version, type: m.type, date: m.date, notes: m.notes }, ...(m.history || [])];
+    if (newer() && !list.some(r => r.version === U.latest.version)) list.unshift(U.latest);
+    box.innerHTML = list.map(r => {
+      const inst = r.version === U.installed, avail = newer() && r.version === U.latest.version;
+      return `<article class="rel${inst ? ' cur' : ''}"><div class="rel-h"><b>VOID ${safe(r.version)}</b><span class="rel-tag">${KL[r.type] || 'Update'}</span>${inst ? '<span class="rel-tag on">Installed</span>' : ''}${avail ? '<span class="rel-tag">Available</span>' : ''}<small>${safe(fmtDate(r.date))}</small></div><ul class="wn-list">${(r.notes || []).map(x => '<li>' + safe(x) + '</li>').join('')}</ul></article>`;
+    }).join('');
+  }
+  $('#updHistoryBtn').onclick = () => { openScreen('historyScreen'); renderHistory(); };
+  $('#historyBack').onclick = () => openScreen('settingsScreen');
+
+  /* ---- start up ---- */
+  async function afterInstall() {
+    const inst = U.installed; if (!inst || inst === '0.0.0') return;
+    const need = st.pendingNotes === inst || (st.seen && cmp(inst, st.seen) > 0);
+    if (need) {
+      const m = await fetchInstalledManifest();
+      if (m && m.version === inst) { const t = setInterval(() => { if (!blocked()) { clearInterval(t); showNotes(m, 'installed'); } }, 800); }
+    }
+    delete st.pendingNotes; st.seen = inst; save();
+  }
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    U.supported = true; render();
+    window.addEventListener('load', async () => {
+      try {
+        U.reg = await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' });
+      } catch { U.supported = false; render(); return; }
+      navigator.serviceWorker.addEventListener('message', e => {
+        const d = e.data; if (!d || d.type !== 'VOID_UPDATE' || !U.latest || d.version !== U.latest.version) return;
+        if (d.phase === 'progress') { U.done = d.done; U.total = d.total; if (U.phase !== 'ready') { U.phase = 'preparing'; render(); queuePrompt(); } }
+        else if (d.phase === 'failed') { U.reason = d.reason || ''; }
+      });
+      U.reg.addEventListener('updatefound', () => { watch(U.reg.installing); });
+      await navigator.serviceWorker.ready;
+      await getInstalled(); render();
+      afterInstall();
+      setTimeout(check, 6000);
+      setInterval(() => { if (!document.hidden) check(); }, POLL);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - U.last > MIN_GAP) check(); });
+      addEventListener('online', () => check());
+    });
+  } else render();
+})();
 
 /* ============ v0.6.2 FEATURES ============ */
 (() => {
@@ -5257,7 +5522,7 @@ syncNav();
       if (r.s === 'notesScreen') { renderNotes(); openScreen('notesScreen'); requestAnimationFrame(() => { $('#notesScroll').scrollTop = +r.y || 0; }); }
       else if (r.s === 'foldersScreen') { renderFolders(); openScreen('foldersScreen'); }
       else if (r.s === 'deletedScreen') { renderDeleted(); openScreen('deletedScreen'); }
-      else if (r.s === 'settingsScreen' || r.s === 'privacyScreen') openScreen(r.s);
+      else if (r.s === 'settingsScreen' || r.s === 'privacyScreen' || r.s === 'historyScreen') openScreen(r.s);
       if (r.id) { const n = notes.find(x => x.id === r.id); if (n) openEditor(n, null); }
     } catch {}
     setTimeout(() => { restoring = false; document.documentElement.classList.remove('restoring'); save(); sync(); }, 450);
@@ -5268,7 +5533,7 @@ syncNav();
     || document.body.classList.contains('ms-on') || document.body.classList.contains('searching');
   const depth = () => {
     const t = anyTabOpen();
-    return (t ? 1 : 0) + ((t === 'deletedScreen' || t === 'privacyScreen') ? 1 : 0) + (ed.classList.contains('open') ? 1 : 0) + (overlayOpen() ? 1 : 0);
+    return (t ? 1 : 0) + ((t === 'deletedScreen' || t === 'privacyScreen' || t === 'historyScreen') ? 1 : 0) + (ed.classList.contains('open') ? 1 : 0) + (overlayOpen() ? 1 : 0);
   };
 
   function back() {
@@ -5288,7 +5553,7 @@ syncNav();
     if (ed.classList.contains('open')) { requestCloseEditor(); return true; }
     const t = anyTabOpen();
     if (t === 'deletedScreen') { openScreen(PARENT.deletedScreen || 'notesScreen'); return true; }
-    if (t === 'privacyScreen') { openScreen('settingsScreen'); return true; }
+    if (t === 'privacyScreen' || t === 'historyScreen') { openScreen('settingsScreen'); return true; }
     if (t) { closeAllScreens(); paintHome(); return true; }
     return false;
   }

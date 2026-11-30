@@ -1,0 +1,60 @@
+{
+  "version": "1.2.0",
+  "type": "minor",
+  "date": "2026-11-30",
+  "notes": [
+    "Optional updates: VOID checks for new versions and downloads them quietly in the background",
+    "You choose when to install. Tap Later and your current version keeps working",
+    "What’s New after each update, and an Update History page in Settings",
+    "Updates never touch your notes, folders, settings or attachments"
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "f00d8a9d6e594d3a2b8256e73e8ce44d47d5e611b4993c71a99b56c7c8ddf9b5"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "688592d7563aa23accea6a0600afffd40f0a5baa93557ad5dc5c7d3857b8a445"
+    },
+    {
+      "path": "icon-192.png",
+      "optional": true
+    },
+    {
+      "path": "icon-512.png",
+      "optional": true
+    },
+    {
+      "path": "icon-maskable-512.png",
+      "optional": true
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "optional": true
+    }
+  ],
+  "history": [
+    {
+      "version": "1.1.0",
+      "type": "minor",
+      "date": "2026-11-29",
+      "notes": [
+        "Notes tab in the navigation, with Folders on the Notes page and Home",
+        "System, Light and Dark themes",
+        "New Storage center with a larger on-device database, backup and restore",
+        "Compact video details sheet and a liquid wave progress bar",
+        "Layouts for split-screen and floating windows",
+        "Safer saving, and a kept copy if saved data can’t be read"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "type": "major",
+      "date": "2026-11-28",
+      "notes": [
+        "First release of VOID: private notes that work offline"
+      ]
+    }
+  ]
+}
