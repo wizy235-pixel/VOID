@@ -1,8 +1,8 @@
 /* VOID service worker. One release = one versioned cache.
    - A new release is downloaded and verified in the background into its own cache. It never replaces the running one.
    - The "active release" pointer decides which cache serves the app. It only moves when the user taps Update Now.
-   - No skipWaiting and no clients.claim on their own. Notes live in localStorage/IndexedDB and are never touched here. */
-const VERSION = '1.1.0';
+   - No skipWaiting (except the one-time migration from an older build) and no clients.claim on their own. Notes live in localStorage/IndexedDB and are never touched here. */
+const VERSION = '1.1.1';
 const PREFIX = 'void-shell-', META = 'void-meta', FONTS = 'void-fonts';
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const u = p => new URL(p, self.registration.scope).href;
@@ -73,15 +73,22 @@ async function stage() {
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     try { await (await caches.open(FONTS)).add(new Request('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap', { mode: 'no-cors' })); } catch {}
-    try { await stage(); tell({ phase: 'ready' }); }
+    try {
+      await stage(); tell({ phase: 'ready' });
+      /* MIGRATION: no active-release pointer means this device is on an older build (or is brand new) that has no
+         Update Now button to hand over to. Take over right away so the new files are what loads next, instead of
+         waiting forever behind the old worker. Once a pointer exists, only the user's Update Now moves it. */
+      if (!(await getActive())) await self.skipWaiting();
+    }
     catch (err) { tell({ phase: 'failed', reason: String((err && err.message) || err) }); throw err; }   /* a failed install leaves the working version untouched */
   })());
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    let act = await getActive();
-    if (!(await complete(act))) { if (await complete(VERSION)) { await setActive(VERSION); act = VERSION; } else act = null; }
+    let act = await getActive(), first = false;
+    if (!(await complete(act))) { if (await complete(VERSION)) { await setActive(VERSION); act = VERSION; first = true; } else act = null; }
     if (act) await cleanup(act);
+    if (first) { try { await self.clients.claim(); } catch {} }   /* migration only: take over open windows once a verified release is active */
   })());
 });
 self.addEventListener('message', e => {

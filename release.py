@@ -18,6 +18,7 @@ SW_RE = re.compile(r"(const VERSION = ')([^']*)(')")
 META_RE = re.compile(r'(<meta name="void-version" content=")([^"]*)(">)')
 SHIP = [('index.html', False), ('manifest.webmanifest', False), ('icon-192.png', True), ('icon-512.png', True), ('icon-maskable-512.png', True), ('apple-touch-icon.png', True)]
 man = json.loads(vp.read_text(encoding='utf-8'))
+prev = {f['path']: f for f in man.get('files', [])}   # remembered hashes for files not present beside this script
 args = sys.argv[1:]
 check = args == ['--check']
 if check: args = []
@@ -41,9 +42,13 @@ files = []
 for path, optional in SHIP:
     p = root / path
     data = html2.encode('utf-8') if path == 'index.html' else (p.read_bytes() if p.exists() else None)
-    if data is not None: files.append({'path': path, 'sha256': hashlib.sha256(data).hexdigest()})
+    e = None
+    if data is not None: e = {'path': path, 'sha256': hashlib.sha256(data).hexdigest()}
     elif not optional: fail(f'missing required file {path}')
-    else: files.append({'path': path, 'optional': True})
+    elif path in prev and prev[path].get('sha256'): e = {'path': path, 'sha256': prev[path]['sha256']}
+    else: e = {'path': path}
+    if optional: e['optional'] = True   # a missing icon must never block an update
+    files.append(e)
 man['files'] = files
 out = json.dumps(man, indent=2, ensure_ascii=False) + '\n'
 if check:
