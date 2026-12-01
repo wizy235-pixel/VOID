@@ -1,14 +1,14 @@
 {
-  "version": "1.1.1",
-  "type": "fix",
+  "version": "1.2.0",
+  "type": "minor",
   "date": "2026-12-01",
   "notes": [
-    "Fixed updates not installing on devices running an older version"
+    "Early Access programme: apply to test upcoming features and send feedback"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "a1bd5e78d61b95995435ade5b0baeda20ac5ec9d17a7ecb2d2a9ede41730c647"
+      "sha256": "f0fc18819e15bf676d72666a67ee4f53ea4f151c414a0d80e2faefc016eba26d"
     },
     {
       "path": "manifest.webmanifest",
@@ -36,6 +36,14 @@
     }
   ],
   "history": [
+    {
+      "version": "1.1.1",
+      "type": "fix",
+      "date": "2026-12-01",
+      "notes": [
+        "Fixed updates not installing on devices running an older version"
+      ]
+    },
     {
       "version": "1.1.0",
       "type": "minor",
