@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#040406">
-<meta name="void-version" content="1.2.0">
+<meta name="void-version" content="1.2.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -2193,6 +2193,54 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
 .ea-check input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent)}
 @media (max-width:360px){.ea-cats{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ea-blob,.ea-card{animation:none}}
+
+/* ============ VOID 1.2 · layout refinement (spacing, overlap and clipping fixes) ============ */
+/* Settings: nothing is clipped. Long descriptions wrap, segmented controls fit any width. */
+.set-page .list-row .row-body{min-width:0;flex:1}
+.set-page .list-row small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+.set-page .list-row{align-items:center}
+.set-page .row-tile,.set-page .row-end{flex:none}
+.set-page .group{margin:30px 18px 10px}
+.set-page .sg>.list-row,.set-page .sg>.pref-row{min-height:56px;padding-top:12px;padding-bottom:12px}
+.set-page .seg-mini{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;gap:3px;padding:4px;box-sizing:border-box}
+.set-page .seg-mini button{min-height:38px;padding:8px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+@media (max-width:340px){.set-page .seg-mini button{font-size:11.5px;padding:8px 2px}}
+.set-page .bk-card,.set-page .sg>.bk-card{overflow:hidden}
+.set-foot{padding-bottom:12px}
+/* the floating capsule never covers the last row */
+.screen-content{padding-bottom:calc(var(--safe-b,0px) + var(--nav-h,76px) + 72px)}
+
+/* Update popup: roomy, never wraps, clear gap from the navigation capsule */
+.dock>.upd-pop{margin-bottom:10px;width:min(100%,460px);box-sizing:border-box}
+.upd-pop{padding:16px 16px 14px}
+.up-t small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.up-chip{white-space:nowrap}
+.wv{height:18px;margin:16px 2px 6px}
+.wv::before{height:5px;margin-top:-2.5px;border-radius:3px}
+.wv-fill{filter:drop-shadow(0 0 5px var(--accent-glow))}
+.up-act{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin-top:12px;align-items:stretch}
+.up-act>span{display:none}
+.up-act #upMore{grid-column:1/-1;order:-1;justify-self:start;height:auto;min-height:32px;padding:0 2px 2px;margin:-2px 0 0;font-size:13px;white-space:nowrap}
+.up-act button{height:50px;border-radius:18px;font-size:15px;white-space:nowrap;padding:0 14px}
+.up-act #upLater{order:1}.up-act #upGo{order:2}
+.up-act #upGo:disabled{opacity:.55}
+@keyframes wvBreathe{50%{opacity:.4}}
+.wv.ind .wv-fill{animation:wvBreathe 1.6s ease-in-out infinite}
+
+/* Install overlay: a calmer, liquid pulse around the mark */
+.uo-card{padding:30px 24px 24px}
+.uo-mark::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:uoRing 2.2s var(--m-effects) infinite;pointer-events:none}
+.uo-mark.ok::after,.uo-mark.err::after{animation:none}
+@keyframes uoRing{0%{opacity:.5;transform:scale(.92)}100%{opacity:0;transform:scale(1.28)}}
+.uo-steps{gap:12px;margin-top:20px}
+.uo-card button{margin-top:22px}
+@media (prefers-reduced-motion:reduce){.uo-mark::after,.wv.ind .wv-fill{animation:none}}
+
+/* Early Access rows: full text visible */
+#eaScreen .list-row small{white-space:normal;overflow:visible;text-overflow:clip}
+#eaScreen .sg .list-row{align-items:flex-start;padding-top:13px;padding-bottom:13px}
+
+.ea-seg button{flex:1 1 0;padding:9px 8px;font-size:12.5px;white-space:nowrap}
 </style>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
@@ -5917,45 +5965,8 @@ syncNav();
   restore();
 })();
 
-})();
 
-</script>
-<script>(function(){var v=window.visualViewport;if(!v)return;v.addEventListener('resize',function(){document.body.classList.toggle('kb-open',v.height<innerHeight*.75)},{passive:true})})()</script>
-<script>(function(){var o=new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;var l=n.tagName==='IMG'?[n]:n.querySelectorAll?n.querySelectorAll('img'):[];for(var i=0;i<l.length;i++){var im=l[i];if(im.closest&&im.closest('.vp,.splash,#onboard'))continue;im.decoding='async';if(!im.loading)im.loading='lazy'}})})});o.observe(document.body,{childList:true,subtree:true})})()</script>
-<script>(function(){var $=function(s){return document.querySelector(s)},p=$('#homeSearchPill'),b=$('#homeSearchBtn');if(p&&b)p.onclick=function(){b.click()};
-function ov(){var n=+($('#statNotes')||{}).textContent||0,f=+($('#statFav')||{}).textContent||0,o=$('#homeOver');if(o)o.textContent=n?n+(n===1?' note':' notes')+(f?' · '+f+(f===1?' folder':' folders'):''):''}
-var s=$('#statNotes');if(s){ov();new MutationObserver(ov).observe(s,{childList:true,characterData:true,subtree:true});var q=$('#statFav');q&&new MutationObserver(ov).observe(q,{childList:true,characterData:true,subtree:true})}})()</script>
-<script>(function(){
-var K='void.previews.v1',$=function(s){return document.querySelector(s)},body=$('#noteBody'),scr=$('#editorScreen');if(!body)return;
-var store=function(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},save=function(m){try{localStorage.setItem(K,JSON.stringify(m));return true}catch(e){return false}};
-var firstUrl=function(t){var m=(t||'').match(/https?:\/\/[^\s<>"')]+/i);return m?m[0].replace(/[.,;!?]+$/,''):''};
-var host=function(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
-var meta=function(d,n){var e=d.querySelector('meta[property="'+n+'"],meta[name="'+n+'"]');return e&&e.getAttribute('content')||''};
-var abs=function(u,b){try{return new URL(u,b).href}catch(e){return''}};
-var toData=function(u){return fetch(u,{mode:'cors'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(b.size>180000||b.type.indexOf('image/')!==0)throw 0;return new Promise(function(ok,no){var f=new FileReader();f.onload=function(){ok(f.result)};f.onerror=no;f.readAsDataURL(b)})})};
-function fetchPreview(url,force){
-  var m=store();if(m[url]&&!force)return Promise.resolve(m[url]);
-  if(!navigator.onLine)return Promise.resolve(m[url]||null);
-  var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},7000),o;
-  return fetch(url,{mode:'cors',signal:ac.signal}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
-    var d=new DOMParser().parseFromString(t,'text/html'),ic=d.querySelector('link[rel~="icon"]'),im=meta(d,'og:image')||meta(d,'twitter:image');
-    o={t:(meta(d,'og:title')||(d.title||'')).trim().slice(0,160),d:(meta(d,'og:description')||meta(d,'description')).trim().slice(0,240),f:ic?abs(ic.getAttribute('href'),url):abs('/favicon.ico',url),ts:Date.now()};
-    return im?toData(abs(im,url)).then(function(x){o.i=x},function(){}):0}).catch(function(){o=m[url]||{t:'',d:'',f:abs('/favicon.ico',url),ts:Date.now(),blocked:1}}).then(function(){
-    clearTimeout(tm);var n=store();n[url]=o;save(n);return o})}
-window.__wpFetch=function(u){return fetchPreview(u).then(function(){paint()})};
-var card=document.createElement('a');card.className='wp';card.hidden=true;card.target='_blank';card.rel='noopener noreferrer';body.after(card);
-var cur='';
-function paint(){var u=firstUrl(body.value);cur=u;if(!u){card.hidden=true;return}var p=store()[u]||{t:'',d:'',f:'',ts:0};
-  card.hidden=false;card.href=u;
-  card.innerHTML=(p.i?'<span class="wp-img" style="background-image:url('+p.i+')"></span>':'')+'<span class="wp-tx"><b></b><small></small><i><img alt="" width="14" height="14" hidden><span></span></i></span><button type="button" class="wp-rf" aria-label="Refresh preview"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg></button>';
-  card.querySelector('b').textContent=p.t||host(u);card.querySelector('small').textContent=p.d||(p.blocked?'Preview not available for this site.':'');card.querySelector('i span').textContent=host(u);
-  var fi=card.querySelector('i img');if(p.f){fi.src=p.f;fi.hidden=false;fi.onerror=function(){fi.hidden=true}}
-  card.querySelector('.wp-rf').onclick=function(e){e.preventDefault();e.stopPropagation();if(!navigator.onLine){return}var b=this;b.classList.add('spin');fetchPreview(u,true).then(function(){b.classList.remove('spin');paint()})};
-  if(!store()[u]&&navigator.onLine)fetchPreview(u).then(function(){if(cur===u)paint()})}
-var t;body.addEventListener('input',function(){clearTimeout(t);t=setTimeout(paint,500)});
-new MutationObserver(function(){if(scr.classList.contains('open'))setTimeout(paint,120)}).observe(scr,{attributes:true,attributeFilter:['class']});
-})()</script>
-<script>/* ============ VOID Early Access Programme ============
+/* ============ VOID Early Access Programme ============
    Fully separate from notes and from the update system: it never touches sw.js, version.json, caches or
    the installed version. Its own storage keys: localStorage "void.ea.v1" + IndexedDB "void.ea.media.v1".
    Beta membership alone changes nothing about which build is installed. */
@@ -6189,6 +6200,44 @@ titleEl.addEventListener('click', () => {
 });
 window.VOID_EA = { parseVer, cmpVer, channelOf, canAccessChannel, CHANNELS };
 })();
+
+})();
+
 </script>
+<script>(function(){var v=window.visualViewport;if(!v)return;v.addEventListener('resize',function(){document.body.classList.toggle('kb-open',v.height<innerHeight*.75)},{passive:true})})()</script>
+<script>(function(){var o=new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;var l=n.tagName==='IMG'?[n]:n.querySelectorAll?n.querySelectorAll('img'):[];for(var i=0;i<l.length;i++){var im=l[i];if(im.closest&&im.closest('.vp,.splash,#onboard'))continue;im.decoding='async';if(!im.loading)im.loading='lazy'}})})});o.observe(document.body,{childList:true,subtree:true})})()</script>
+<script>(function(){var $=function(s){return document.querySelector(s)},p=$('#homeSearchPill'),b=$('#homeSearchBtn');if(p&&b)p.onclick=function(){b.click()};
+function ov(){var n=+($('#statNotes')||{}).textContent||0,f=+($('#statFav')||{}).textContent||0,o=$('#homeOver');if(o)o.textContent=n?n+(n===1?' note':' notes')+(f?' · '+f+(f===1?' folder':' folders'):''):''}
+var s=$('#statNotes');if(s){ov();new MutationObserver(ov).observe(s,{childList:true,characterData:true,subtree:true});var q=$('#statFav');q&&new MutationObserver(ov).observe(q,{childList:true,characterData:true,subtree:true})}})()</script>
+<script>(function(){
+var K='void.previews.v1',$=function(s){return document.querySelector(s)},body=$('#noteBody'),scr=$('#editorScreen');if(!body)return;
+var store=function(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},save=function(m){try{localStorage.setItem(K,JSON.stringify(m));return true}catch(e){return false}};
+var firstUrl=function(t){var m=(t||'').match(/https?:\/\/[^\s<>"')]+/i);return m?m[0].replace(/[.,;!?]+$/,''):''};
+var host=function(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+var meta=function(d,n){var e=d.querySelector('meta[property="'+n+'"],meta[name="'+n+'"]');return e&&e.getAttribute('content')||''};
+var abs=function(u,b){try{return new URL(u,b).href}catch(e){return''}};
+var toData=function(u){return fetch(u,{mode:'cors'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(b.size>180000||b.type.indexOf('image/')!==0)throw 0;return new Promise(function(ok,no){var f=new FileReader();f.onload=function(){ok(f.result)};f.onerror=no;f.readAsDataURL(b)})})};
+function fetchPreview(url,force){
+  var m=store();if(m[url]&&!force)return Promise.resolve(m[url]);
+  if(!navigator.onLine)return Promise.resolve(m[url]||null);
+  var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},7000),o;
+  return fetch(url,{mode:'cors',signal:ac.signal}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var d=new DOMParser().parseFromString(t,'text/html'),ic=d.querySelector('link[rel~="icon"]'),im=meta(d,'og:image')||meta(d,'twitter:image');
+    o={t:(meta(d,'og:title')||(d.title||'')).trim().slice(0,160),d:(meta(d,'og:description')||meta(d,'description')).trim().slice(0,240),f:ic?abs(ic.getAttribute('href'),url):abs('/favicon.ico',url),ts:Date.now()};
+    return im?toData(abs(im,url)).then(function(x){o.i=x},function(){}):0}).catch(function(){o=m[url]||{t:'',d:'',f:abs('/favicon.ico',url),ts:Date.now(),blocked:1}}).then(function(){
+    clearTimeout(tm);var n=store();n[url]=o;save(n);return o})}
+window.__wpFetch=function(u){return fetchPreview(u).then(function(){paint()})};
+var card=document.createElement('a');card.className='wp';card.hidden=true;card.target='_blank';card.rel='noopener noreferrer';body.after(card);
+var cur='';
+function paint(){var u=firstUrl(body.value);cur=u;if(!u){card.hidden=true;return}var p=store()[u]||{t:'',d:'',f:'',ts:0};
+  card.hidden=false;card.href=u;
+  card.innerHTML=(p.i?'<span class="wp-img" style="background-image:url('+p.i+')"></span>':'')+'<span class="wp-tx"><b></b><small></small><i><img alt="" width="14" height="14" hidden><span></span></i></span><button type="button" class="wp-rf" aria-label="Refresh preview"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg></button>';
+  card.querySelector('b').textContent=p.t||host(u);card.querySelector('small').textContent=p.d||(p.blocked?'Preview not available for this site.':'');card.querySelector('i span').textContent=host(u);
+  var fi=card.querySelector('i img');if(p.f){fi.src=p.f;fi.hidden=false;fi.onerror=function(){fi.hidden=true}}
+  card.querySelector('.wp-rf').onclick=function(e){e.preventDefault();e.stopPropagation();if(!navigator.onLine){return}var b=this;b.classList.add('spin');fetchPreview(u,true).then(function(){b.classList.remove('spin');paint()})};
+  if(!store()[u]&&navigator.onLine)fetchPreview(u).then(function(){if(cur===u)paint()})}
+var t;body.addEventListener('input',function(){clearTimeout(t);t=setTimeout(paint,500)});
+new MutationObserver(function(){if(scr.classList.contains('open'))setTimeout(paint,120)}).observe(scr,{attributes:true,attributeFilter:['class']});
+})()</script>
 </body>
 </html>

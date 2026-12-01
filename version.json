@@ -1,14 +1,16 @@
 {
-  "version": "1.2.0",
-  "type": "minor",
+  "version": "1.2.1",
+  "type": "fix",
   "date": "2026-12-01",
   "notes": [
-    "Early Access programme: apply to test upcoming features and send feedback"
+    "Fixed Early Access not opening from Settings",
+    "Fixed overlapping and clipped rows in Settings",
+    "Roomier Update now / Later buttons and a refined install animation"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "f0fc18819e15bf676d72666a67ee4f53ea4f151c414a0d80e2faefc016eba26d"
+      "sha256": "67892d3221c9af280d6ef4d73ab084c5b8222a3d454384a99566fa517356bdfd"
     },
     {
       "path": "manifest.webmanifest",
@@ -36,6 +38,14 @@
     }
   ],
   "history": [
+    {
+      "version": "1.2.0",
+      "type": "minor",
+      "date": "2026-12-01",
+      "notes": [
+        "Early Access programme: apply to test upcoming features and send feedback"
+      ]
+    },
     {
       "version": "1.1.1",
       "type": "fix",
