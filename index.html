@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#040406">
-<meta name="void-version" content="1.3.0">
+<meta name="void-version" content="1.4.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -2185,26 +2185,48 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
 .uo-card button{margin-top:22px}
 @media (prefers-reduced-motion:reduce){.uo-mark::after,.wv.ind .wv-fill{animation:none}}
 
-/* ============ Experimental Mode controls (always present; the experimental look itself lives in the lazy layer) ============ */
-.xp-row{width:100%;text-align:left;cursor:pointer}
-.xp-state{font:500 9.5px var(--mono);letter-spacing:.14em;color:var(--muted);margin-right:2px}
-.xp-row[aria-checked=true] .xp-state{color:var(--accent)}
-.xp-switch{position:relative;flex:none;width:50px;height:30px;border-radius:99px;background:var(--surface-3,rgba(127,127,127,.25));border:1px solid var(--line-strong);transition:background .35s var(--ease),border-color .35s}
-.xp-switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--text);opacity:.85;transition:transform .45s var(--spring),background .3s,opacity .3s}
-.xp-row[aria-checked=true] .xp-switch{background:var(--accent-soft);border-color:var(--accent-line)}
-.xp-row[aria-checked=true] .xp-switch::after{transform:translateX(20px);background:var(--accent);opacity:1}
-.xp-note{margin:10px 18px 0;font-size:12px;line-height:1.5;color:var(--muted)}
-.xp-note.warn{color:var(--warn)}
+/* ============ Experimental Mode card (always present; the experience itself is a separately downloaded package) ============ */
+html[data-xp-boot] body{visibility:hidden}
+.xp-card2{margin:0 0 8px;padding:16px;border-radius:26px;background:radial-gradient(110% 90% at 100% 0,rgba(130,84,255,.22),transparent 62%),var(--surface);border:1px solid var(--accent-line);overflow:hidden}
+.xp-c-top{display:flex;align-items:center;gap:12px}
+.xp-c-ic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e9deff,#a98aff 40%,#6c3cff);color:#0b0618}
+.xp-c-ic .ic{width:22px;height:22px}
+.xp-c-top>div{min-width:0}
+.xp-c-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:-.03em}
+.xp-new{padding:2px 6px;border-radius:6px;font:500 8.5px var(--mono);letter-spacing:.16em;color:#0b0618;background:linear-gradient(135deg,#e9deff,#a98aff);animation:xpNew 2.4s ease-in-out infinite alternate}
+.xp-new[hidden]{display:none}
+@keyframes xpNew{from{opacity:.75}to{opacity:1}}
+.xp-c-top small{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.xp-c-desc{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.xp-prog{display:flex;align-items:center;gap:12px;margin-top:14px}
+.xp-prog[hidden]{display:none}
+.xp-prog>div{flex:1;min-width:0}
+.xp-prog>span{flex:none;min-width:40px;text-align:right;font:500 11px var(--mono);color:var(--accent)}
+.xpw{display:block;width:100%;height:14px;overflow:visible}
+.xpw path{fill:none;stroke-width:3.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.xpw .tr{stroke:var(--line-strong);opacity:.7}.xpw .fl{stroke:var(--accent);transition:stroke-dashoffset .35s var(--ease)}
+.xpw.ind .fl{animation:xpwF 1.5s linear infinite}
+@keyframes xpwF{to{stroke-dashoffset:-48}}
+.xp-c-acts{display:grid;gap:8px;margin-top:14px}
+.xp-b{height:48px;border-radius:16px;font:inherit;font-weight:800;font-size:14.5px;color:var(--text);background:var(--surface-2);border:1px solid var(--line-strong);cursor:pointer;transition:transform .3s var(--spring),opacity .2s}
+.xp-b:active{transform:scale(.96)}.xp-b[hidden]{display:none}.xp-b:disabled{opacity:.55;pointer-events:none}
+.xp-b.go{background:var(--grad);color:var(--accent-ink);border:0}
+.xp-c-more{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.xp-link{background:none;border:0;padding:10px 0;font:inherit;font-weight:700;font-size:12.5px;color:var(--accent);cursor:pointer}.xp-link[hidden]{display:none}
+.xp-link.dg{color:var(--danger)}
+.xp-note{margin:10px 4px 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.xp-note.warn{color:var(--warn)}.xp-note[hidden]{display:none}
 .xp-dlg{position:fixed;inset:0;z-index:99995;display:grid;place-items:center;padding:24px;background:rgba(2,2,6,.6);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
 .xp-dlg.show{opacity:1;visibility:visible;transition-delay:0s}
-.xp-card{width:min(340px,100%);padding:24px 22px 18px;border-radius:28px;background:var(--sheet);color:var(--text);border:1px solid var(--line-strong);box-shadow:0 28px 70px -18px rgba(0,0,0,.8);transform:translateY(16px) scale(.97);transition:transform .5s var(--spring-soft)}
-.xp-dlg.show .xp-card{transform:none}
-.xp-card h3{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.03em}
-.xp-card p{margin:0 0 18px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.xp-dlg .xp-dc{width:min(340px,100%);padding:24px 22px 18px;border-radius:28px;background:var(--sheet);color:var(--text);border:1px solid var(--line-strong);box-shadow:0 28px 70px -18px rgba(0,0,0,.8);transform:translateY(16px) scale(.97);transition:transform .5s var(--spring-soft)}
+.xp-dlg.show .xp-dc{transform:none}
+.xp-dc h3{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.xp-dc p{margin:0 0 18px;font-size:13.5px;line-height:1.55;color:var(--muted)}
 .xp-acts{display:grid;gap:10px}
 .xp-acts button{height:50px;border-radius:16px;font:inherit;font-weight:800;font-size:15px;color:var(--text);background:var(--surface-2);border:1px solid var(--line-strong);cursor:pointer;transition:transform .3s var(--spring)}
 .xp-acts button:active{transform:scale(.96)}
 .xp-acts .go{background:var(--grad);color:var(--accent-ink);border:0}
+.xp-acts .dg{background:var(--danger);color:var(--danger-ink);border:0}
 .xp-veil{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:var(--bg);color:var(--text);pointer-events:none;visibility:hidden;clip-path:circle(0 at var(--x,50%) var(--y,50%))}
 .xp-veil.in{visibility:visible;pointer-events:auto;clip-path:circle(150% at var(--x,50%) var(--y,50%));transition:clip-path .55s var(--ease)}
 .xp-veil.out{visibility:visible;opacity:0;transition:opacity .45s ease;clip-path:circle(150% at var(--x,50%) var(--y,50%))}
@@ -2213,88 +2235,29 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
 .xp-veil b{display:block;font:500 11px var(--mono);letter-spacing:.24em;text-transform:uppercase}
 .xp-veil small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
 @keyframes xpMark{from{transform:scale(.92);opacity:.6}to{transform:scale(1.04);opacity:1}}
-@media (prefers-reduced-motion:reduce){.xp-veil.in,.xp-veil.out{transition:opacity .15s ease;clip-path:none}.xp-veil svg{animation:none}.xp-switch::after,.xp-card{transition:none}}
+@media (prefers-reduced-motion:reduce){.xp-veil.in,.xp-veil.out{transition:opacity .15s ease;clip-path:none}.xp-veil svg,.xp-new,.xpw.ind .fl{animation:none}.xp-dc,.xpw .fl{transition:none}}
 </style>
-<script type="text/xp-layer" id="xpCss">/* VOID Experimental layer: loaded only while Experimental Mode is on. Same data, different presentation. */
-html[data-xp]{--xp-ok:1;--xr:16px;--xr-lg:20px;--xhair:var(--line-strong)}
-html[data-xp][data-theme=dark]{--bg:#030307;--bg-2:#07070d;--surface:rgba(16,16,26,.9);--surface-2:rgba(24,24,38,.85);--accent:#a99cff;--accent-2:#8fd0ff;--accent-soft:rgba(143,160,255,.12);--accent-line:rgba(143,170,255,.42);--accent-glow:rgba(110,150,255,.4);--grad:linear-gradient(120deg,#c4adff,#7fcfff);--ambient:radial-gradient(70% 36% at 50% -8%,rgba(120,140,255,.14),transparent 70%)}
-html[data-xp][data-theme=light]{--accent:#6f55e8;--accent-2:#2d8fd6;--accent-soft:rgba(111,85,232,.1);--accent-line:rgba(90,110,230,.38);--accent-glow:rgba(90,120,240,.28);--grad:linear-gradient(120deg,#8f6df0,#4fb6f0);--ambient:radial-gradient(70% 36% at 50% -8%,rgba(110,130,255,.12),transparent 70%)}
-html[data-xp] body{background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1.2px);background-size:22px 22px}
-/* a quiet living line along the top edge says Experimental is on */
-html[data-xp]::before{content:"";position:fixed;z-index:99990;top:0;left:0;right:0;height:2px;pointer-events:none;background:var(--grad);background-size:200% 100%;opacity:.9;animation:xpLine 9s linear infinite}
-@keyframes xpLine{to{background-position:200% 0}}
-html[data-xp] .hx-brand::after{content:"EXPERIMENTAL";margin-left:6px;padding:3px 7px;border-radius:6px;font:500 8.5px var(--mono);letter-spacing:.16em;color:var(--accent-2);border:1px solid var(--accent-line);background:var(--accent-soft)}
-/* type: editorial, mono micro-labels, tighter display */
-html[data-xp] h1,html[data-xp] .page-title{letter-spacing:-.055em}
-html[data-xp] .hx-hero>h1{font-size:clamp(34px,10.5vw,46px);line-height:.98}
-html[data-xp] .group,html[data-xp] .recent-head h2,html[data-xp] .notes-meta{font-family:var(--mono)!important;font-weight:500!important;font-size:10.5px!important;letter-spacing:.16em!important}
-/* geometry: crisper, squarer surfaces */
-html[data-xp] .hx-hero{border-radius:var(--xr-lg);box-shadow:none;border:1px solid var(--xhair);background:radial-gradient(90% 120% at 100% 0,var(--accent-soft),transparent 60%),var(--surface)}
-html[data-xp] .hx-orb{opacity:.5}
-html[data-xp] .home-search{border-radius:12px}
-html[data-xp] .hx-tiles{gap:8px}
-html[data-xp] .hx-tile{height:76px;border-radius:var(--xr);background:var(--surface);border:1px solid var(--xhair);box-shadow:none}
-html[data-xp] .hx-tile.pri{background:var(--grad);border-color:transparent}
-html[data-xp] .hx-tile b{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-html[data-xp] .recent-card,html[data-xp] .recent-list .rc{border-radius:var(--xr);border-left:3px solid var(--accent);background:var(--surface);box-shadow:none}
-html[data-xp] .home-empty{border-radius:var(--xr-lg);border:1px dashed var(--xhair);background:transparent}
-/* navigation: a docked index bar, labels always shown, a travelling top line */
-html[data-xp]{--cap-h:62px;--cap-bottom:var(--safe-b);--nav-h:88px}
-html[data-xp] .bottom-nav{left:0;right:0;bottom:0;margin:0;width:auto;max-width:none;height:calc(var(--safe-b) + 62px);padding:0 8px var(--safe-b);border-radius:0;border:0;border-top:1px solid var(--xhair);background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:stretch}
-html[data-xp] .bottom-nav:after,html[data-xp] .nav-indicator{display:none}
-html[data-xp] .nav-btn{flex-direction:column;justify-content:center;gap:5px;min-width:0;padding:0;border-radius:0;color:var(--muted)}
-html[data-xp] .nav-btn small{display:block;font:500 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase}
-html[data-xp] .nav-btn.active{color:var(--text)}html[data-xp] .nav-btn.active .ic{color:var(--accent);--sw:2.6}
-html[data-xp] .nav-btn:active{transform:scale(.95)}
-#xpNavLine{position:absolute;top:-1px;left:0;height:2px;width:0;border-radius:2px;background:var(--grad);transition:transform .55s var(--ease),width .55s var(--ease);pointer-events:none}
-html[data-xp] .fab-plus{right:16px;bottom:calc(var(--safe-b) + 76px);width:54px;height:54px;border-radius:var(--xr);box-shadow:0 10px 24px -10px var(--accent-glow)}
-html[data-xp] .fab-plus:active{border-radius:var(--xr)}
-html[data-xp] body:has(.upd-pop.show) .fab-plus{opacity:0;pointer-events:none}
-/* screens: revealed with a clean edge wipe instead of a slide */
-html[data-xp] .screen{transform:none;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),opacity .2s ease,visibility 0s linear .55s}
-html[data-xp] .screen.open{clip-path:inset(0 0 0 0);transition:clip-path .6s var(--ease),opacity .2s ease,visibility 0s}
-html[data-xp] .screen-head{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--xhair)}
-html[data-xp] .screen-head strong{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase}
-/* notes: an index of tiles rather than a list */
-html[data-xp] .notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:none;box-shadow:none;border-radius:0;overflow:visible}
-html[data-xp] .note-card{position:relative;display:block;min-height:150px;padding:14px 14px 12px;border-radius:var(--xr);border:1px solid var(--xhair);box-shadow:inset 0 3px 0 var(--cc,var(--accent));background:var(--surface);animation:xpCard .55s var(--ease) calc(var(--i,0)*45ms) both}
-html[data-xp] .note-card[data-cat=personal]{--cc:var(--c-personal)}html[data-xp] .note-card[data-cat=ideas]{--cc:var(--c-ideas)}html[data-xp] .note-card[data-cat=work]{--cc:var(--c-work)}
-html[data-xp] .note-card+.note-card:before{display:none}
-html[data-xp] .nc-main{display:flex;flex-direction:column;height:100%}
-html[data-xp] .note-head{display:flex}
-html[data-xp] .note-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px;line-height:1.25;letter-spacing:-.03em}
-html[data-xp] .note-preview{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;white-space:normal;margin-top:8px;font-size:12.5px;line-height:1.5}
-html[data-xp] .nc-date{display:block;margin:0 0 6px;font:500 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-html[data-xp] .nc-meta{margin-top:auto;padding-top:8px}
-html[data-xp] .nc-chk{position:absolute;top:10px;right:10px;margin:0}
-html[data-xp] .note-card.pinned{box-shadow:inset 0 3px 0 var(--cc,var(--accent)),inset 0 0 0 1px var(--accent-line)}
-@keyframes xpCard{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-html[data-xp] .cat-seg{border-radius:12px}
-/* settings: numbered sections, outlined icons, separate panels */
-html[data-xp] .set-page{counter-reset:xps}
-html[data-xp] .set-page .group{display:flex;align-items:center;gap:10px;text-transform:uppercase;counter-increment:xps}
-html[data-xp] .set-page .group::before{content:counter(xps,decimal-leading-zero);color:var(--accent-2)}
-html[data-xp] .set-page .group::after{content:"";flex:1;height:1px;background:var(--xhair)}
-html[data-xp] .set-page .sg{border-radius:var(--xr);background:var(--surface);border:1px solid var(--xhair);box-shadow:none}
-html[data-xp] .set-page .row-tile{background:transparent!important;border:1px solid color-mix(in srgb,var(--c,var(--accent)) 55%,transparent);border-radius:11px;color:var(--c,var(--accent))}
-html[data-xp] .set-page .row-tile .ic{color:var(--c,var(--accent))!important;stroke:currentColor}
-html[data-xp] .set-page .row-tile::before,html[data-xp] .set-page .row-tile::after{display:none}
-html[data-xp] .set-page .list-row:active{background:var(--accent-soft)}
-html[data-xp] .set-page .bk-card{border-radius:var(--xr)}
-html[data-xp] .set-page .seg-mini{border-radius:12px}
-html[data-xp] .set-page .seg-mini button{border-radius:9px}
-@media (max-width:340px){html[data-xp] .notes-grid{grid-template-columns:1fr}}
-@media (max-width:380px){html[data-xp] .screen-head{gap:6px;padding-left:10px;padding-right:10px}html[data-xp] .screen-head strong{font-size:10.5px;letter-spacing:.1em}html[data-xp] .screen-head .head-right{gap:2px}}
-@media (prefers-reduced-motion:reduce){html[data-xp]::before,html[data-xp] .note-card{animation:none}html[data-xp] .screen,html[data-xp] .screen.open{transition:opacity .15s ease,visibility 0s}#xpNavLine{transition:none}}
-</script>
-<script>/* Experimental Mode loader: applies the saved preference before first paint. Never reloads; never loops. */
-(function(){try{var K='void.xp.v1',s=JSON.parse(localStorage.getItem(K)||'{}');
-if(!s.on)return;
-if(s.pending){s.fails=(s.fails||0)+1}
-if((s.fails||0)>=2){s.pending=0;localStorage.setItem(K,JSON.stringify(s));return}
-s.pending=1;localStorage.setItem(K,JSON.stringify(s));
-var st=document.createElement('style');st.id='xpLayer';st.textContent=document.getElementById('xpCss').textContent;document.head.appendChild(st);
-document.documentElement.setAttribute('data-xp','1')}catch(e){}})();
+<script>/* Experimental package boot: applies the installed, verified package before first paint. Never reloads; never loops. */
+(function(){var K='void.xp.v2',C='void-xp-pkg',h=document.documentElement;try{
+var s=JSON.parse(localStorage.getItem(K)||'{}');if(!s.on||!s.inst||!window.caches||!crypto.subtle)return;
+if(s.booting)s.fails=(s.fails||0)+1;
+if((s.fails||0)>=2){s.booting=0;s.on=0;s.paused=1;localStorage.setItem(K,JSON.stringify(s));return}
+s.booting=1;localStorage.setItem(K,JSON.stringify(s));
+h.setAttribute('data-xp-boot','1');setTimeout(function(){h.removeAttribute('data-xp-boot')},2000);
+var hex=function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')};
+window.__xpBoot=caches.open(C).then(async function(c){
+ var u=function(p){return new URL('xp/'+s.inst+'/'+p,document.baseURI).href};
+ var m=await c.match(new URL('xp/'+s.inst+'/__complete',document.baseURI).href);if(!m)throw new Error('package marker missing');
+ var man=await m.json(),out={man:man,t:{}};
+ for(var i=0;i<man.files.length;i++){var f=man.files[i],r=await c.match(u(f.path));
+  if(!r){if(f.required)throw new Error('missing '+f.path);continue}
+  var buf=await r.arrayBuffer();if(hex(await crypto.subtle.digest('SHA-256',buf))!==f.sha256)throw new Error('integrity '+f.path);
+  out.t[f.path]=new TextDecoder().decode(buf)}
+ if(!out.t['xp.css']||!out.t['xp.js'])throw new Error('required assets missing');
+ var st=document.createElement('style');st.id='xpLayer';st.textContent=out.t['xp.css'];document.head.appendChild(st);
+ h.setAttribute('data-xp','1');h.removeAttribute('data-xp-boot');return out});
+window.__xpBoot.catch(function(){h.removeAttribute('data-xp-boot')});
+}catch(e){h.removeAttribute('data-xp-boot')}})();
 </script>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
@@ -2498,10 +2461,14 @@ document.documentElement.setAttribute('data-xp','1')}catch(e){}})();
             <button class="list-row" id="shareAppBtn"><span class="row-tile" style="--c:#f0a050"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span class="row-body"><b>Share VOID</b><small>Send the website link to a friend</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
 
       <h3 class="group">Experimental</h3>
-      <div class="sg">
-        <button class="list-row xp-row" id="xpRow" type="button" role="switch" aria-checked="false"><span class="row-tile" style="--c:#7fcfff"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="row-body"><b>Experimental Mode</b><small>Explore an alternative VOID experience with experimental designs, interactions and visual features.</small></span><span class="xp-state" id="xpState">OFF</span><span class="xp-switch" aria-hidden="true"></span></button>
+      <div class="xp-card2" id="xpCard">
+        <div class="xp-c-top"><span class="xp-c-ic"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><div><b class="xp-c-title">Experimental Mode<span class="xp-new" id="xpNew">NEW</span></b><small id="xpStatus">Not installed</small></div></div>
+        <p class="xp-c-desc">A separately downloaded, fully redesigned VOID: the Obsidian look, a new Home, dock, note cards and settings. It uses the same notes, folders and settings, and you can switch back at any time.</p>
+        <div class="xp-prog" id="xpProg" hidden><div id="xpWave"></div><span id="xpPct" aria-live="polite"></span></div>
+        <div class="xp-c-acts"><button type="button" class="xp-b go" id="xpPrimary">Download Experimental Mode</button><button type="button" class="xp-b" id="xpSecondary" hidden></button></div>
+        <div class="xp-c-more"><button type="button" class="xp-link" id="xpTourBtn" hidden>Replay tour</button><button type="button" class="xp-link dg" id="xpRemove" hidden>Remove package</button></div>
+        <p class="xp-note" id="xpNote" role="status" hidden></p>
       </div>
-      <p class="xp-note" id="xpNote" hidden></p>
 
       <h3 class="group">About VOID</h3>
       <div class="sg">
@@ -6011,101 +5978,178 @@ syncNav();
   restore();
 })();
 
-/* ============ Experimental Mode controller ============
-   Switches the presentation layer only. Notes, folders, attachments, storage, prefs and the update system are never touched.
-   State lives in its own key "void.xp.v1": { on, pending, fails }. No page reloads, so there is no refresh loop to get stuck in. */
+/* ============ Experimental Experience: installer, verifier and activation ============
+   The package (xp/) is downloaded, SHA-256 verified and stored in its own cache "void-xp-pkg", separate from the app shell.
+   It is a presentation layer only: notes, folders, attachments, storage and the update system are never touched.
+   State lives in its own key "void.xp.v2": { inst, on, seen, onboarded, fails, booting, paused }. */
 (function () {
 'use strict';
-const KEY = 'void.xp.v1', root = document.documentElement;
+const KEY = 'void.xp.v2', CACHE = 'void-xp-pkg', root = document.documentElement;
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
 const write = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
+const patch = o => { const s = Object.assign(read(), o); write(s); return s; };
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const css = () => (document.getElementById('xpCss') || {}).textContent || '';
-const nav = document.querySelector('.bottom-nav');
-let line = null, mo = null, busy = false, lastTrigger = null;
+const abs = p => new URL(p, document.baseURI).href;
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const $x = id => document.getElementById(id);
+let busy = false, ctl = null, lastTrigger = null, latest = null;
 
-/* tidy-up of obsolete experiment data (keys verified unused by anything else) */
-(function () { const s = read(); if (s.cleaned) return;
-  try { ['void.ea.v1', 'void.ea.dev.admin'].forEach(k => localStorage.removeItem(k)); indexedDB.deleteDatabase('void.ea.media.v1'); s.cleaned = 1; write(s); } catch {} })();
+/* ---------- progress wave (real values only) ---------- */
+const wv = $x('xpWave'); let wf = null;
+wv.innerHTML = '<svg class="xpw" viewBox="0 0 240 14" preserveAspectRatio="none" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100"><path class="tr" d="M0 7Q10 0 20 7T40 7T60 7T80 7T100 7T120 7T140 7T160 7T180 7T200 7T220 7T240 7"/><path class="fl" pathLength="240" stroke-dasharray="240 240" stroke-dashoffset="240" d="M0 7Q10 0 20 7T40 7T60 7T80 7T100 7T120 7T140 7T160 7T180 7T200 7T220 7T240 7"/></svg>';
+const svg = wv.firstChild; wf = svg.querySelector('.fl');
+function setProg(p) { svg.classList.remove('ind'); wf.setAttribute('stroke-dasharray', '240 240'); wf.setAttribute('stroke-dashoffset', String(240 - 240 * p)); const n = Math.round(p * 100); svg.setAttribute('aria-valuenow', String(n)); $x('xpPct').textContent = n + '%'; }
+function indet() { svg.classList.add('ind'); svg.removeAttribute('aria-valuenow'); wf.setAttribute('stroke-dasharray', '48 192'); wf.setAttribute('stroke-dashoffset', '0'); $x('xpPct').textContent = ''; }
 
-/* alternative navigation: a line that travels along the top of the docked bar */
-function placeLine() {
-  const b = nav && nav.querySelector('.nav-btn.active'); if (!line || !b) return;
-  line.style.width = b.offsetWidth + 'px'; line.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+/* ---------- package store ---------- */
+const mk = (v, p) => abs('xp/' + v + '/' + p);
+async function fetchManifest() {
+  const r = await fetch(abs('xp/xp-manifest.json'), { cache: 'no-store' });
+  if (!r.ok) throw new Error('The Experimental package isn’t available right now (HTTP ' + r.status + ').');
+  const m = await r.json();
+  if (m.id !== 'void-experimental' || !/^\d+\.\d+\.\d+$/.test(m.version) || !Array.isArray(m.files)) throw new Error('The package manifest is invalid.');
+  const ok = m.files.every(f => /^[\w.-]+$/.test(f.path) && /^[0-9a-f]{64}$/.test(f.sha256) && f.size > 0);
+  if (!ok || !['xp.css', 'xp.js'].every(n => m.files.some(f => f.path === n))) throw new Error('The package manifest is incomplete.');
+  return m;
 }
-function mountNav() {
-  if (!nav || line) return;
-  line = document.createElement('i'); line.id = 'xpNavLine'; line.setAttribute('aria-hidden', 'true'); nav.appendChild(line);
-  mo = new MutationObserver(placeLine); nav.querySelectorAll('.nav-btn').forEach(b => mo.observe(b, { attributes: true, attributeFilter: ['class'] }));
-  addEventListener('resize', placeLine); requestAnimationFrame(placeLine);
+async function isComplete(v) { try { const c = await caches.open(CACHE); return !!(await c.match(mk(v, '__complete'))); } catch { return false; } }
+async function fetchFile(f, v, signal, onBytes) {
+  let last;
+  for (let i = 0; i < 3; i++) {
+    let got = 0;
+    try {
+      const r = await fetch(abs('xp/' + f.path), { cache: 'no-store', signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + f.path);
+      const chunks = []; let total = 0;
+      if (r.body && r.body.getReader) { const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); total += value.length; onBytes(value.length); got += value.length; } }
+      else { const b = new Uint8Array(await r.arrayBuffer()); chunks.push(b); total = b.length; onBytes(total); got = total; }
+      const buf = new Uint8Array(total); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+      if (total !== f.size) throw new Error('Size mismatch for ' + f.path);
+      if (hex(await crypto.subtle.digest('SHA-256', buf)) !== f.sha256) throw new Error('Verification failed for ' + f.path);
+      return buf;
+    } catch (e) { onBytes(-got); last = e; if (e.name === 'AbortError') throw e; await wait(400 * (i + 1)); }
+  }
+  throw last;
 }
-function unmountNav() { if (mo) mo.disconnect(); mo = null; removeEventListener('resize', placeLine); if (line) line.remove(); line = null; }
+/* download + verify each file, keep verified files so a retry resumes; the package only counts once sealed with a marker */
+async function install(man, onP, signal) {
+  if (!window.caches || !crypto.subtle) throw new Error('This browser can’t store the package safely.');
+  const c = await caches.open(CACHE), v = man.version, total = man.files.reduce((a, f) => a + f.size, 0); let done = 0;
+  const tick = n => { done += n; onP(Math.max(0, Math.min(1, done / total))); };
+  onP(0);
+  for (const f of man.files) {
+    const key = mk(v, f.path), have = await c.match(key);
+    if (have) { const b = await have.arrayBuffer(); if (b.byteLength === f.size && hex(await crypto.subtle.digest('SHA-256', b)) === f.sha256) { tick(f.size); continue; } await c.delete(key); }
+    try { const buf = await fetchFile(f, v, signal, tick); await c.put(key, new Response(buf, { headers: { 'Content-Type': f.path.endsWith('.css') ? 'text/css' : 'text/javascript' } })); }
+    catch (e) { if (f.required === false && e.name !== 'AbortError') continue; throw e; }
+  }
+  for (const f of man.files) if (f.required !== false && !(await c.match(mk(v, f.path)))) throw new Error('Incomplete download');
+  await c.put(mk(v, '__complete'), new Response(JSON.stringify(man), { headers: { 'Content-Type': 'application/json' } }));
+  for (const k of await c.keys()) if (!k.url.startsWith(abs('xp/' + v + '/'))) await c.delete(k);   /* drop older package versions only after the new one is sealed */
+  onP(1);
+}
+async function removePackage() { try { await caches.delete(CACHE); } catch {} }
+const errText = e => (e && e.name === 'QuotaExceededError') ? 'Not enough storage space for the package. Free some space and try again.' : (!navigator.onLine ? 'You’re offline. Connect to download Experimental Mode.' : (e && e.message) || 'The download didn’t finish.');
 
-const verified = () => getComputedStyle(root).getPropertyValue('--xp-ok').trim() === '1';
-function applyLayer(on) {
-  let st = document.getElementById('xpLayer');
-  if (on) {
-    if (!st) { st = document.createElement('style'); st.id = 'xpLayer'; st.textContent = css(); document.head.appendChild(st); }
-    root.setAttribute('data-xp', '1'); mountNav();
-  } else { if (st) st.remove(); root.removeAttribute('data-xp'); unmountNav(); }
-}
-function fallback(reason) {
-  applyLayer(false); const s = read(); s.fails = (s.fails || 0) + 1; s.pending = 0; s.reason = String(reason || '').slice(0, 80);
-  if (s.fails >= 2) s.on = true; /* preference is kept; the layer just stays paused until the user retries */ write(s); paint();
-}
-
-/* ---- settings UI ---- */
-const row = document.getElementById('xpRow'), stateEl = document.getElementById('xpState'), noteEl = document.getElementById('xpNote');
-function paint() {
-  const s = read(), live = root.hasAttribute('data-xp'), paused = !!s.on && !live;
-  row.setAttribute('aria-checked', String(live)); stateEl.textContent = live ? 'ON' : 'OFF';
-  noteEl.className = 'xp-note' + (paused ? ' warn' : ''); noteEl.hidden = !(live || paused);
-  noteEl.textContent = paused ? 'Experimental Mode couldn’t load and is paused. Your standard VOID is fully working. Turn it on to try again.' : 'Experimental Mode is active. Your notes and settings are unchanged, and you can switch back at any time.';
-}
+/* ---------- UI ---------- */
+const P = $x('xpPrimary'), S = $x('xpSecondary'), T = $x('xpTourBtn'), R = $x('xpRemove'), N = $x('xpNote'), ST = $x('xpStatus'), PR = $x('xpProg');
 const dlg = document.createElement('div'); dlg.className = 'xp-dlg'; dlg.setAttribute('role', 'alertdialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'xpT');
-dlg.innerHTML = '<div class="xp-card"><h3 id="xpT"></h3><p id="xpP"></p><div class="xp-acts"><button type="button" class="go" id="xpGo"></button><button type="button" id="xpNo">Cancel</button></div></div>';
+dlg.innerHTML = '<div class="xp-dc"><h3 id="xpT"></h3><p id="xpP"></p><div class="xp-acts"><button type="button" class="go" id="xpGo"></button><button type="button" id="xpNo"></button></div></div>';
 document.body.appendChild(dlg);
 const veil = document.createElement('div'); veil.className = 'xp-veil'; veil.setAttribute('aria-hidden', 'true');
-veil.innerHTML = '<div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"/></svg><b id="xpVT"></b><small id="xpVS">Your notes stay exactly as they are</small></div>';
+veil.innerHTML = '<div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"/></svg><b id="xpVT"></b><small>Your notes stay exactly as they are</small></div>';
 document.body.appendChild(veil);
-const ask = on => new Promise(res => {
-  dlg.querySelector('#xpT').textContent = on ? 'Enter Experimental Mode?' : 'Return to Standard Mode?';
-  dlg.querySelector('#xpP').textContent = on ? 'Explore an alternative VOID experience with experimental designs, interactions and visual features. Your notes, folders and settings stay exactly as they are.' : 'You’ll go back to the familiar VOID experience. Your notes, folders and settings stay exactly as they are.';
-  const go = dlg.querySelector('#xpGo'); go.textContent = on ? 'Enter Experimental Mode' : 'Return to Standard';
+const ask = o => new Promise(res => {
+  $x('xpT').textContent = o.title; $x('xpP').textContent = o.text;
+  const go = $x('xpGo'), no = $x('xpNo'); go.textContent = o.go; go.className = o.danger ? 'dg' : 'go'; no.textContent = o.no || 'Cancel';
   const done = v => { dlg.classList.remove('show'); removeEventListener('keydown', key); res(v); if (lastTrigger) lastTrigger.focus(); };
   const key = e => { if (e.key === 'Escape') done(false); };
-  go.onclick = () => done(true); dlg.querySelector('#xpNo').onclick = () => done(false); dlg.onclick = e => { if (e.target === dlg) done(false); };
+  go.onclick = () => done(true); no.onclick = () => done(false); dlg.onclick = e => { if (e.target === dlg) done(false); };
   addEventListener('keydown', key); dlg.classList.add('show'); go.focus();
 });
-async function transition(on, x, y) {
-  busy = true; veil.style.setProperty('--x', x + 'px'); veil.style.setProperty('--y', y + 'px');
-  veil.querySelector('#xpVT').textContent = on ? 'Entering Experimental' : 'Returning to Standard';
-  veil.className = 'xp-veil'; void veil.offsetWidth; veil.classList.add('in'); await wait(reduce() ? 170 : 620);
-  let ok = true;
+function paint(mode, extra) {
+  const s = read(), live = root.hasAttribute('data-xp'), has = !!s.inst;
+  $x('xpNew').hidden = !!s.seen;
+  PR.hidden = mode !== 'downloading'; N.hidden = true; N.className = 'xp-note';
+  P.disabled = false; S.hidden = true; T.hidden = !live; R.hidden = !has || mode === 'downloading';
+  if (mode === 'downloading') { ST.textContent = 'Downloading…'; P.textContent = 'Downloading…'; P.disabled = true; S.hidden = false; S.textContent = 'Cancel'; S.dataset.a = 'cancel'; R.hidden = true; return; }
+  if (live) { ST.textContent = 'Active · package v' + s.inst; P.textContent = 'Switch to Standard Mode'; P.dataset.a = 'standard'; P.classList.remove('go'); }
+  else if (has) { ST.textContent = 'Installed · v' + s.inst + ' · ready'; P.textContent = 'Restart to activate'; P.dataset.a = 'activate'; P.classList.add('go'); }
+  else { ST.textContent = 'Not installed'; P.textContent = mode === 'error' ? 'Try again' : 'Download Experimental Mode'; P.dataset.a = 'download'; P.classList.add('go'); }
+  if (live && latest && latest.version !== s.inst) { N.hidden = false; N.textContent = 'A newer Experimental package (v' + latest.version + ') is available.'; S.hidden = false; S.textContent = 'Update package'; S.dataset.a = 'update'; }
+  if (!live && has && latest && latest.version !== s.inst) { S.hidden = false; S.textContent = 'Update package'; S.dataset.a = 'update'; }
+  if (s.paused && !live) { N.hidden = false; N.className = 'xp-note warn'; N.textContent = 'Experimental Mode couldn’t start and was paused. Standard VOID is unaffected. Reinstall the package to try again.'; }
+  if (mode === 'error') { N.hidden = false; N.className = 'xp-note warn'; N.textContent = extra; }
+  if (live) { N.hidden = false; if (!latest || latest.version === s.inst) N.textContent = 'Experimental Mode is active. Your notes, folders and settings are shared with Standard Mode.'; }
+}
+async function doInstall(update) {
+  if (busy) return; busy = true; ctl = new AbortController(); setProg(0); indet(); paint('downloading');
   try {
-    const s = read(); s.on = on; s.pending = 0; if (on) s.fails = 0; write(s);
-    applyLayer(on); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    if (on && !verified()) throw new Error('layer did not apply');
-  } catch (e) { ok = false; fallback(e.message); const s = read(); s.on = false; s.fails = 0; write(s); }
+    const man = await fetchManifest(); setProg(0);
+    if (!update && (await isComplete(man.version))) { patch({ inst: man.version, paused: 0, fails: 0 }); setProg(1); }
+    else await install(man, setProg, ctl.signal);
+    patch({ inst: man.version, paused: 0, fails: 0 }); latest = man; busy = false; ctl = null;
+    toast('Experimental Mode is ready', 'ok'); paint();
+    if (!root.hasAttribute('data-xp')) activate();
+  } catch (e) {
+    busy = false; ctl = null;
+    if (e && e.name === 'AbortError') { toast('Download cancelled. Progress is kept.', 'warn'); paint(); }
+    else paint('error', errText(e));
+  }
+}
+async function activate() {
+  if (await ask({ title: 'Restart to activate', text: 'VOID needs to restart once to switch to Experimental Mode. Your notes, folders and settings are not touched.', go: 'Restart now', no: 'Later' })) {
+    patch({ on: 1, booting: 0, fails: 0, paused: 0, tourPending: read().onboarded ? 0 : 1 }); location.reload();
+  }
+}
+async function toStandard(x, y) {
+  if (busy) return; busy = true;
+  veil.style.setProperty('--x', x + 'px'); veil.style.setProperty('--y', y + 'px'); $x('xpVT').textContent = 'Returning to Standard';
+  veil.className = 'xp-veil'; void veil.offsetWidth; veil.classList.add('in'); await wait(reduce() ? 170 : 620);
+  patch({ on: 0, booting: 0, fails: 0 });
+  try { if (window.VOID_XP) window.VOID_XP.unmount(); } catch {}
+  const st = $x('xpLayer'); if (st) st.remove(); root.removeAttribute('data-xp');
   paint(); await wait(reduce() ? 80 : 380);
   veil.classList.remove('in'); veil.classList.add('out'); await wait(reduce() ? 170 : 460); veil.className = 'xp-veil'; busy = false;
-  toast(ok ? (on ? 'Experimental Mode on' : 'Standard Mode restored') : 'Experimental Mode couldn’t load. Standard VOID is unchanged.', ok ? 'ok' : 'warn');
+  toast('Standard Mode restored', 'ok');
 }
-row.addEventListener('click', async e => {
-  if (busy) return; lastTrigger = row; const on = !root.hasAttribute('data-xp');
-  const r = row.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
-  if (await ask(on)) transition(on, x, y);
+function tour() { if (!window.__xpBoot) return; window.__xpBoot.then(o => { const t = o.t['onboarding.js']; if (!t) return; const u = URL.createObjectURL(new Blob([t], { type: 'text/javascript' })), sc = document.createElement('script'); sc.src = u; sc.onload = () => { URL.revokeObjectURL(u); sc.remove(); window.VOID_XP_TOUR && window.VOID_XP_TOUR(() => patch({ onboarded: 1, tourPending: 0 })); }; document.head.appendChild(sc); }).catch(() => {}); }
+
+P.addEventListener('click', async e => {
+  lastTrigger = P; patch({ seen: 1 }); const a = P.dataset.a;
+  if (a === 'download') doInstall(false);
+  else if (a === 'activate') activate();
+  else if (a === 'standard') { if (await ask({ title: 'Return to Standard Mode?', text: 'You’ll go back to the familiar VOID. Your notes, folders and settings stay exactly as they are, and the package stays installed.', go: 'Return to Standard' })) { const r = P.getBoundingClientRect(); toStandard(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2); } }
+});
+S.addEventListener('click', () => { lastTrigger = S; const a = S.dataset.a; if (a === 'cancel' && ctl) ctl.abort(); else if (a === 'update') doInstall(true); });
+T.addEventListener('click', () => { lastTrigger = T; tour(); });
+R.addEventListener('click', async e => {
+  lastTrigger = R; if (busy) return;
+  if (!(await ask({ title: 'Remove Experimental package?', text: 'This deletes the downloaded package from this device. Your notes and settings are not affected. You can download it again later.', go: 'Remove package', danger: true }))) return;
+  const live = root.hasAttribute('data-xp'); if (live) await toStandard(innerWidth / 2, innerHeight / 2);
+  await removePackage(); patch({ inst: '', on: 0, booting: 0, paused: 0 }); latest = null; paint(); toast('Experimental package removed', 'ok');
 });
 
-/* ---- startup: confirm the saved preference actually took, otherwise fall back safely ---- */
-(function boot() {
+/* ---------- startup: confirm the saved preference really took, otherwise fall back safely ---------- */
+(async function boot() {
   const s = read();
-  if (root.hasAttribute('data-xp')) {
-    try { mountNav(); if (!verified()) throw new Error('layer missing'); s.pending = 0; s.fails = 0; write(s); }
-    catch (e) { fallback(e.message); }
-  } else if (s.on && (s.fails || 0) >= 2) { s.pending = 0; write(s); }
-  paint();
+  if (window.__xpBoot) {
+    try {
+      const o = await window.__xpBoot;
+      const u = URL.createObjectURL(new Blob([o.t['xp.js']], { type: 'text/javascript' })), sc = document.createElement('script'); sc.src = u;
+      await new Promise((ok, no) => { sc.onload = ok; sc.onerror = () => no(new Error('runtime failed')); document.head.appendChild(sc); }); URL.revokeObjectURL(u); sc.remove();
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      if (getComputedStyle(root).getPropertyValue('--xp-ok').trim() !== '1' || !window.VOID_XP) throw new Error('layer did not apply');
+      patch({ booting: 0, fails: 0 }); paint();
+      if (read().tourPending) { await wait(600); tour(); }
+    } catch (e) {
+      const st = $x('xpLayer'); if (st) st.remove(); root.removeAttribute('data-xp'); root.removeAttribute('data-xp-boot');
+      const n = patch({ booting: 0, fails: (read().fails || 0) + 1, on: 0, paused: 1 }); paint(); toast('Experimental Mode couldn’t start. Standard VOID is unchanged.', 'warn');
+    }
+  } else { const s2 = read(); if (s2.inst && !(await isComplete(s2.inst))) patch({ inst: '', on: 0 }); paint(); }   /* the browser may have evicted the package: never claim it is installed when it isn’t */
+  /* quiet check for a newer package; never downloads or activates anything by itself */
+  if (read().inst && navigator.onLine) fetchManifest().then(m => { latest = m; if (!busy) paint(); }).catch(() => {});
 })();
 })();
 

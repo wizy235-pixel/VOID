@@ -1,14 +1,15 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "type": "minor",
   "date": "2026-12-01",
   "notes": [
-    "Experimental Mode: an optional alternative VOID experience with new navigation, note tiles and settings design"
+    "Experimental Mode is now a separate downloadable package with its own verified install, restart and switch-back",
+    "Obsidian redesign of Home, navigation, notes, editor, folders, search, Recently Deleted, attachments, sharing, player, settings and notifications"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "30a7922ed696fca54825047176f435ed488e3e1adf14a4aa3291322fc100b527"
+      "sha256": "ac19141234154f6254f9cb9e61ff8d9073543f1df7e2c3af05576b35327f14b5"
     },
     {
       "path": "manifest.webmanifest",
@@ -36,6 +37,14 @@
     }
   ],
   "history": [
+    {
+      "version": "1.3.0",
+      "type": "minor",
+      "date": "2026-12-01",
+      "notes": [
+        "Experimental Mode: an optional alternative VOID experience with new navigation, note tiles and settings design"
+      ]
+    },
     {
       "version": "1.2.1",
       "type": "fix",
