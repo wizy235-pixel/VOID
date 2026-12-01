@@ -1,16 +1,14 @@
 {
-  "version": "1.2.1",
-  "type": "fix",
+  "version": "1.3.0",
+  "type": "minor",
   "date": "2026-12-01",
   "notes": [
-    "Fixed Early Access not opening from Settings",
-    "Fixed overlapping and clipped rows in Settings",
-    "Roomier Update now / Later buttons and a refined install animation"
+    "Experimental Mode: an optional alternative VOID experience with new navigation, note tiles and settings design"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "67892d3221c9af280d6ef4d73ab084c5b8222a3d454384a99566fa517356bdfd"
+      "sha256": "30a7922ed696fca54825047176f435ed488e3e1adf14a4aa3291322fc100b527"
     },
     {
       "path": "manifest.webmanifest",
@@ -39,11 +37,12 @@
   ],
   "history": [
     {
-      "version": "1.2.0",
-      "type": "minor",
+      "version": "1.2.1",
+      "type": "fix",
       "date": "2026-12-01",
       "notes": [
-        "Early Access programme: apply to test upcoming features and send feedback"
+        "Fixed overlapping and clipped rows in Settings",
+        "Roomier Update now / Later buttons and a refined install animation"
       ]
     },
     {

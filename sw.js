@@ -2,7 +2,7 @@
    - A new release is downloaded and verified in the background into its own cache. It never replaces the running one.
    - The "active release" pointer decides which cache serves the app. It only moves when the user taps Update Now.
    - No skipWaiting (except the one-time migration from an older build) and no clients.claim on their own. Notes live in localStorage/IndexedDB and are never touched here. */
-const VERSION = '1.2.1';
+const VERSION = '1.3.0';
 const PREFIX = 'void-shell-', META = 'void-meta', FONTS = 'void-fonts';
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const u = p => new URL(p, self.registration.scope).href;

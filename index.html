@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#040406">
-<meta name="void-version" content="1.2.1">
+<meta name="void-version" content="1.3.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -2143,57 +2143,6 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
 @media(prefers-reduced-motion:reduce){.ptr-liq b::before,.ptr[data-state=loading] .ptr-ico::after{animation:none!important}}
 .upd-wn .wn-card:focus,.uo-card:focus{outline:none}
 
-/* ============ VOID Early Access (additive, scoped to .ea-*) ============ */
-#eaScreen .ea-hero{position:relative;overflow:hidden;border-radius:28px;padding:22px 20px 20px;margin:4px 0 18px;background:var(--surface);border:1px solid var(--line);isolation:isolate}
-.ea-blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(34px);opacity:.55;background:var(--accent-glow);animation:eaDrift 14s ease-in-out infinite alternate}
-.ea-blob.b2{background:rgba(74,155,255,.4);right:-40px;top:30px;width:150px;height:150px;animation-duration:19s;animation-delay:-6s}
-.ea-blob.b1{left:-30px;top:-50px;width:190px;height:190px}
-@keyframes eaDrift{0%{transform:translate(0,0) scale(1) rotate(0)}50%{transform:translate(26px,18px) scale(1.15) rotate(40deg);border-radius:46% 54% 40% 60%}100%{transform:translate(-10px,34px) scale(.95) rotate(90deg)}}
-.ea-hero h1{font-size:26px;font-weight:800;letter-spacing:-.045em;margin:10px 0 6px}
-.ea-hero p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0 0 16px}
-.ea-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 9px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.02em;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-2)}
-.ea-chip .ic{width:15px;height:15px}
-.ea-chip.pending{--c:#f0a050;background:rgba(240,160,80,.13);border-color:rgba(240,160,80,.4);color:#f0a050}
-.ea-chip.founding{background:linear-gradient(120deg,rgba(255,200,90,.2),rgba(255,120,160,.18));border-color:rgba(255,200,90,.5);color:#ffcf70}
-.ea-chip.advanced{background:rgba(74,155,255,.14);border-color:rgba(74,155,255,.45);color:#7db8ff}
-.ea-btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;border-radius:99px;padding:14px 22px;min-height:48px;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent-2),var(--accent));box-shadow:0 8px 26px -8px var(--accent-glow);transition:transform .5s var(--spring-soft),opacity .2s}
-.ea-btn:active{transform:scale(.95)}.ea-btn[disabled]{opacity:.45;pointer-events:none}
-.ea-btn.ghost{background:var(--surface-2);color:var(--text);box-shadow:none;border:1px solid var(--line)}
-.ea-btn.danger{background:rgba(255,107,125,.14);color:var(--danger);box-shadow:none}
-.ea-btn.sm{padding:9px 15px;min-height:38px;font-size:13px}
-.ea-btn.full{width:100%}
-.ea-seg{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);margin:0 0 16px;overflow-x:auto;scrollbar-width:none}
-.ea-seg::-webkit-scrollbar{display:none}
-.ea-seg button{flex:1 0 auto;appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:9px 14px;border-radius:99px;cursor:pointer;transition:background .35s var(--spring-soft),color .2s}
-.ea-seg button.on{background:var(--accent-soft);color:var(--accent-2);box-shadow:inset 0 0 0 1px var(--accent-line)}
-.ea-card{border-radius:22px;padding:16px;background:var(--surface);border:1px solid var(--line);margin:0 0 12px;animation:eaIn .6s var(--spring-soft) both}
-@keyframes eaIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.ea-card h3{margin:0 0 4px;font-size:15.5px;font-weight:800;letter-spacing:-.025em}
-.ea-card p,.ea-card li{font-size:13px;line-height:1.55;color:var(--muted);margin:4px 0}
-.ea-card ul{margin:6px 0 0;padding-left:18px}
-.ea-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:6px}
-.ea-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--surface-3);color:var(--text)}
-.ea-tag.beta{background:rgba(240,160,80,.15);color:#f0a050}.ea-tag.stable{background:rgba(109,212,168,.15);color:var(--success)}
-.ea-tag.s-accepted,.ea-tag.s-resolved{background:rgba(109,212,168,.15);color:var(--success)}.ea-tag.s-declined{background:rgba(255,107,125,.15);color:var(--danger)}.ea-tag.s-review{background:rgba(74,155,255,.15);color:#7db8ff}
-.ea-field{display:block;margin:0 0 14px}
-.ea-field>span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px 4px}
-.ea-field input[type=text],.ea-field textarea,.ea-field select{width:100%;box-sizing:border-box;font:inherit;font-size:15px;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:13px 14px;outline:0;transition:border-color .2s,box-shadow .2s}
-.ea-field textarea{min-height:120px;resize:vertical}
-.ea-field input:focus,.ea-field textarea:focus,.ea-field select:focus{border-color:var(--accent-line);box-shadow:0 0 0 4px var(--accent-soft)}
-.ea-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ea-cats button{appearance:none;font:inherit;text-align:left;padding:12px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);cursor:pointer;font-weight:700;font-size:13px;transition:transform .4s var(--spring-soft)}
-.ea-cats button small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:2px}
-.ea-cats button.on{border-color:var(--accent-line);background:var(--accent-soft)}
-.ea-cats button:active{transform:scale(.96)}
-.ea-shot{max-width:100%;border-radius:14px;margin-top:8px;border:1px solid var(--line)}
-.ea-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.ea-empty{text-align:center;color:var(--muted);font-size:13px;padding:28px 12px}
-.ea-note{font-size:11.5px;line-height:1.5;color:var(--muted);padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px dashed var(--line);margin:0 0 14px}
-.ea-check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.5;margin:0 0 16px}
-.ea-check input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent)}
-@media (max-width:360px){.ea-cats{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.ea-blob,.ea-card{animation:none}}
-
 /* ============ VOID 1.2 · layout refinement (spacing, overlap and clipping fixes) ============ */
 /* Settings: nothing is clipped. Long descriptions wrap, segmented controls fit any width. */
 .set-page .list-row .row-body{min-width:0;flex:1}
@@ -2236,12 +2185,117 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
 .uo-card button{margin-top:22px}
 @media (prefers-reduced-motion:reduce){.uo-mark::after,.wv.ind .wv-fill{animation:none}}
 
-/* Early Access rows: full text visible */
-#eaScreen .list-row small{white-space:normal;overflow:visible;text-overflow:clip}
-#eaScreen .sg .list-row{align-items:flex-start;padding-top:13px;padding-bottom:13px}
-
-.ea-seg button{flex:1 1 0;padding:9px 8px;font-size:12.5px;white-space:nowrap}
+/* ============ Experimental Mode controls (always present; the experimental look itself lives in the lazy layer) ============ */
+.xp-row{width:100%;text-align:left;cursor:pointer}
+.xp-state{font:500 9.5px var(--mono);letter-spacing:.14em;color:var(--muted);margin-right:2px}
+.xp-row[aria-checked=true] .xp-state{color:var(--accent)}
+.xp-switch{position:relative;flex:none;width:50px;height:30px;border-radius:99px;background:var(--surface-3,rgba(127,127,127,.25));border:1px solid var(--line-strong);transition:background .35s var(--ease),border-color .35s}
+.xp-switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--text);opacity:.85;transition:transform .45s var(--spring),background .3s,opacity .3s}
+.xp-row[aria-checked=true] .xp-switch{background:var(--accent-soft);border-color:var(--accent-line)}
+.xp-row[aria-checked=true] .xp-switch::after{transform:translateX(20px);background:var(--accent);opacity:1}
+.xp-note{margin:10px 18px 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.xp-note.warn{color:var(--warn)}
+.xp-dlg{position:fixed;inset:0;z-index:99995;display:grid;place-items:center;padding:24px;background:rgba(2,2,6,.6);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+.xp-dlg.show{opacity:1;visibility:visible;transition-delay:0s}
+.xp-card{width:min(340px,100%);padding:24px 22px 18px;border-radius:28px;background:var(--sheet);color:var(--text);border:1px solid var(--line-strong);box-shadow:0 28px 70px -18px rgba(0,0,0,.8);transform:translateY(16px) scale(.97);transition:transform .5s var(--spring-soft)}
+.xp-dlg.show .xp-card{transform:none}
+.xp-card h3{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.xp-card p{margin:0 0 18px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.xp-acts{display:grid;gap:10px}
+.xp-acts button{height:50px;border-radius:16px;font:inherit;font-weight:800;font-size:15px;color:var(--text);background:var(--surface-2);border:1px solid var(--line-strong);cursor:pointer;transition:transform .3s var(--spring)}
+.xp-acts button:active{transform:scale(.96)}
+.xp-acts .go{background:var(--grad);color:var(--accent-ink);border:0}
+.xp-veil{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:var(--bg);color:var(--text);pointer-events:none;visibility:hidden;clip-path:circle(0 at var(--x,50%) var(--y,50%))}
+.xp-veil.in{visibility:visible;pointer-events:auto;clip-path:circle(150% at var(--x,50%) var(--y,50%));transition:clip-path .55s var(--ease)}
+.xp-veil.out{visibility:visible;opacity:0;transition:opacity .45s ease;clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+.xp-veil div{text-align:center}
+.xp-veil svg{width:44px;height:44px;color:var(--accent);margin-bottom:16px;animation:xpMark 1.6s var(--ease) infinite alternate}
+.xp-veil b{display:block;font:500 11px var(--mono);letter-spacing:.24em;text-transform:uppercase}
+.xp-veil small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+@keyframes xpMark{from{transform:scale(.92);opacity:.6}to{transform:scale(1.04);opacity:1}}
+@media (prefers-reduced-motion:reduce){.xp-veil.in,.xp-veil.out{transition:opacity .15s ease;clip-path:none}.xp-veil svg{animation:none}.xp-switch::after,.xp-card{transition:none}}
 </style>
+<script type="text/xp-layer" id="xpCss">/* VOID Experimental layer: loaded only while Experimental Mode is on. Same data, different presentation. */
+html[data-xp]{--xp-ok:1;--xr:16px;--xr-lg:20px;--xhair:var(--line-strong)}
+html[data-xp][data-theme=dark]{--bg:#030307;--bg-2:#07070d;--surface:rgba(16,16,26,.9);--surface-2:rgba(24,24,38,.85);--accent:#a99cff;--accent-2:#8fd0ff;--accent-soft:rgba(143,160,255,.12);--accent-line:rgba(143,170,255,.42);--accent-glow:rgba(110,150,255,.4);--grad:linear-gradient(120deg,#c4adff,#7fcfff);--ambient:radial-gradient(70% 36% at 50% -8%,rgba(120,140,255,.14),transparent 70%)}
+html[data-xp][data-theme=light]{--accent:#6f55e8;--accent-2:#2d8fd6;--accent-soft:rgba(111,85,232,.1);--accent-line:rgba(90,110,230,.38);--accent-glow:rgba(90,120,240,.28);--grad:linear-gradient(120deg,#8f6df0,#4fb6f0);--ambient:radial-gradient(70% 36% at 50% -8%,rgba(110,130,255,.12),transparent 70%)}
+html[data-xp] body{background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1.2px);background-size:22px 22px}
+/* a quiet living line along the top edge says Experimental is on */
+html[data-xp]::before{content:"";position:fixed;z-index:99990;top:0;left:0;right:0;height:2px;pointer-events:none;background:var(--grad);background-size:200% 100%;opacity:.9;animation:xpLine 9s linear infinite}
+@keyframes xpLine{to{background-position:200% 0}}
+html[data-xp] .hx-brand::after{content:"EXPERIMENTAL";margin-left:6px;padding:3px 7px;border-radius:6px;font:500 8.5px var(--mono);letter-spacing:.16em;color:var(--accent-2);border:1px solid var(--accent-line);background:var(--accent-soft)}
+/* type: editorial, mono micro-labels, tighter display */
+html[data-xp] h1,html[data-xp] .page-title{letter-spacing:-.055em}
+html[data-xp] .hx-hero>h1{font-size:clamp(34px,10.5vw,46px);line-height:.98}
+html[data-xp] .group,html[data-xp] .recent-head h2,html[data-xp] .notes-meta{font-family:var(--mono)!important;font-weight:500!important;font-size:10.5px!important;letter-spacing:.16em!important}
+/* geometry: crisper, squarer surfaces */
+html[data-xp] .hx-hero{border-radius:var(--xr-lg);box-shadow:none;border:1px solid var(--xhair);background:radial-gradient(90% 120% at 100% 0,var(--accent-soft),transparent 60%),var(--surface)}
+html[data-xp] .hx-orb{opacity:.5}
+html[data-xp] .home-search{border-radius:12px}
+html[data-xp] .hx-tiles{gap:8px}
+html[data-xp] .hx-tile{height:76px;border-radius:var(--xr);background:var(--surface);border:1px solid var(--xhair);box-shadow:none}
+html[data-xp] .hx-tile.pri{background:var(--grad);border-color:transparent}
+html[data-xp] .hx-tile b{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+html[data-xp] .recent-card,html[data-xp] .recent-list .rc{border-radius:var(--xr);border-left:3px solid var(--accent);background:var(--surface);box-shadow:none}
+html[data-xp] .home-empty{border-radius:var(--xr-lg);border:1px dashed var(--xhair);background:transparent}
+/* navigation: a docked index bar, labels always shown, a travelling top line */
+html[data-xp]{--cap-h:62px;--cap-bottom:var(--safe-b);--nav-h:88px}
+html[data-xp] .bottom-nav{left:0;right:0;bottom:0;margin:0;width:auto;max-width:none;height:calc(var(--safe-b) + 62px);padding:0 8px var(--safe-b);border-radius:0;border:0;border-top:1px solid var(--xhair);background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:stretch}
+html[data-xp] .bottom-nav:after,html[data-xp] .nav-indicator{display:none}
+html[data-xp] .nav-btn{flex-direction:column;justify-content:center;gap:5px;min-width:0;padding:0;border-radius:0;color:var(--muted)}
+html[data-xp] .nav-btn small{display:block;font:500 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+html[data-xp] .nav-btn.active{color:var(--text)}html[data-xp] .nav-btn.active .ic{color:var(--accent);--sw:2.6}
+html[data-xp] .nav-btn:active{transform:scale(.95)}
+#xpNavLine{position:absolute;top:-1px;left:0;height:2px;width:0;border-radius:2px;background:var(--grad);transition:transform .55s var(--ease),width .55s var(--ease);pointer-events:none}
+html[data-xp] .fab-plus{right:16px;bottom:calc(var(--safe-b) + 76px);width:54px;height:54px;border-radius:var(--xr);box-shadow:0 10px 24px -10px var(--accent-glow)}
+html[data-xp] .fab-plus:active{border-radius:var(--xr)}
+html[data-xp] body:has(.upd-pop.show) .fab-plus{opacity:0;pointer-events:none}
+/* screens: revealed with a clean edge wipe instead of a slide */
+html[data-xp] .screen{transform:none;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),opacity .2s ease,visibility 0s linear .55s}
+html[data-xp] .screen.open{clip-path:inset(0 0 0 0);transition:clip-path .6s var(--ease),opacity .2s ease,visibility 0s}
+html[data-xp] .screen-head{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--xhair)}
+html[data-xp] .screen-head strong{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase}
+/* notes: an index of tiles rather than a list */
+html[data-xp] .notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:none;box-shadow:none;border-radius:0;overflow:visible}
+html[data-xp] .note-card{position:relative;display:block;min-height:150px;padding:14px 14px 12px;border-radius:var(--xr);border:1px solid var(--xhair);box-shadow:inset 0 3px 0 var(--cc,var(--accent));background:var(--surface);animation:xpCard .55s var(--ease) calc(var(--i,0)*45ms) both}
+html[data-xp] .note-card[data-cat=personal]{--cc:var(--c-personal)}html[data-xp] .note-card[data-cat=ideas]{--cc:var(--c-ideas)}html[data-xp] .note-card[data-cat=work]{--cc:var(--c-work)}
+html[data-xp] .note-card+.note-card:before{display:none}
+html[data-xp] .nc-main{display:flex;flex-direction:column;height:100%}
+html[data-xp] .note-head{display:flex}
+html[data-xp] .note-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px;line-height:1.25;letter-spacing:-.03em}
+html[data-xp] .note-preview{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;white-space:normal;margin-top:8px;font-size:12.5px;line-height:1.5}
+html[data-xp] .nc-date{display:block;margin:0 0 6px;font:500 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+html[data-xp] .nc-meta{margin-top:auto;padding-top:8px}
+html[data-xp] .nc-chk{position:absolute;top:10px;right:10px;margin:0}
+html[data-xp] .note-card.pinned{box-shadow:inset 0 3px 0 var(--cc,var(--accent)),inset 0 0 0 1px var(--accent-line)}
+@keyframes xpCard{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html[data-xp] .cat-seg{border-radius:12px}
+/* settings: numbered sections, outlined icons, separate panels */
+html[data-xp] .set-page{counter-reset:xps}
+html[data-xp] .set-page .group{display:flex;align-items:center;gap:10px;text-transform:uppercase;counter-increment:xps}
+html[data-xp] .set-page .group::before{content:counter(xps,decimal-leading-zero);color:var(--accent-2)}
+html[data-xp] .set-page .group::after{content:"";flex:1;height:1px;background:var(--xhair)}
+html[data-xp] .set-page .sg{border-radius:var(--xr);background:var(--surface);border:1px solid var(--xhair);box-shadow:none}
+html[data-xp] .set-page .row-tile{background:transparent!important;border:1px solid color-mix(in srgb,var(--c,var(--accent)) 55%,transparent);border-radius:11px;color:var(--c,var(--accent))}
+html[data-xp] .set-page .row-tile .ic{color:var(--c,var(--accent))!important;stroke:currentColor}
+html[data-xp] .set-page .row-tile::before,html[data-xp] .set-page .row-tile::after{display:none}
+html[data-xp] .set-page .list-row:active{background:var(--accent-soft)}
+html[data-xp] .set-page .bk-card{border-radius:var(--xr)}
+html[data-xp] .set-page .seg-mini{border-radius:12px}
+html[data-xp] .set-page .seg-mini button{border-radius:9px}
+@media (max-width:340px){html[data-xp] .notes-grid{grid-template-columns:1fr}}
+@media (max-width:380px){html[data-xp] .screen-head{gap:6px;padding-left:10px;padding-right:10px}html[data-xp] .screen-head strong{font-size:10.5px;letter-spacing:.1em}html[data-xp] .screen-head .head-right{gap:2px}}
+@media (prefers-reduced-motion:reduce){html[data-xp]::before,html[data-xp] .note-card{animation:none}html[data-xp] .screen,html[data-xp] .screen.open{transition:opacity .15s ease,visibility 0s}#xpNavLine{transition:none}}
+</script>
+<script>/* Experimental Mode loader: applies the saved preference before first paint. Never reloads; never loops. */
+(function(){try{var K='void.xp.v1',s=JSON.parse(localStorage.getItem(K)||'{}');
+if(!s.on)return;
+if(s.pending){s.fails=(s.fails||0)+1}
+if((s.fails||0)>=2){s.pending=0;localStorage.setItem(K,JSON.stringify(s));return}
+s.pending=1;localStorage.setItem(K,JSON.stringify(s));
+var st=document.createElement('style');st.id='xpLayer';st.textContent=document.getElementById('xpCss').textContent;document.head.appendChild(st);
+document.documentElement.setAttribute('data-xp','1')}catch(e){}})();
+</script>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2443,10 +2497,11 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
             <button class="list-row" id="installBtn" hidden><span class="row-tile" style="--c:#4a9bff"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><span class="row-body"><b>Install VOID</b><small id="installSub">Add VOID to your home screen</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
             <button class="list-row" id="shareAppBtn"><span class="row-tile" style="--c:#f0a050"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span class="row-body"><b>Share VOID</b><small>Send the website link to a friend</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
 
-      <h3 class="group">Early Access</h3>
+      <h3 class="group">Experimental</h3>
       <div class="sg">
-        <button class="list-row" id="eaBtn" type="button"><span class="row-tile" style="--c:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="row-body"><b>Early Access</b><small id="eaRowSub">Test upcoming features</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <button class="list-row xp-row" id="xpRow" type="button" role="switch" aria-checked="false"><span class="row-tile" style="--c:#7fcfff"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="row-body"><b>Experimental Mode</b><small>Explore an alternative VOID experience with experimental designs, interactions and visual features.</small></span><span class="xp-state" id="xpState">OFF</span><span class="xp-switch" aria-hidden="true"></span></button>
       </div>
+      <p class="xp-note" id="xpNote" hidden></p>
 
       <h3 class="group">About VOID</h3>
       <div class="sg">
@@ -2469,15 +2524,6 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
       <div id="historyHero" class="hs-hero"></div>
       <div id="historyList"></div>
     </div>
-  </section>
-
-  <!-- ============ EARLY ACCESS ============ -->
-  <section class="screen" id="eaScreen" aria-hidden="true">
-    <div class="screen-head">
-      <button class="back" id="eaBack" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button>
-      <strong id="eaTitle">Early Access</strong>
-    </div>
-    <div class="screen-content" id="eaBody"></div>
   </section>
 
   <!-- ============ PRIVACY ============ -->
@@ -2925,7 +2971,7 @@ function syncNav() {
   const open = anyTabOpen();
   document.body.classList.toggle('tab-open', !!open);
   const cur = (open === 'notesScreen' || open === 'foldersScreen') ? 'notes'
-           : (open === 'settingsScreen' || open === 'privacyScreen' || open === 'historyScreen' || open === 'eaScreen') ? 'settings'
+           : (open === 'settingsScreen' || open === 'privacyScreen' || open === 'historyScreen') ? 'settings'
            : open === 'deletedScreen' ? 'settings'
            : 'home';
   $$('.nav-btn').forEach(b => {
@@ -5931,7 +5977,7 @@ syncNav();
     if (ed.classList.contains('open')) { requestCloseEditor(); return true; }
     const t = anyTabOpen();
     if (t === 'deletedScreen') { openScreen(PARENT.deletedScreen || 'notesScreen'); return true; }
-    if (t === 'privacyScreen' || t === 'historyScreen' || t === 'eaScreen') { openScreen('settingsScreen'); return true; }
+    if (t === 'privacyScreen' || t === 'historyScreen') { openScreen('settingsScreen'); return true; }
     if (t) { closeAllScreens(); paintHome(); return true; }
     return false;
   }
@@ -5965,240 +6011,102 @@ syncNav();
   restore();
 })();
 
-
-/* ============ VOID Early Access Programme ============
-   Fully separate from notes and from the update system: it never touches sw.js, version.json, caches or
-   the installed version. Its own storage keys: localStorage "void.ea.v1" + IndexedDB "void.ea.media.v1".
-   Beta membership alone changes nothing about which build is installed. */
+/* ============ Experimental Mode controller ============
+   Switches the presentation layer only. Notes, folders, attachments, storage, prefs and the update system are never touched.
+   State lives in its own key "void.xp.v1": { on, pending, fails }. No page reloads, so there is no refresh loop to get stuck in. */
 (function () {
 'use strict';
-const KEY = 'void.ea.v1', MEDIA = 'void.ea.media.v1';
-const LEVELS = { none: 'Not enrolled', pending: 'Application pending', early: 'Early Tester', advanced: 'Advanced Tester', founding: 'Founding Tester' };
-const LV_TEXT = { early: 'Tests upcoming features.', advanced: 'Takes part in deeper, more involved experimental testing.', founding: 'Recognises original members who helped establish the programme.' };
-const CATS = [['bug', 'Bug report', 'Something is broken'], ['feature', 'Feature feedback', 'Ideas and reactions'], ['perf', 'Performance', 'Speed, lag, battery'], ['ux', 'UI / UX', 'Look and feel']];
-const STATUS = { submitted: 'Submitted', review: 'Under review', accepted: 'Accepted', resolved: 'Resolved', declined: 'Declined' };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
-const fmt = t => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+const KEY = 'void.xp.v1', root = document.documentElement;
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+const write = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const css = () => (document.getElementById('xpCss') || {}).textContent || '';
+const nav = document.querySelector('.bottom-nav');
+let line = null, mo = null, busy = false, lastTrigger = null;
 
-/* ---- Channels + semantic versioning (architecture only: nothing here reads or changes the installed build) ---- */
-const SEMVER = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/;
-const CHANNELS = { stable: { id: 'stable', label: 'Stable', restricted: false }, beta: { id: 'beta', label: 'Beta', restricted: true } };
-function parseVer(v) { const m = SEMVER.exec(String(v).trim()); return m ? { major: +m[1], minor: +m[2], patch: +m[3], pre: m[4] || '' } : null; }
-function channelOf(v) { const p = parseVer(v); return p && p.pre ? 'beta' : 'stable'; }
-function cmpVer(a, b) {
-  const x = parseVer(a), y = parseVer(b); if (!x || !y) return 0;
-  for (const k of ['major', 'minor', 'patch']) if (x[k] !== y[k]) return x[k] - y[k];
-  if (x.pre === y.pre) return 0; if (!x.pre) return 1; if (!y.pre) return -1;
-  const A = x.pre.split('.'), B = y.pre.split('.');
-  for (let i = 0; i < Math.max(A.length, B.length); i++) {
-    if (A[i] === undefined) return -1; if (B[i] === undefined) return 1;
-    const n = /^\d+$/.test(A[i]), m = /^\d+$/.test(B[i]);
-    if (n && m && +A[i] !== +B[i]) return +A[i] - +B[i];
-    if (n !== m) return n ? -1 : 1;
-    if (!n && A[i] !== B[i]) return A[i] < B[i] ? -1 : 1;
-  }
-  return 0;
+/* tidy-up of obsolete experiment data (keys verified unused by anything else) */
+(function () { const s = read(); if (s.cleaned) return;
+  try { ['void.ea.v1', 'void.ea.dev.admin'].forEach(k => localStorage.removeItem(k)); indexedDB.deleteDatabase('void.ea.media.v1'); s.cleaned = 1; write(s); } catch {} })();
+
+/* alternative navigation: a line that travels along the top of the docked bar */
+function placeLine() {
+  const b = nav && nav.querySelector('.nav-btn.active'); if (!line || !b) return;
+  line.style.width = b.offsetWidth + 'px'; line.style.transform = 'translateX(' + b.offsetLeft + 'px)';
 }
-const canAccessChannel = (level, ch) => !CHANNELS[ch].restricted || ['early', 'advanced', 'founding'].includes(level);
-const installed = () => { const m = document.querySelector('meta[name="void-version"]'); return m ? m.content : ''; };
+function mountNav() {
+  if (!nav || line) return;
+  line = document.createElement('i'); line.id = 'xpNavLine'; line.setAttribute('aria-hidden', 'true'); nav.appendChild(line);
+  mo = new MutationObserver(placeLine); nav.querySelectorAll('.nav-btn').forEach(b => mo.observe(b, { attributes: true, attributeFilter: ['class'] }));
+  addEventListener('resize', placeLine); requestAnimationFrame(placeLine);
+}
+function unmountNav() { if (mo) mo.disconnect(); mo = null; removeEventListener('resize', placeLine); if (line) line.remove(); line = null; }
 
-/* ---- Backend adapter. ALL authorisation lives here, never in the views.
-   LocalBackend keeps data on this device only. Swap it for a hosted API (auth + database + row-level rules)
-   to get real multi-user review; the views below call only this interface. ---- */
-const LocalBackend = (() => {
-  const seed = () => ({ v: 1, uid: uid(), apps: [], members: {}, feedback: [],
-    announcements: [{ id: 'a0', at: Date.now(), title: 'Welcome to the programme', body: 'Sample announcement. Beta notices from the VOID team will appear here.' }],
-    releases: [{ id: 'r0', version: '1.2.0-beta.1', at: Date.now(), notes: ['Sample entry: beta release notes will be listed here.'], instructions: 'Use VOID as usual and report anything unexpected.' }] });
-  let db; const load = () => { try { db = JSON.parse(localStorage.getItem(KEY)); } catch {} if (!db || db.v !== 1) db = seed(); return db; };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch { throw new Error('Storage is full'); } };
-  load(); save();
-  const role = () => { try { return localStorage.getItem('void.ea.dev.admin') === '1' ? 'admin' : 'user'; } catch { return 'user'; } };
-  const admin = () => { if (role() !== 'admin') throw new Error('forbidden'); };
-  const level = u => db.members[u] ? db.members[u].level : 'none';
-  const media = {
-    open: () => new Promise((res, rej) => { const r = indexedDB.open(MEDIA, 1); r.onupgradeneeded = () => r.result.createObjectStore('s'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }),
-    async put(k, v) { const d = await media.open(); return new Promise((res, rej) => { const t = d.transaction('s', 'readwrite'); t.objectStore('s').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
-    async get(k) { const d = await media.open(); return new Promise(res => { const q = d.transaction('s').objectStore('s').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); },
-    async del(k) { try { const d = await media.open(); d.transaction('s', 'readwrite').objectStore('s').delete(k); } catch {} }
-  };
-  const mine = () => db.feedback.filter(f => f.uid === db.uid);
-  return {
-    role, level: () => level(db.uid),
-    state() { load(); const last = [...db.apps].reverse().find(a => a.uid === db.uid); const lv = level(db.uid);
-      return { level: lv !== 'none' ? lv : (last && last.status === 'pending' ? 'pending' : 'none'), since: db.members[db.uid] && db.members[db.uid].since, rejected: lv === 'none' && last && last.status === 'rejected', role: role() }; },
-    apply({ reason, device }) {
-      load(); const s = this.state(); if (s.level !== 'none') throw new Error('Already applied or enrolled');
-      reason = String(reason || '').trim().slice(0, 600); device = String(device || '').trim().slice(0, 80);
-      if (reason.length < 10) throw new Error('Tell us a little more about why you would like to join');
-      db.apps.push({ id: uid(), uid: db.uid, reason, device, at: Date.now(), status: 'pending' }); save();
-    },
-    leave() { load(); delete db.members[db.uid]; db.apps.forEach(a => { if (a.uid === db.uid && a.status === 'pending') a.status = 'withdrawn'; }); save(); },
-    content(chOnly) { load(); if (!['early', 'advanced', 'founding'].includes(level(db.uid)) && role() !== 'admin') throw new Error('forbidden');
-      return { announcements: [...db.announcements].sort((a, b) => b.at - a.at), releases: [...db.releases].sort((a, b) => cmpVer(b.version, a.version)) }; },
-    myFeedback() { load(); return mine().sort((a, b) => b.at - a.at); },
-    async submitFeedback({ cat, text, shot }) {
-      load(); if (!['early', 'advanced', 'founding'].includes(level(db.uid))) throw new Error('forbidden');
-      if (!CATS.some(c => c[0] === cat)) throw new Error('Choose a category');
-      text = String(text || '').trim().slice(0, 2000); if (text.length < 10) throw new Error('Please describe it in a little more detail');
-      const f = { id: uid(), uid: db.uid, cat, text, at: Date.now(), status: 'submitted', shot: false };
-      if (shot) { await media.put(f.id, shot); f.shot = true; }
-      db.feedback.push(f); save();
-    },
-    shot: id => media.get(id),
-    admin: {
-      apps() { admin(); load(); return db.apps.filter(a => a.status === 'pending').map(a => ({ id: a.id, reason: a.reason, device: a.device, at: a.at })); },
-      decide(id, ok, lv) { admin(); load(); const a = db.apps.find(x => x.id === id && x.status === 'pending'); if (!a) throw new Error('Not found');
-        a.status = ok ? 'approved' : 'rejected'; a.decidedAt = Date.now();
-        if (ok) db.members[a.uid] = { level: 'early', since: Date.now() }; save(); },
-      members() { admin(); load(); return Object.entries(db.members).map(([u, m]) => ({ uid: u, level: m.level, since: m.since, you: u === db.uid })); },
-      setLevel(u, lv) { admin(); load(); if (!['early', 'advanced', 'founding'].includes(lv) || !db.members[u]) throw new Error('Invalid'); db.members[u].level = lv; save(); },
-      remove(u) { admin(); load(); delete db.members[u]; save(); },
-      feedback() { admin(); load(); return [...db.feedback].sort((a, b) => b.at - a.at); },
-      setStatus(id, st) { admin(); load(); if (!STATUS[st]) throw new Error('Invalid'); const f = db.feedback.find(x => x.id === id); if (f) f.status = st; save(); },
-      publishAnnouncement(title, body) { admin(); load(); title = String(title).trim().slice(0, 100); body = String(body).trim().slice(0, 1000); if (!title || !body) throw new Error('Title and message are required'); db.announcements.push({ id: uid(), at: Date.now(), title, body }); save(); },
-      publishRelease(version, notes, instructions) { admin(); load(); const p = parseVer(version); if (!p) throw new Error('Use semantic versioning, e.g. 1.2.0-beta.1');
-        if (channelOf(version) !== 'beta') throw new Error('Beta releases need a prerelease tag such as -beta.1');
-        const n = String(notes).split('\n').map(s => s.trim()).filter(Boolean).slice(0, 20); if (!n.length) throw new Error('Add at least one note');
-        db.releases.push({ id: uid(), version: version.replace(/^v/, ''), at: Date.now(), notes: n, instructions: String(instructions || '').slice(0, 500) }); save(); }
-    }
-  };
-})();
-const B = LocalBackend;
-
-/* ---- Screenshot validation: type, size, magic bytes, then re-encode (strips metadata, caps dimensions) ---- */
-async function prepShot(file) {
-  if (!file) return null;
-  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) throw new Error('Screenshots must be PNG, JPEG or WebP');
-  if (file.size > 6 * 1024 * 1024) throw new Error('Screenshot is larger than 6 MB');
-  const h = new Uint8Array(await file.slice(0, 12).arrayBuffer());
-  const ok = (h[0] === 0x89 && h[1] === 0x50 && h[2] === 0x4e && h[3] === 0x47) || (h[0] === 0xff && h[1] === 0xd8) || (h[0] === 0x52 && h[1] === 0x49 && h[8] === 0x57 && h[9] === 0x45);
-  if (!ok) throw new Error('That file is not a valid image');
-  const bmp = await createImageBitmap(file).catch(() => { throw new Error('That image could not be read'); });
-  const k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
-  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', .82);
+const verified = () => getComputedStyle(root).getPropertyValue('--xp-ok').trim() === '1';
+function applyLayer(on) {
+  let st = document.getElementById('xpLayer');
+  if (on) {
+    if (!st) { st = document.createElement('style'); st.id = 'xpLayer'; st.textContent = css(); document.head.appendChild(st); }
+    root.setAttribute('data-xp', '1'); mountNav();
+  } else { if (st) st.remove(); root.removeAttribute('data-xp'); unmountNav(); }
+}
+function fallback(reason) {
+  applyLayer(false); const s = read(); s.fails = (s.fails || 0) + 1; s.pending = 0; s.reason = String(reason || '').slice(0, 80);
+  if (s.fails >= 2) s.on = true; /* preference is kept; the layer just stays paused until the user retries */ write(s); paint();
 }
 
-/* ---- UI ---- */
-const root = document.getElementById('eaBody'), titleEl = document.getElementById('eaTitle');
-let view = 'home', tab = 'overview', atab = 'apps', draft = { cat: 'bug', text: '', reason: '', device: '' }, busy = false;
-const chip = lv => `<span class="ea-chip ${lv}">${ic(lv === 'pending' ? 'info' : 'spark')}${LEVELS[lv]}</span>`;
-const safe = fn => async (...a) => { if (busy) return; busy = true; try { await fn(...a); } catch (e) { toast(e.message === 'forbidden' ? 'You do not have permission for that.' : e.message || 'Something went wrong', 'warn'); } busy = false; };
-const BENEFITS = [['Try features first', 'Test upcoming VOID features before everyone else.'], ['Shape the app', 'Your feedback decides what ships.'], ['Recognition', 'Earn an Early, Advanced or Founding Tester badge.'], ['Your notes stay yours', 'The programme never reads, collects or shares your notes.']];
-
-function setView(v) { view = v; draw(); document.getElementById('eaScreen').scrollTop = 0; }
-function draw() {
-  const s = B.state(), enrolled = ['early', 'advanced', 'founding'].includes(s.level);
-  titleEl.textContent = view === 'apply' ? 'Apply' : view === 'admin' ? 'Administration' : 'Early Access';
-  if (view === 'apply') return drawApply();
-  if (view === 'admin' && s.role === 'admin') return drawAdmin();
-  if (enrolled) return drawDash(s);
-  drawHome(s);
+/* ---- settings UI ---- */
+const row = document.getElementById('xpRow'), stateEl = document.getElementById('xpState'), noteEl = document.getElementById('xpNote');
+function paint() {
+  const s = read(), live = root.hasAttribute('data-xp'), paused = !!s.on && !live;
+  row.setAttribute('aria-checked', String(live)); stateEl.textContent = live ? 'ON' : 'OFF';
+  noteEl.className = 'xp-note' + (paused ? ' warn' : ''); noteEl.hidden = !(live || paused);
+  noteEl.textContent = paused ? 'Experimental Mode couldn’t load and is paused. Your standard VOID is fully working. Turn it on to try again.' : 'Experimental Mode is active. Your notes and settings are unchanged, and you can switch back at any time.';
 }
-function drawHome(s) {
-  const pend = s.level === 'pending';
-  root.innerHTML = `<div class="ea-hero"><i class="ea-blob b1"></i><i class="ea-blob b2"></i>${chip(s.level)}
-    <h1>${pend ? 'Application received' : 'Help build VOID'}</h1>
-    <p>${pend ? 'Your application is waiting for review. You will be enrolled only if it is approved.' : s.rejected ? 'Your last application was not approved this time. You are welcome to apply again.' : 'Join the Early Access programme to test upcoming features and send feedback to the VOID team.'}</p>
-    ${pend ? '<button class="ea-btn ghost sm" data-a="withdraw">Withdraw application</button>' : '<button class="ea-btn" data-a="apply">Join Early Access</button>'}</div>
-    <h3 class="group">Programme benefits</h3><div class="sg">${BENEFITS.map((b, i) => `<div class="list-row" style="cursor:default"><span class="row-tile" style="--c:${['#a78bfa', '#4a9bff', '#f0a050', '#3fbf8f'][i]}">${ic(['bolt', 'pencil', 'spark', 'shield'][i])}</span><span class="row-body"><b>${b[0]}</b><small>${b[1]}</small></span></div>`).join('')}</div>
-    ${channelsCard(s.level)}${s.role === 'admin' ? '<button class="ea-btn ghost full" data-a="admin">Open administration</button>' : ''}`;
-}
-function channelsCard(lv) {
-  return `<h3 class="group">Release channels</h3><div class="ea-card"><div class="ea-meta"><span class="ea-tag stable">STABLE</span> Default for everyone</div><p>Public, tested releases. You are on this channel.</p>
-  <div class="ea-meta" style="margin-top:12px"><span class="ea-tag beta">BETA</span> ${canAccessChannel(lv, 'beta') ? 'Eligible' : 'Approved testers only'}</div><p>Experimental builds such as v1.2.0-beta.1. <b>Installing beta builds is not available yet</b>, and membership never changes the version you have installed${installed() ? ' (currently v' + esc(installed()) + ')' : ''}.</p></div>`;
-}
-function drawApply() {
-  root.innerHTML = `<h1 class="page-title">Apply to join</h1><p class="page-sub">Applications are reviewed by the VOID team. Nothing is granted automatically.</p>
-  <label class="ea-field"><span>Why would you like to join?</span><textarea id="eaReason" maxlength="600" placeholder="What would you like to test or improve?">${esc(draft.reason)}</textarea></label>
-  <label class="ea-field"><span>Device and browser (optional)</span><input type="text" id="eaDevice" maxlength="80" placeholder="e.g. Pixel 8, Chrome" value="${esc(draft.device)}"></label>
-  <label class="ea-check"><input type="checkbox" id="eaOk"><span>I understand beta features may be unstable and that my notes are never shared through this programme.</span></label>
-  <button class="ea-btn full" data-a="submitApp" disabled id="eaSubmit">Submit application</button>
-  <div class="ea-row"><button class="ea-btn ghost full" data-a="home">Cancel</button></div>`;
-  const ok = root.querySelector('#eaOk'), sub = root.querySelector('#eaSubmit');
-  ok.onchange = () => sub.disabled = !ok.checked;
-}
-function drawDash(s) {
-  const lv = s.level;
-  root.innerHTML = `<div class="ea-hero"><i class="ea-blob b1"></i><i class="ea-blob b2"></i>${chip(lv)}<h1>Tester dashboard</h1><p>${LV_TEXT[lv]} Member since ${fmt(s.since)}.</p>
-  <p style="margin:0;font-size:12px">Badges are recognition only and carry no extra permissions.</p></div>
-  <div class="ea-seg" role="tablist">${[['overview', 'Overview'], ['releases', 'Releases'], ['feedback', 'Feedback'], ['mine', 'My reports']].map(t => `<button role="tab" data-t="${t[0]}" class="${tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><div id="eaTab"></div>`;
-  const el = root.querySelector('#eaTab'), c = B.content();
-  if (tab === 'overview') {
-    el.innerHTML = `<h3 class="group">Announcements</h3>${c.announcements.map(a => `<div class="ea-card"><div class="ea-meta">${fmt(a.at)}</div><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p></div>`).join('') || '<p class="ea-empty">No announcements yet.</p>'}
-    <h3 class="group">How to test</h3><div class="ea-card"><ul><li>Use VOID as you normally would and note anything unexpected.</li><li>Report bugs with what you did, what happened and what you expected.</li><li>Screenshots help, but never include private notes.</li></ul></div>${channelsCard(lv)}
-    <div class="ea-row"><button class="ea-btn danger full" data-a="leave">Leave programme</button></div>${s.role === 'admin' ? '<div class="ea-row"><button class="ea-btn ghost full" data-a="admin">Open administration</button></div>' : ''}`;
-  } else if (tab === 'releases') {
-    const [cur, ...prev] = c.releases;
-    const card = r => `<div class="ea-card"><div class="ea-meta"><span class="ea-tag beta">v${esc(r.version)}</span>${fmt(r.at)}</div><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>${r.instructions ? `<p><b>Testing:</b> ${esc(r.instructions)}</p>` : ''}</div>`;
-    el.innerHTML = cur ? `<h3 class="group">Latest beta notes</h3>${card(cur)}<div class="ea-note">Experimental features described here are not installed by joining Early Access. Beta installation will arrive with a separate distribution system.</div>${prev.length ? '<h3 class="group">Previous betas</h3>' + prev.map(card).join('') : ''}` : '<p class="ea-empty">No beta releases yet.</p>';
-  } else if (tab === 'feedback') {
-    el.innerHTML = `<div class="ea-cats">${CATS.map(k => `<button data-c="${k[0]}" class="${draft.cat === k[0] ? 'on' : ''}">${k[1]}<small>${k[2]}</small></button>`).join('')}</div><br>
-    <label class="ea-field"><span>Description</span><textarea id="eaText" maxlength="2000" placeholder="What happened, and what did you expect?">${esc(draft.text)}</textarea></label>
-    <label class="ea-field"><span>Screenshot (optional, PNG/JPEG/WebP)</span><input type="file" id="eaFile" accept="image/png,image/jpeg,image/webp"></label>
-    <button class="ea-btn full" data-a="sendFb">Send feedback</button>`;
-    el.querySelector('#eaText').oninput = e => draft.text = e.target.value;
-  } else await_mine(el);
-}
-function await_mine(el) {
-  const list = B.myFeedback();
-  el.innerHTML = list.length ? list.map(f => `<div class="ea-card"><div class="ea-meta"><span class="ea-tag">${esc(CATS.find(c => c[0] === f.cat)[1])}</span><span class="ea-tag s-${f.status}">${STATUS[f.status]}</span>${fmt(f.at)}</div><p style="color:var(--text)">${esc(f.text)}</p>${f.shot ? `<img class="ea-shot" data-shot="${f.id}" alt="Your screenshot" hidden>` : ''}</div>`).join('') : '<p class="ea-empty">You have not sent any feedback yet.</p>';
-  el.querySelectorAll('[data-shot]').forEach(async i => { const d = await B.shot(i.dataset.shot); if (d) { i.src = d; i.hidden = false; } });
-}
-function drawAdmin() {
-  const A = B.admin;
-  root.innerHTML = `<div class="ea-note">Local mode: administration only manages data stored on this device. Real multi-user review needs the hosted backend. Notes are never shown here.</div>
-  <div class="ea-seg">${[['apps', 'Applications'], ['members', 'Testers'], ['fb', 'Feedback'], ['pub', 'Publish']].map(t => `<button data-at="${t[0]}" class="${atab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><div id="eaA"></div><div class="ea-row"><button class="ea-btn ghost full" data-a="home">Back</button></div>`;
-  const el = root.querySelector('#eaA'), none = t => `<p class="ea-empty">${t}</p>`;
-  if (atab === 'apps') { const l = A.apps(); el.innerHTML = l.map(a => `<div class="ea-card"><div class="ea-meta">${fmt(a.at)}${a.device ? ' · ' + esc(a.device) : ''}</div><p style="color:var(--text)">${esc(a.reason)}</p><div class="ea-row"><button class="ea-btn sm" data-ok="${a.id}">Approve</button><button class="ea-btn danger sm" data-no="${a.id}">Reject</button></div></div>`).join('') || none('No pending applications.'); }
-  if (atab === 'members') { const l = A.members(); el.innerHTML = l.map(m => `<div class="ea-card"><div class="ea-meta">${m.you ? 'This device · ' : ''}Since ${fmt(m.since)}</div><label class="ea-field" style="margin:0"><select data-lv="${m.uid}">${['early', 'advanced', 'founding'].map(x => `<option value="${x}" ${m.level === x ? 'selected' : ''}>${LEVELS[x]}</option>`).join('')}</select></label><div class="ea-row"><button class="ea-btn danger sm" data-rm="${m.uid}">Remove from programme</button></div></div>`).join('') || none('No testers yet.'); }
-  if (atab === 'fb') { const l = A.feedback(); el.innerHTML = l.map(f => `<div class="ea-card"><div class="ea-meta"><span class="ea-tag">${esc(CATS.find(c => c[0] === f.cat)[1])}</span>${fmt(f.at)}</div><p style="color:var(--text)">${esc(f.text)}</p>${f.shot ? `<img class="ea-shot" data-shot="${f.id}" alt="Screenshot" hidden>` : ''}<label class="ea-field" style="margin:10px 0 0"><select data-st="${f.id}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>`).join('') || none('No feedback yet.'); el.querySelectorAll('[data-shot]').forEach(async i => { const d = await B.shot(i.dataset.shot); if (d) { i.src = d; i.hidden = false; } }); }
-  if (atab === 'pub') el.innerHTML = `<div class="ea-card"><h3>Announcement</h3><label class="ea-field"><span>Title</span><input type="text" id="pT" maxlength="100"></label><label class="ea-field"><span>Message</span><textarea id="pB" maxlength="1000" style="min-height:80px"></textarea></label><button class="ea-btn sm" data-a="pubAnn">Publish</button></div>
-  <div class="ea-card"><h3>Beta release notes</h3><label class="ea-field"><span>Version (semantic, with prerelease)</span><input type="text" id="rV" placeholder="1.2.0-beta.2"></label><label class="ea-field"><span>Notes (one per line)</span><textarea id="rN" style="min-height:80px"></textarea></label><label class="ea-field"><span>Testing instructions</span><input type="text" id="rI" maxlength="500"></label><button class="ea-btn sm" data-a="pubRel">Publish</button></div>`;
-}
-
-root.addEventListener('click', safe(async e => {
-  const t = e.target.closest('button'); if (!t) return;
-  const g = (id) => root.querySelector(id), d = t.dataset, A = B.admin;
-  if (d.t) { tab = d.t; return draw(); }
-  if (d.at) { atab = d.at; return draw(); }
-  if (d.c) { draft.cat = d.c; draft.text = (g('#eaText') || {}).value || draft.text; return draw(); }
-  if (d.ok) { A.decide(d.ok, true); toast('Approved as Early Tester'); return draw(); }
-  if (d.no) { A.decide(d.no, false); toast('Application rejected'); return draw(); }
-  if (d.rm) { if (!confirm('Remove this tester from the programme?')) return; A.remove(d.rm); return draw(); }
-  switch (d.a) {
-    case 'apply': return setView('apply');
-    case 'home': return setView('home');
-    case 'admin': return setView('admin');
-    case 'submitApp': draft.reason = g('#eaReason').value; draft.device = g('#eaDevice').value; B.apply(draft); draft.reason = draft.device = ''; toast('Application submitted'); return setView('home');
-    case 'withdraw': case 'leave': if (!confirm(d.a === 'leave' ? 'Leave the Early Access programme? Your feedback history is kept.' : 'Withdraw your application?')) return; B.leave(); tab = 'overview'; toast(d.a === 'leave' ? 'You left the programme' : 'Application withdrawn'); return draw();
-    case 'sendFb': { const f = g('#eaFile'); const shot = await prepShot(f.files[0]); await B.submitFeedback({ cat: draft.cat, text: g('#eaText').value, shot }); draft.text = ''; tab = 'mine'; toast('Feedback sent. Thank you!'); return draw(); }
-    case 'pubAnn': A.publishAnnouncement(g('#pT').value, g('#pB').value); toast('Announcement published'); return draw();
-    case 'pubRel': A.publishRelease(g('#rV').value, g('#rN').value, g('#rI').value); toast('Release notes published'); return draw();
-  }
-}));
-root.addEventListener('change', safe(async e => {
-  const t = e.target; if (t.dataset.lv) { B.admin.setLevel(t.dataset.lv, t.value); toast('Level updated'); }
-  if (t.dataset.st) { B.admin.setStatus(t.dataset.st, t.value); toast('Status updated'); }
-}));
-
-/* ---- wiring: Settings row + screen navigation (additive; no update-system code is touched) ---- */
-TABS.push('eaScreen'); PARENT.eaScreen = 'settingsScreen'; DEPTH.eaScreen = 1;
-document.getElementById('eaBtn').onclick = () => { view = 'home'; draw(); openScreen('eaScreen'); };
-document.getElementById('eaBack').onclick = () => { if (view !== 'home') setView('home'); else openScreen('settingsScreen'); };
-const sub = document.getElementById('eaRowSub'); const paintRow = () => { sub.textContent = LEVELS[B.state().level]; paintRow.ok = 1; };
-paintRow();
-new MutationObserver(() => { if (document.getElementById('settingsScreen').classList.contains('open')) paintRow(); }).observe(document.getElementById('settingsScreen'), { attributes: true, attributeFilter: ['class'] });
-/* Phone-friendly local admin switch: tap the page title 7 times. Local mode only (affects this device's own data);
-   remove when a hosted backend with real roles replaces LocalBackend. */
-let taps = 0, tapT = 0;
-titleEl.addEventListener('click', () => {
-  clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 1500);
-  if (++taps < 7) return; taps = 0;
-  try { const on = localStorage.getItem('void.ea.dev.admin') === '1'; localStorage.setItem('void.ea.dev.admin', on ? '0' : '1'); toast(on ? 'Admin mode off' : 'Admin mode on (this device)'); view = 'home'; draw(); } catch {}
+const dlg = document.createElement('div'); dlg.className = 'xp-dlg'; dlg.setAttribute('role', 'alertdialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'xpT');
+dlg.innerHTML = '<div class="xp-card"><h3 id="xpT"></h3><p id="xpP"></p><div class="xp-acts"><button type="button" class="go" id="xpGo"></button><button type="button" id="xpNo">Cancel</button></div></div>';
+document.body.appendChild(dlg);
+const veil = document.createElement('div'); veil.className = 'xp-veil'; veil.setAttribute('aria-hidden', 'true');
+veil.innerHTML = '<div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"/></svg><b id="xpVT"></b><small id="xpVS">Your notes stay exactly as they are</small></div>';
+document.body.appendChild(veil);
+const ask = on => new Promise(res => {
+  dlg.querySelector('#xpT').textContent = on ? 'Enter Experimental Mode?' : 'Return to Standard Mode?';
+  dlg.querySelector('#xpP').textContent = on ? 'Explore an alternative VOID experience with experimental designs, interactions and visual features. Your notes, folders and settings stay exactly as they are.' : 'You’ll go back to the familiar VOID experience. Your notes, folders and settings stay exactly as they are.';
+  const go = dlg.querySelector('#xpGo'); go.textContent = on ? 'Enter Experimental Mode' : 'Return to Standard';
+  const done = v => { dlg.classList.remove('show'); removeEventListener('keydown', key); res(v); if (lastTrigger) lastTrigger.focus(); };
+  const key = e => { if (e.key === 'Escape') done(false); };
+  go.onclick = () => done(true); dlg.querySelector('#xpNo').onclick = () => done(false); dlg.onclick = e => { if (e.target === dlg) done(false); };
+  addEventListener('keydown', key); dlg.classList.add('show'); go.focus();
 });
-window.VOID_EA = { parseVer, cmpVer, channelOf, canAccessChannel, CHANNELS };
+async function transition(on, x, y) {
+  busy = true; veil.style.setProperty('--x', x + 'px'); veil.style.setProperty('--y', y + 'px');
+  veil.querySelector('#xpVT').textContent = on ? 'Entering Experimental' : 'Returning to Standard';
+  veil.className = 'xp-veil'; void veil.offsetWidth; veil.classList.add('in'); await wait(reduce() ? 170 : 620);
+  let ok = true;
+  try {
+    const s = read(); s.on = on; s.pending = 0; if (on) s.fails = 0; write(s);
+    applyLayer(on); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (on && !verified()) throw new Error('layer did not apply');
+  } catch (e) { ok = false; fallback(e.message); const s = read(); s.on = false; s.fails = 0; write(s); }
+  paint(); await wait(reduce() ? 80 : 380);
+  veil.classList.remove('in'); veil.classList.add('out'); await wait(reduce() ? 170 : 460); veil.className = 'xp-veil'; busy = false;
+  toast(ok ? (on ? 'Experimental Mode on' : 'Standard Mode restored') : 'Experimental Mode couldn’t load. Standard VOID is unchanged.', ok ? 'ok' : 'warn');
+}
+row.addEventListener('click', async e => {
+  if (busy) return; lastTrigger = row; const on = !root.hasAttribute('data-xp');
+  const r = row.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+  if (await ask(on)) transition(on, x, y);
+});
+
+/* ---- startup: confirm the saved preference actually took, otherwise fall back safely ---- */
+(function boot() {
+  const s = read();
+  if (root.hasAttribute('data-xp')) {
+    try { mountNav(); if (!verified()) throw new Error('layer missing'); s.pending = 0; s.fails = 0; write(s); }
+    catch (e) { fallback(e.message); }
+  } else if (s.on && (s.fails || 0) >= 2) { s.pending = 0; write(s); }
+  paint();
+})();
 })();
 
 })();
