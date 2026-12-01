@@ -1,0 +1,51 @@
+{
+  "version": "1.1.0",
+  "type": "minor",
+  "date": "2026-12-01",
+  "notes": [
+    "Settings redesigned: grouped, iPhone-style rows with every option kept",
+    "A calmer, springier motion language across pages, sheets, buttons and lists",
+    "A new minimal pull-to-refresh with a liquid wave",
+    "Optional updates: VOID downloads new versions quietly and you choose when to install. Later keeps your current version",
+    "Refined update screens: wavy download progress, a clear install step, What’s New and Update History",
+    "Layout fixes for overlapping buttons, popups and small or split-screen windows",
+    "Faster, smoother scrolling and navigation",
+    "Notes tab, System/Light/Dark themes, a larger on-device Storage center with backup and restore, and safer saving"
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "0babdc37ed32d0d17bb9b3d6d54200061afa99dae994aad80400eb4674e61696"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "688592d7563aa23accea6a0600afffd40f0a5baa93557ad5dc5c7d3857b8a445"
+    },
+    {
+      "path": "icon-192.png",
+      "sha256": "fa46cddac7d74f5a179560509d8c3e0af35c27b1d72e8cdd4b8b976168d2d327"
+    },
+    {
+      "path": "icon-512.png",
+      "sha256": "b7f499aab37bff43296cf082a0415cef16b0df786070773feff64b47eca6c3e1"
+    },
+    {
+      "path": "icon-maskable-512.png",
+      "sha256": "b7f499aab37bff43296cf082a0415cef16b0df786070773feff64b47eca6c3e1"
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "sha256": "e1c2b3ecb43ff4dd31cb73e26237cce8ff5a1f73d60665a14bca1977306d6dc5"
+    }
+  ],
+  "history": [
+    {
+      "version": "1.0.0",
+      "type": "major",
+      "date": "2026-11-28",
+      "notes": [
+        "First release of VOID: private notes that work offline"
+      ]
+    }
+  ]
+}
