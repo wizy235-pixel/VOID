@@ -69,13 +69,50 @@
     const p = document.getElementById('ptr');
     if (p && 'MutationObserver' in window) { let l = p.dataset.state; const m = new MutationObserver(() => { const v = p.dataset.state; if (v === l) return; l = v; if ((v === 'loading' || v === 'done') && navigator.vibrate) try { navigator.vibrate(v === 'done' ? 10 : 6); } catch (_) {} }); m.observe(p, { attributes: true, attributeFilter: ['data-state'] }); cleanups.push(() => m.disconnect()); }
   }
-  function mount() { mountDefs(); mountNav(); mountFeedback(); mountLiquid(); }
+  /* v1.3: connected motion. Presentation only: sheets grow from the control that opened them, a tapped note card expands into the editor, presses ripple. */
+  function mountMotion() {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce) return;
+    let card = null, ct = 0;
+    on(document, 'pointerdown', e => {
+      root.style.setProperty('--ox', e.clientX + 'px'); root.style.setProperty('--oy', e.clientY + 'px');
+      const b = e.target.closest('.nav-btn,.fab-plus,.icon-btn,.text-btn,.sheet button,.vs-card button');
+      if (b) { const r = b.getBoundingClientRect(), s = document.createElement('span'); s.className = 'xp-rip'; s.style.setProperty('--rx', '0px'); s.style.left = (e.clientX - r.left) + 'px'; s.style.top = (e.clientY - r.top) + 'px'; if (getComputedStyle(b).position === 'static') b.style.position = 'relative'; b.appendChild(s); setTimeout(() => s.remove(), 650); }
+      const c = e.target.closest('.note-card'); if (c) { card = c.getBoundingClientRect(); ct = performance.now(); }
+    }, { passive: true, capture: true });
+    const ed = document.getElementById('editorScreen');
+    if (ed && 'MutationObserver' in window && ed.animate) {
+      let last = ed.getAttribute('aria-hidden');
+      const m = new MutationObserver(() => {
+        const v = ed.getAttribute('aria-hidden'); if (v === last) return; last = v;
+        if (v === 'false' && card && performance.now() - ct < 900) {
+          const w = innerWidth, h = innerHeight, r = card;
+          try { ed.animate([{ clipPath: 'inset(' + r.top + 'px ' + (w - r.right) + 'px ' + (h - r.bottom) + 'px ' + r.left + 'px round 22px)' }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1)' }); } catch (_) {}
+        }
+      });
+      m.observe(ed, { attributes: true, attributeFilter: ['aria-hidden'] }); cleanups.push(() => m.disconnect());
+    }
+  }
+  /* v1.5: opening an attachment or video expands from the tile you tapped (presentation only) */
+  function mountExpand() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('MutationObserver' in window)) return;
+    let r = null, t = 0;
+    on(document, 'pointerdown', e => { const a = e.target.closest('.att-tile,.vs-file'); if (a) { r = a.getBoundingClientRect(); t = performance.now(); } }, { passive: true, capture: true });
+    const m = new MutationObserver(list => list.forEach(x => x.addedNodes.forEach(n => {
+      if (n.nodeType !== 1 || !r || performance.now() - t > 1200 || !n.animate) return;
+      if (!(n.matches('.att-view') || n.querySelector('.vp-v'))) return;
+      const w = innerWidth, h = innerHeight;
+      try { n.animate([{ clipPath: 'inset(' + r.top + 'px ' + (w - r.right) + 'px ' + (h - r.bottom) + 'px ' + r.left + 'px round 20px)' }, { clipPath: 'inset(0px round 0px)' }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1)' }); } catch (_) {}
+      r = null;
+    })));
+    m.observe(document.body, { childList: true }); cleanups.push(() => m.disconnect());
+  }
+  function mount() { mountDefs(); mountNav(); mountFeedback(); mountLiquid(); mountMotion(); mountExpand(); }
   function unmount() {
     cleanups.splice(0).forEach(f => { try { f(); } catch (_) {} });
     if (ro) { ro.disconnect(); ro = null; } if (mo) { mo.disconnect(); mo = null; }
     ['xpDefs', 'xpGooDefs'].forEach(i => { const d = document.getElementById(i); if (d) d.remove(); });
     delete window.VOID_XP;
   }
-  window.VOID_XP = { version: '1.2.0', mount, unmount, wave };
+  window.VOID_XP = { version: '1.5.0', mount, unmount, wave };
   mount();
 })();
