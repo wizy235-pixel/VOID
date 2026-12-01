@@ -265,3 +265,82 @@ html[data-xp][data-theme=light] .picker-card{background:linear-gradient(160deg,r
 html[data-xp][data-theme=light] .att-k{background:rgba(255,255,255,.9)}
 html[data-xp][data-theme=light] .att-x{background:rgba(255,255,255,.9)}
 html[data-xp][data-theme=light] .net-pill{background:rgba(255,255,255,.96)!important}
+
+/* ================= v1.3 · compact liquid glass + connected motion ================= */
+html[data-xp]{--xhi:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04)}
+html[data-xp][data-theme=light]{--xhi:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(98,71,201,.08)}
+/* compact dock: smaller labels and icons, a slow specular sweep, one capsule + one key */
+html[data-xp] .bottom-nav{box-shadow:var(--xhi),0 14px 30px -14px rgba(0,0,0,.6)!important;overflow:hidden}
+html[data-xp] .bottom-nav::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%);background-size:260% 100%;background-position:130% 0;animation:xSweep 7s var(--xease) infinite}
+@keyframes xSweep{0%,70%{background-position:130% 0}100%{background-position:-30% 0}}
+html[data-xp] .nav-btn{font-size:10.5px;letter-spacing:.01em}
+html[data-xp] .nav-btn .ic{width:19px;height:19px}
+html[data-xp] .nav-btn:active{transform:scale(.9);transition:transform .25s var(--xspring)}
+html[data-xp] .fab-plus{width:54px!important;height:54px!important;box-shadow:var(--xhi),0 14px 26px -10px var(--xglow)!important;transition:transform .5s var(--xspring),border-radius .5s var(--xspring)}
+/* note cards: tighter, with a glass edge */
+html[data-xp] .note-card{box-shadow:var(--xhi);transition:transform .45s var(--xspring),box-shadow .3s}
+html[data-xp] .note-card:active{transform:scale(.97)}
+/* menus and sheets emerge from the control that opened them */
+html[data-xp] .sheet,html[data-xp] .vs-card{transform-origin:var(--ox,50%) var(--oy,100%);box-shadow:var(--xhi),0 30px 60px -28px #000}
+/* ripple (placed by xp.js) */
+html[data-xp] .xp-rip{position:absolute;left:var(--rx);top:var(--rx);width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 70%);pointer-events:none;animation:xRip .6s var(--xease) forwards}
+html[data-theme=light][data-xp] .xp-rip{background:radial-gradient(circle,rgba(106,69,232,.35),transparent 70%)}
+@keyframes xRip{to{transform:scale(18);opacity:0}}
+/* sliders: a thin glass track and a floating thumb */
+html[data-xp] input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:transparent}
+html[data-xp] input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--xo-3);box-shadow:var(--xhi)}
+html[data-xp] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:var(--xmetal);box-shadow:var(--xhi),0 4px 10px -2px var(--xglow);transition:transform .3s var(--xspring)}
+html[data-xp] input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+html[data-xp] ::-webkit-scrollbar{width:0;height:0}
+@media(prefers-reduced-motion:reduce){html[data-xp] .bottom-nav::before,html[data-xp] .xp-rip{animation:none!important;display:none}}
+
+/* ================= v1.4 · Home, player, folders, deleted, settings, notices ================= */
+/* HOME: tiles rise in one after another, the hero breathes, tiles morph their corners when pressed */
+html[data-xp] .hx-tile,html[data-xp] .hx-hero,html[data-xp] .home-search{animation:xIn .7s var(--xspring) both}
+html[data-xp] .hx-tile:nth-child(2){animation-delay:.06s}html[data-xp] .hx-tile:nth-child(3){animation-delay:.12s}html[data-xp] .hx-tile:nth-child(4){animation-delay:.18s}
+html[data-xp] .home-search{animation-delay:.22s}
+html[data-xp] .hx-orb{animation:xFloat 9s ease-in-out infinite alternate}
+@keyframes xFloat{to{transform:translate3d(-14px,10px,0) scale(1.08)}}
+html[data-xp] .hx-tile{box-shadow:var(--xhi)}
+html[data-xp] .hx-tile:active{transform:scale(.94);border-radius:30px 12px 30px 12px}
+/* PLAYER: compact glass panel, wavy progress, spring knob, glass transport buttons */
+html[data-xp] .vp-ui{animation:xRise .55s var(--xspring) both}
+@keyframes xRise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+html[data-xp] .vp-panel{border-radius:26px;padding:10px 14px;box-shadow:var(--xhi),0 18px 40px -20px #000;border:1px solid rgba(255,255,255,.16)}
+html[data-xp] .vp-btn{transition:transform .4s var(--xspring),background .25s}html[data-xp] .vp-btn:active{transform:scale(.84)}
+html[data-xp] .vp-track{height:6px;border-radius:3px}
+html[data-xp] .vp-prog{border-radius:3px;background:repeating-linear-gradient(115deg,#e9deff 0 8px,#a98aff 8px 16px)!important;background-size:32px 100%;animation:xWave 1.2s linear infinite}
+@keyframes xWave{to{background-position:32px 0}}
+html[data-xp] .vp-knob{background:var(--xmetal);box-shadow:var(--xhi),0 0 14px var(--xglow);transition:transform .35s var(--xspring)}
+html[data-xp] .vp-pop,html[data-xp] .vp-bub{border-radius:18px;box-shadow:var(--xhi),0 14px 30px -14px #000;animation:xRise .4s var(--xspring) both}
+/* SHARE + MEDIA OPTIONS */
+html[data-xp] .vs-opt,html[data-xp] .vs-file{border-radius:18px;box-shadow:var(--xhi);transition:transform .4s var(--xspring),border-color .2s}
+html[data-xp] .vs-opt:active,html[data-xp] .vs-file:active{transform:scale(.95);border-color:var(--xv)}
+html[data-xp] .vs-btns>*{animation:xIn .55s var(--xspring) both}html[data-xp] .vs-btns>:nth-child(2){animation-delay:.06s}
+/* FOLDERS + RECENTLY DELETED: rows cascade in; deleted rows carry a red edge and sit slightly dimmed */
+html[data-xp] :is(#foldersScreen,#deletedScreen) :is(.list-row,.note-card,.folder-card){animation:xIn .6s var(--xspring) both;box-shadow:var(--xhi)}
+html[data-xp] :is(#foldersScreen,#deletedScreen) :is(.list-row,.note-card):nth-child(2){animation-delay:.05s}
+html[data-xp] :is(#foldersScreen,#deletedScreen) :is(.list-row,.note-card):nth-child(3){animation-delay:.1s}
+html[data-xp] :is(#foldersScreen,#deletedScreen) :is(.list-row,.note-card):nth-child(n+4){animation-delay:.15s}
+html[data-xp] #deletedScreen .note-card{border-left:3px solid #ff6b7d;opacity:.92}
+/* SETTINGS: compact glass rows */
+html[data-xp] .pref-row{border-radius:20px;box-shadow:var(--xhi);transition:transform .4s var(--xspring)}
+html[data-xp] .pref-row:active{transform:scale(.985)}
+/* NOTICES */
+html[data-xp] #toast{border-radius:999px;box-shadow:var(--xhi),0 16px 34px -14px #000;transition:transform .6s var(--xspring),opacity .3s}
+html[data-xp] .net-pill{border-radius:999px;box-shadow:var(--xhi)}
+@media(prefers-reduced-motion:reduce){html[data-xp] :is(.hx-tile,.hx-hero,.home-search,.hx-orb,.vp-ui,.vp-prog,.vp-pop,.vp-bub,.vs-btns>*,.list-row,.note-card){animation:none!important}}
+
+/* ================= v1.5 · floating note rows, liquid delete, glass segments ================= */
+html[data-xp] .notes-grid{background:none;box-shadow:none;overflow:visible;display:grid;gap:8px}
+html[data-xp] .note-card{border:1px solid var(--xo-edge)!important;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.04),transparent 50%),var(--xo-2)}
+html[data-xp] .note-card.fresh{animation:xFresh .7s var(--xspring)}
+@keyframes xFresh{0%{transform:scale(.86);opacity:0}100%{transform:none;opacity:1}}
+html[data-xp] .note-card.leaving,html[data-xp] .list-row.leaving{transform:translateX(44px) scale(.88);filter:blur(5px);opacity:0;transition:transform .42s var(--xease),filter .42s,opacity .36s!important}
+html[data-xp] .seg-mini{padding:3px;border-radius:999px;background:var(--xo-3);box-shadow:var(--xhi)}
+html[data-xp] .seg-mini button{border-radius:999px;transition:background .3s,color .3s,transform .4s var(--xspring)}
+html[data-xp] .seg-mini button:active{transform:scale(.92)}
+html[data-xp] .seg-mini :is(.on,.active,[aria-pressed=true],[aria-checked=true]){background:var(--xmetal);color:#0b0618;box-shadow:0 4px 12px -4px var(--xglow)}
+html[data-xp] .theme-opt{border-radius:20px;box-shadow:var(--xhi);transition:transform .45s var(--xspring),border-color .25s}
+html[data-xp] .theme-opt:active{transform:scale(.94)}
+html[data-xp] .theme-opt[aria-checked=true]{border-color:var(--xv);box-shadow:var(--xhi),0 0 0 3px var(--accent-soft)}

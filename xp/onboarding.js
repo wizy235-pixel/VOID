@@ -7,8 +7,8 @@
     const steps = [
       { k: 'HOME', t: 'A new way in', p: 'Home is now a bento: one large New note key, Quick and Folders beside it, and a command-style search bar. Try tapping the key below.', demo: 'key' },
       { k: 'NAVIGATION', t: 'A dock that flows', p: 'The dock carries a liquid light between Home, Notes and Settings. The + key stays separate so it is always within thumb reach.', demo: 'dock' },
-      { k: 'NOTES & FOLDERS', t: 'Cards with an edge', p: 'Notes become cards with a coloured top edge. Press and hold a card to select several, exactly as before.', demo: 'cards' },
-      { k: 'GESTURES', t: 'Pull down to refresh', p: 'Pull from the top of a list and release. The liquid indicator only moves when something is really loading.', demo: 'pull' },
+      { k: 'NOTES & FOLDERS', t: 'Cards with an edge', p: 'Tap a note and it expands from its card into the editor. Menus grow from the control you touched. Press and hold a card to select several.', demo: 'cards' },
+      { k: 'GESTURES', t: 'Pull down to refresh', p: 'Pull down from the top and a liquid drop stretches from the edge. It only moves when something is really loading.', demo: 'pull' },
       { k: 'RETURN ANYTIME', t: 'Standard is one tap away', p: 'Settings → Experimental Mode → Switch to Standard. Your notes, folders and settings are never touched either way.', demo: 'back' }
     ];
     const el = document.createElement('div'); el.id = 'xpTour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'xpTourT');
