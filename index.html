@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#040406">
+<meta name="void-version" content="1.1.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -1703,44 +1704,6 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
   transform:translateY(24px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s var(--ease),opacity .2s ease,visibility 0s linear .25s}
 
 /* ============ VOID 1.0 - liquid reloader (pull to refresh) ============ */
-.ptr{position:fixed;z-index:35;left:0;right:0;top:0;height:230px;pointer-events:none;opacity:0;visibility:hidden;overflow:visible;--p:0;--ly:0px}
-.ptr.on{visibility:visible}
-.ptr-glow{position:fixed;left:0;right:0;top:0;height:260px;pointer-events:none;opacity:calc(var(--p)*.9);
-  background:radial-gradient(60% 100% at 50% 0,var(--accent-glow),transparent 72%),radial-gradient(34% 60% at 50% 0,rgba(224,143,196,.28),transparent 70%);transition:opacity .35s ease}
-.ptr-svg{position:absolute;left:50%;top:var(--safe-t);width:140px;height:210px;margin-left:-70px;overflow:visible;filter:drop-shadow(0 14px 22px var(--accent-glow))}
-.ptr-svg .liq{fill:url(#ptrLiq)}
-.ptr-svg .rim{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1.4}
-.ptr-svg .spec{fill:rgba(255,255,255,.62)}
-.ptr-svg .spec2{fill:rgba(255,255,255,.22)}
-.ptr-orb{transform-box:fill-box;transform-origin:center}
-.ptr-arcwrap{transform-box:fill-box;transform-origin:center;opacity:0;transition:opacity .25s}
-.ptr-arc{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:46 200;filter:drop-shadow(0 0 4px rgba(255,255,255,.7))}
-.ptr-ripple{fill:none;stroke:var(--accent);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
-.ptr-ico{position:absolute;left:50%;top:var(--safe-t);width:30px;height:30px;margin:-15px 0 0 -15px;color:var(--accent-ink);display:grid;place-items:center;transform:translateY(var(--cy,20px))}
-.ptr-ico svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,transform .35s var(--spring)}
-.ptr-ico .i-ck{opacity:0;transform:scale(.4)}
-.ptr-ico .i-rf{transform:rotate(calc(var(--p)*300deg))}
-.ptr-label{position:absolute;left:50%;top:var(--safe-t);transform:translate(-50%,calc(var(--ly) + 8px));display:flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;white-space:nowrap;
-  font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--text);
-  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03)),var(--nav-bg);border:1px solid var(--cap-edge,rgba(255,255,255,.16));
-  box-shadow:0 10px 24px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.28);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
-.ptr[data-state=ready] .ptr-orb{animation:ptrPop .5s var(--spring)}
-.ptr[data-state=ready] .ptr-ripple{animation:ptrRipple .8s ease-out}
-.ptr[data-state=loading] .ptr-orb{animation:ptrWobble 1.5s ease-in-out infinite}
-.ptr[data-state=loading] .ptr-arcwrap{opacity:1;animation:ptrSpin 1s linear infinite}
-.ptr[data-state=loading] .i-rf{animation:ptrSpin 1s linear infinite}
-.ptr[data-state=done] .i-rf,.ptr[data-state=error] .i-rf{opacity:0}
-.ptr[data-state=done] .i-ck{opacity:1;transform:scale(1)}
-.ptr[data-state=done] .ptr-orb{animation:ptrPop .5s var(--spring)}
-.ptr[data-state=error] .liq{fill:var(--danger)}
-.ptr.leave .ptr-svg,.ptr.leave .ptr-ico,.ptr.leave .ptr-label{opacity:0;transition:opacity .3s ease .05s}
-.ptr.settle .ptr-ico{transition:transform .45s var(--spring-soft)}
-.ptr.settle .ptr-label{transition:transform .45s var(--spring-soft)}
-@keyframes ptrPop{0%{transform:scale(1)}35%{transform:scale(1.2,.86)}65%{transform:scale(.93,1.1)}100%{transform:scale(1)}}
-@keyframes ptrWobble{0%,100%{transform:scale(1,1)}25%{transform:scale(1.07,.94)}50%{transform:scale(.95,1.06)}75%{transform:scale(1.04,.97)}}
-@keyframes ptrRipple{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
-@media(prefers-reduced-motion:reduce){.ptr[data-state] .ptr-orb,.ptr[data-state] .ptr-ripple,.ptr[data-state=loading] .ptr-arcwrap{animation:none}.ptr[data-state=loading] .ptr-arcwrap{opacity:1}.ptr.settle .ptr-ico,.ptr.settle .ptr-label{transition:none}}
-
 /* ============ v1.1 refinements ============ */
 :root{--cap-h:62px;--nav-h:96px}
 .bottom-nav{left:14px;right:auto;margin-inline:0;width:min(calc(100% - var(--cap-h) - 38px),330px);max-width:none;gap:4px;padding:4px;justify-content:stretch;
@@ -1765,7 +1728,6 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
 :root[data-theme=light] .net-pill{background:#fffdf8;color:#2a241e;border-color:rgba(60,45,30,.22)}
 :root .net-pill{font-size:13px;font-weight:700;padding:9px 16px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--sh-2)}
 :root[data-theme=dark] .net-pill.off{color:#ffb3c6}:root[data-theme=light] .net-pill.off{color:#a8284e}
-.ptr-label{color:var(--text);background:var(--sheet)}
 /* ============ Storage vault ============ */
 .vault{margin:8px 0 16px;padding:22px 18px 18px;border-radius:30px;color:var(--text);border:1.5px solid var(--accent-line);
   background:radial-gradient(120% 80% at 0% 0%,var(--accent-soft),transparent 60%),var(--bg-2);box-shadow:0 22px 44px -24px var(--accent-glow),inset 0 1px 0 var(--hl)}
@@ -1798,20 +1760,6 @@ body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.
 /* ============ v1.2: calmer reload + theme fade ============ */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 .theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition:background-color .42s ease,color .42s ease,border-color .42s ease,fill .42s ease,stroke .42s ease,box-shadow .42s ease,opacity .25s ease!important}
-.ptr-glow{opacity:calc(var(--p)*.32);background:radial-gradient(60% 100% at 50% 0,var(--accent-glow),transparent 70%)}
-.ptr-svg{filter:drop-shadow(0 6px 12px rgba(0,0,0,.28))}
-.ptr-svg .rim{stroke:rgba(255,255,255,.22)}
-.ptr-svg .spec{fill:rgba(255,255,255,.4)}
-.ptr-svg .spec2{fill:rgba(255,255,255,.12)}
-.ptr-arc{stroke-width:3;filter:none}
-.ptr-label{font-weight:700;opacity:.92}
-.ptr[data-state=loading] .ptr-arcwrap{animation-duration:1.3s}
-.ptr[data-state=loading] .i-rf{animation-duration:1.3s}
-.ptr[data-state=loading] .ptr-orb{animation:ptrWobble 2.4s ease-in-out infinite}
-@keyframes ptrPop{0%{transform:scale(1)}40%{transform:scale(1.07,.95)}70%{transform:scale(.98,1.03)}100%{transform:scale(1)}}
-@keyframes ptrWobble{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.975)}}
-@keyframes ptrRipple{0%{opacity:.28;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
-.ptr.leave .ptr-svg,.ptr.leave .ptr-ico,.ptr.leave .ptr-label{transition:opacity .4s ease}
 @media(prefers-reduced-motion:reduce){.theme-fade *{transition:none!important}}
 
 /* ============ v1.3 ============ */
@@ -1939,50 +1887,268 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .sheet .sheet-input,input.sheet-input{border-radius:16px!important}
 
 /* ============ v1.7: update system ============ */
-.upd-pop{position:fixed;z-index:88;left:12px;right:12px;bottom:calc(var(--nav-h,96px) + 10px);max-width:420px;margin:0 auto;padding:12px 14px 10px;border-radius:24px;color:var(--text);background:var(--bg-2);border:1px solid var(--accent-line);box-shadow:var(--sh-2),0 14px 36px -18px var(--accent-glow);opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .42s cubic-bezier(.2,1.2,.35,1),visibility 0s .42s}
-.upd-pop.show{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
-.up-row{display:flex;align-items:center;gap:11px}
-.up-ic{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}.up-ic .ic{width:20px;height:20px}
-.up-t{flex:1;min-width:0}.up-t b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em}.up-t small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
-.up-chip{flex:none;height:24px;padding:0 9px;border-radius:12px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;background:var(--surface-3);border:1px solid var(--line-strong);color:var(--text)}
-.up-bar{height:4px;border-radius:4px;margin:10px 0 2px;background:var(--line-strong);overflow:hidden}.up-bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--grad);transition:width .35s var(--ease)}
-.up-bar.ind i{width:38%;animation:xfBar 1.4s ease-in-out infinite}.up-bar.off{display:none}
+/* ============ VOID 1.1 · tokens: motion + layers ============ */
+:root{
+  /* Material 3 Expressive: spatial springs move and reshape things (a touch of overshoot); effects curves fade and tint (never overshoot) */
+  --m-spatial:var(--spring);
+  --m-spatial-soft:var(--spring-soft);
+  --m-effects:cubic-bezier(.2,0,0,1);
+  --m-exit:cubic-bezier(.3,0,.8,.15);
+  --d-1:120ms;--d-2:220ms;--d-3:360ms;--d-4:520ms;
+  --stagger:34ms;
+  /* layers that live on <body>. Everything inside #app shares one stacking context (z-index:1) and is ordered by its own numbers. */
+  --z-dock:90;--z-modal:125;--z-modal-top:130;--z-status:150;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14' viewBox='0 0 32 14'%3E%3Cpath d='M0 7C5.3 1 10.7 1 16 7S26.7 13 32 7' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --wave-fill:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14' viewBox='0 0 32 14'%3E%3Cpath d='M0 7C5.3 1 10.7 1 16 7S26.7 13 32 7V14H0Z' fill='%23000'/%3E%3C/svg%3E");
+}
+@keyframes wvMove{to{transform:translateX(-32px)}}
+@keyframes dockIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}}
+
+/* ============ VOID 1.1 · layers: bottom dock + top status stack ============ */
+.dock{position:fixed;z-index:var(--z-dock);left:0;right:0;bottom:calc(var(--cap-bottom,18px) + var(--cap-h,62px) + 12px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:0 12px;pointer-events:none}
+.dock>*{pointer-events:auto;position:relative;left:auto;right:auto;bottom:auto;margin:0;width:100%;max-width:420px;transform:none;z-index:auto}
+.dock>.install-card{animation:dockIn var(--d-4) var(--m-spatial) both}
+.dock>.install-card[hidden]{display:none}
+.dock>.xfer{max-width:400px}
+body.editor-open .dock{bottom:calc(var(--safe-b,0px) + 76px)}
+body.kb-open .dock{bottom:calc(var(--safe-b,0px) + 12px)}
+body.ms-on .dock{bottom:calc(var(--safe-b,0px) + 84px)}
+body.editor-open .dock>.install-card,body.editor-open .dock>.upd-pop{display:none}
+/* a dialog or the player owns the screen: in-page notifications step back (transfers stay visible) */
+body:has(.sheet.open,.scrim.open,.guide.open,.picker.open,#onboard.open,#tour.open,#wn.open,#installHero.open,#updWn.show,#updOv.show,.vp:not(.out),.att-view) .dock>:not(.xfer){opacity:0!important;visibility:hidden;pointer-events:none}
+@media(max-height:430px) and (orientation:landscape){.dock{align-items:flex-end;padding-right:14px}}
+
+.status{position:fixed;z-index:var(--z-status);left:0;right:0;top:calc(var(--safe-t,0px) + 8px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 16px;pointer-events:none}
+.status>.net-pill,.status>.toast{position:relative;left:auto;top:auto;z-index:auto;max-width:min(100%,420px);display:none;opacity:0;transform:translateY(-14px) scale(.92);
+  transition:transform var(--d-4) var(--m-spatial),opacity var(--d-2) var(--m-effects),display var(--d-4) allow-discrete}
+.status>.net-pill.show{display:block;opacity:1;transform:none}
+.status>.toast.show{display:flex;opacity:1;transform:none}
+@starting-style{.status>.net-pill.show,.status>.toast.show{opacity:0;transform:translateY(-14px) scale(.92)}}
+
+/* ============ VOID 1.1 · update experience ============ */
+.upd-pop{display:none;flex-direction:column;padding:14px 14px 12px;border-radius:28px;color:var(--text);overflow:hidden;
+  background:linear-gradient(160deg,var(--lq-hi),rgba(255,255,255,0) 46%),var(--sheet);border:1px solid var(--lq-edge);box-shadow:var(--sh-2),inset 0 1px 0 var(--lq-hi);
+  opacity:0;transform:translateY(18px) scale(.96);transition:opacity var(--d-2) var(--m-effects),transform var(--d-4) var(--m-spatial),display var(--d-4) allow-discrete}
+.upd-pop.show{display:flex;opacity:1;transform:none}
+@starting-style{.upd-pop.show{opacity:0;transform:translateY(18px) scale(.96)}}
+.up-row{display:flex;align-items:center;gap:12px}
+.up-ic{flex:none;position:relative;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:var(--accent-ink);box-shadow:0 6px 16px -6px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.35)}
+.up-ic .ic{width:20px;height:20px}
+.upd-pop.is-ready .up-ic::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--accent);animation:icPing 1.6s var(--m-effects) 2}
+@keyframes icPing{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
+.upd-pop.is-fail .up-ic{background:var(--danger);color:var(--danger-ink)}
+.up-t{flex:1;min-width:0}.up-t b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em}.up-t small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-chip{flex:none;height:24px;padding:0 10px;border-radius:12px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
+.up-chip[data-k=major]{background:var(--grad);border-color:transparent;color:var(--accent-ink)}
+.up-chip[data-k=fix]{background:color-mix(in srgb,var(--success) 16%,transparent);border-color:color-mix(in srgb,var(--success) 45%,transparent);color:var(--success)}
+/* wavy progress: the finished part is a travelling sine wave, the rest is a quiet straight track */
+.wv{--p:0;position:relative;height:14px;margin:12px 2px 2px;contain:layout paint}
+.wv::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--line-strong)}
+.wv-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%);overflow:hidden;transition:width .8s var(--m-spatial-soft)}
+.wv-fill i{position:absolute;left:0;top:0;height:100%;width:calc(100% + 32px);background:var(--grad);-webkit-mask:var(--wave) repeat-x 0 50%/32px 14px;mask:var(--wave) repeat-x 0 50%/32px 14px;animation:wvMove 1s linear infinite}
+.wv-end{position:absolute;right:1px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--faint)}
+.wv.ind .wv-fill{width:100%;opacity:.55}
+.wv.off{display:none}
 .up-act{display:flex;align-items:center;gap:8px;margin-top:8px}.up-act span{flex:1}
-.up-act button{height:42px;padding:0 16px;border-radius:15px;font-size:14px;font-weight:800;color:var(--text);background:var(--surface-3);border:1px solid var(--line-strong)}
-.up-act #upGo{background:var(--grad);color:var(--accent-ink);border:0}.up-act #upGo:disabled{opacity:.45}
-.up-act .up-link{background:none;border:0;padding:0 6px;color:var(--accent);font-weight:700}
-.upd-ov{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+.up-act button{height:42px;padding:0 17px;border-radius:15px;font-size:14px;font-weight:800;color:var(--text);background:var(--lq-card);border:1px solid var(--lq-edge);transition:transform var(--d-2) var(--m-spatial),border-radius var(--d-2) var(--m-spatial),background var(--d-2),opacity var(--d-2)}
+.up-act button:active{transform:scale(.94);border-radius:21px}
+.up-act #upGo{background:var(--grad);color:var(--accent-ink);border:0;box-shadow:0 8px 20px -8px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.35)}.up-act #upGo:disabled{opacity:.5;box-shadow:none}
+.up-act .up-link{background:none;border:0;padding:0 4px;color:var(--accent);font-weight:700}
+
+/* installing */
+.upd-ov{position:fixed;inset:0;z-index:var(--z-modal-top);display:grid;place-items:center;padding:24px;background:rgba(2,2,6,.62);opacity:0;visibility:hidden;transition:opacity var(--d-3) var(--m-effects),visibility 0s linear var(--d-3)}
 .upd-ov.show{opacity:1;visibility:visible;transition-delay:0s}
-.uo-card{width:min(300px,100%);padding:26px 22px 20px;border-radius:28px;text-align:center;color:var(--text);background:var(--bg-2);border:1px solid var(--accent-line);box-shadow:var(--sh-2);transform:scale(.94);transition:transform .45s cubic-bezier(.2,1.25,.35,1)}
+.uo-card{width:min(320px,100%);padding:28px 22px 22px;border-radius:36px;text-align:center;color:var(--text);background:linear-gradient(160deg,var(--lq-hi),rgba(255,255,255,0) 46%),var(--sheet);border:1px solid var(--lq-edge);box-shadow:var(--sh-2);transform:translateY(26px) scale(.94);transition:transform var(--d-4) var(--m-spatial)}
 .upd-ov.show .uo-card{transform:none}
-.uo-ring{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--line-strong);border-top-color:var(--accent);animation:uoSpin 1s linear infinite}
-.uo-ring.ok,.uo-ring.err{animation:none;border-color:var(--success);display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--success)}
-.uo-ring.err{border-color:var(--danger);color:var(--danger)}
-@keyframes uoSpin{to{transform:rotate(360deg)}}
-.uo-card b{display:block;font-size:16px;font-weight:800}.uo-card small{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--muted)}
-.uo-card button{margin-top:16px;height:46px;min-width:120px;padding:0 20px;border-radius:16px;font-weight:800;color:var(--text);background:var(--surface-3);border:1px solid var(--line-strong)}
-.upd-wn{position:fixed;inset:0;z-index:125;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .3s}
+.uo-mark{--p:0;position:relative;width:92px;height:92px;margin:0 auto 18px}
+.uo-disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--accent-line);transition:box-shadow var(--d-3)}
+.uo-liq{position:absolute;inset:0;transform:translateY(calc((1 - var(--p,0))*(100% + 8px) - 16px*var(--p,0)));transition:transform 1s var(--m-spatial-soft)}
+.uo-liq::before{content:"";position:absolute;left:0;top:-7px;bottom:0;width:calc(100% + 32px);background:var(--grad);
+  -webkit-mask:var(--wave-fill) repeat-x 0 0/32px 14px,linear-gradient(#000,#000) 0 13px/100% 100% no-repeat;mask:var(--wave-fill) repeat-x 0 0/32px 14px,linear-gradient(#000,#000) 0 13px/100% 100% no-repeat;animation:wvMove 1.5s linear infinite}
+.uo-liq.b{transition-duration:1.3s}.uo-liq.b::before{opacity:.38;top:-11px;animation-duration:2.4s;animation-direction:reverse}
+.uo-glyph,.uo-ck,.uo-bang{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity var(--d-3),transform var(--d-4) var(--m-spatial)}
+.uo-glyph{stroke:var(--text);stroke-width:1.7}
+.uo-ck,.uo-bang{stroke:var(--accent-ink);stroke-width:2.6;opacity:0;transform:scale(.5)}
+.uo-ck{stroke-dasharray:26;stroke-dashoffset:26;transition:opacity var(--d-2),stroke-dashoffset .5s .2s var(--m-effects),transform var(--d-4) .1s var(--m-spatial)}
+.uo-mark.ok .uo-glyph,.uo-mark.err .uo-glyph{opacity:0;transform:scale(.6)}
+.uo-mark.ok .uo-ck{opacity:1;stroke-dashoffset:0;transform:none}
+.uo-mark.ok .uo-disc{box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 6px var(--accent-soft)}
+.uo-mark.err .uo-bang{opacity:1;transform:none;stroke:var(--danger)}
+.uo-mark.err .uo-disc{box-shadow:inset 0 0 0 2px var(--danger)}
+.uo-mark.err .uo-liq{--p:0}
+.uo-card b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}.uo-card small{display:block;margin-top:5px;font-size:13px;line-height:1.45;color:var(--muted)}
+.uo-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;text-align:left}
+.uo-steps li{position:relative;display:flex;align-items:center;gap:11px;padding-left:2px;font-size:13.5px;font-weight:600;color:var(--faint);transition:color var(--d-3)}
+.uo-steps li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-strong);transition:box-shadow var(--d-3),background var(--d-3),transform var(--d-4) var(--m-spatial)}
+.uo-steps li.on{color:var(--text)}.uo-steps li.on::before{box-shadow:inset 0 0 0 2px var(--accent);animation:stepPulse 1.4s var(--m-effects) infinite}
+.uo-steps li.done{color:var(--muted)}.uo-steps li.done::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m5 9.3 2.6 2.6L13 6.4' fill='none' stroke='%23140a2e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:none;transform:scale(1.04)}
+@keyframes stepPulse{50%{box-shadow:inset 0 0 0 2px var(--accent),0 0 0 4px var(--accent-soft)}}
+.uo-card button{margin-top:18px;height:46px;min-width:120px;padding:0 22px;border-radius:16px;font-weight:800;color:var(--text);background:var(--lq-card);border:1px solid var(--lq-edge);transition:transform var(--d-2) var(--m-spatial),border-radius var(--d-2) var(--m-spatial)}
+.uo-card button:active{transform:scale(.94);border-radius:23px}
+
+/* What's New: a bottom sheet, scoped so it never touches the one-off welcome dialog (#wn) that shares the class names */
+.upd-wn{position:fixed;inset:0;z-index:var(--z-modal);display:flex;align-items:flex-end;justify-content:center;background:rgba(2,2,6,.55);opacity:0;visibility:hidden;transition:opacity var(--d-3) var(--m-effects),visibility 0s linear var(--d-4)}
 .upd-wn.show{opacity:1;visibility:visible;transition-delay:0s}
-.wn-card{text-align:left;width:min(440px,100%);max-height:calc(var(--app-h,100dvh) - 24px);overflow-y:auto;overscroll-behavior:contain;padding:8px 20px calc(var(--safe-b,0px) + 16px);border-radius:28px 28px 0 0;color:var(--text);background:var(--bg-2);border:1px solid var(--line-strong);border-bottom:0;transform:translateY(40px);transition:transform .46s cubic-bezier(.2,1.12,.35,1)}
+.upd-wn .wn-card{position:relative;display:flex;flex-direction:column;width:min(460px,100%);max-height:min(86dvh,calc(var(--app-h,100dvh) - 16px));overflow:hidden;padding:10px 20px calc(var(--safe-b,0px) + 18px);border-radius:34px 34px 0 0;text-align:left;
+  background:linear-gradient(160deg,var(--lq-hi),rgba(255,255,255,0) 40%),var(--sheet);border:1px solid var(--lq-edge);border-bottom:0;box-shadow:var(--sh-2);transform:translateY(100%);transition:transform var(--d-4) var(--m-spatial)}
 .upd-wn.show .wn-card{transform:none}
-.wn-top{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
-.wn-ok{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--success);background:var(--surface-3);border:2px solid var(--success)}
-.wn-top b{display:block;font-size:17px;font-weight:800}.wn-top small{color:var(--muted);font-size:13px}
-.wn-list{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:9px}
-.wn-list li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.45}.wn-list li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.upd-wn .btn{width:100%;height:54px;border-radius:18px;font-size:16px;font-weight:800}
-.rel{margin:0 0 14px;padding:16px;border-radius:22px;background:var(--surface-2);border:1px solid var(--line)}
-.rel.cur{border-color:var(--accent-line)}
-.rel-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.rel-h b{font-size:16px;font-weight:800}
-.rel-h small{margin-left:auto;color:var(--muted);font-size:12.5px}
-.rel-tag{height:22px;padding:0 9px;border-radius:11px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;background:var(--surface-3);border:1px solid var(--line-strong)}
-.rel-tag.on{color:var(--success);border-color:currentColor}
-@media(prefers-reduced-motion:reduce){.uo-ring{animation:uoSpin 1.6s linear infinite!important}.up-bar.ind i{animation:none!important;width:100%!important;opacity:.5}}
+.wn-grab{flex:none;width:38px;height:4px;border-radius:2px;background:var(--line-strong);margin:0 auto 14px}
+.wn-top{flex:none;display:flex;align-items:center;gap:14px;margin:2px 0 14px}
+.wn-ok{position:relative;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--accent-ink);background:var(--grad);box-shadow:0 8px 22px -8px var(--accent-glow)}
+.wn-ok svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26}
+.upd-wn.show .wn-ok{animation:okPop .7s var(--m-spatial) .1s both}.upd-wn.show .wn-ok svg{animation:okDraw .5s var(--m-effects) .35s forwards}
+.upd-wn.show .wn-ok::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:icPing 1.2s var(--m-effects) .3s 1 both}
+@keyframes okPop{from{transform:scale(.4);opacity:0}}@keyframes okDraw{to{stroke-dashoffset:0}}
+.wn-top b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em}.wn-top small{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+.wn-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -20px;padding:0 20px 6px}
+.wn-rel h4{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font:800 14px var(--font);letter-spacing:-.01em}.wn-rel:first-child h4{margin-top:2px}
+.wn-list{margin:0 0 6px;padding:0;list-style:none;display:grid;gap:10px}
+.wn-list li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45}
+.wn-list li::before{content:"";position:absolute;left:2px;top:.52em;width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.upd-wn.show .wn-list li{animation:riseIn var(--d-4) var(--m-spatial) calc(160ms + min(var(--j,0),9)*var(--stagger)) both}
+.wn-acts{flex:none;display:grid;gap:8px;padding-top:14px}
+.wn-acts .btn{width:100%;height:54px;border-radius:19px;font-size:16px;font-weight:800}
+.wn-acts .btn[hidden]{display:none}
+.wn-link{height:40px;color:var(--accent);font-weight:700;font-size:14px}
+
+/* Update history */
+.hs-hero{position:relative;overflow:hidden;margin:4px 0 22px;padding:18px 18px 18px;border-radius:28px;background:radial-gradient(120% 120% at 0 0,var(--accent-glow),transparent 62%),var(--lq-card);border:1px solid var(--lq-edge);box-shadow:inset 0 1px 0 var(--lq-hi)}
+.hs-k{font:800 11px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hs-hero b{display:block;margin:5px 0 3px;font:800 40px/1.05 var(--font);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.hs-hero small{display:block;color:var(--muted);font-size:13px}
+.hs-hero.has-new small{color:var(--accent)}
+.hs-hero .btn{margin-top:14px;width:100%}
+.rel-list{position:relative;padding-left:24px}
+.rel-list::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;border-radius:1px;background:linear-gradient(var(--accent-line),var(--line))}
+.rel{position:relative;margin:0 0 12px;padding:15px 16px 14px;border-radius:22px;background:var(--lq-card);border:1px solid var(--lq-edge);box-shadow:inset 0 1px 0 var(--lq-hi)}
+.rel::before{content:"";position:absolute;left:-23px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--faint)}
+.rel.cur::before{background:var(--success);box-shadow:0 0 0 4px color-mix(in srgb,var(--success) 22%,transparent)}
+.rel.new::before{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.rel.cur,.rel.new{border-color:var(--accent-line)}
+.screen.open .rel{animation:riseIn var(--d-4) var(--m-spatial) calc(80ms + min(var(--i,0),8)*var(--stagger)) both}
+.rel-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.rel-h b{font:800 16px var(--font);letter-spacing:-.02em;margin-right:2px}
+.rel-d{display:block;margin:3px 0 9px;color:var(--faint);font-size:12px;font-weight:600}
+.rel-n{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.rel-n li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.45}.rel-n li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.rel-tag{height:22px;padding:0 9px;border-radius:11px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;background:var(--lq-card);border:1px solid var(--lq-edge);color:var(--muted)}
+.rel-tag.k-major{background:var(--grad);border-color:transparent;color:var(--accent-ink)}
+.rel-tag.k-minor{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.rel-tag.k-fix{background:color-mix(in srgb,var(--success) 14%,transparent);border-color:color-mix(in srgb,var(--success) 40%,transparent);color:var(--success)}
+.rel-tag.on{color:var(--success);border-color:currentColor;background:none}
+.rel-tag.av{color:var(--accent);border-color:var(--accent);background:none}
+@media(prefers-reduced-motion:reduce){.wv-fill i,.uo-liq::before{animation:none!important}.uo-steps li.on::before,.upd-pop.is-ready .up-ic::after{animation:none!important}}
+
+/* ============ VOID 1.1 · Settings (iOS-inspired inset groups) ============ */
+.set-hero{padding:14px 16px;border-radius:24px;margin:2px 0 2px}
+.set-hero img{width:52px;height:52px;border-radius:14px}
+.set-page .group{margin:28px 18px 8px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.set-page .sg{border-radius:22px;background:var(--lq-card);border:1px solid var(--lq-edge)}
+.set-page .sg>.list-row,.set-page .sg>.pref-row{position:relative;min-height:52px;padding:10px 16px 10px 14px;gap:13px;border-bottom:0!important;transform:none!important;transition:background var(--d-2) var(--m-effects)}
+.set-page .sg>*+*::before{content:"";position:absolute;left:57px;right:0;top:0;height:1px;background:var(--lq-edge);pointer-events:none}
+.set-page .sg>.pref-row::before{left:16px}
+.set-page .sg>.list-row:active{background:var(--lq-edge)!important;transition-duration:.04s}
+.set-page .sg .row-tile{width:30px;height:30px;border-radius:9px;flex:none;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--c,#7c6cf0) 76%,#fff),var(--c,#7c6cf0));box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 6px -2px color-mix(in srgb,var(--c,#7c6cf0) 60%,transparent)}
+.set-page .sg .row-tile .ic{width:17px;height:17px;color:#fff;stroke-width:2}
+.set-page .list-row b{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.set-page .list-row small{font-size:12px;margin-top:2px}
+.set-page .sg .row-end{width:16px;height:16px;opacity:.55}
+.row-badge{flex:none;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:var(--danger);color:#fff;font:800 12px/22px var(--font);text-align:center;animation:badgePop .55s var(--m-spatial)}
+.row-badge[hidden]{display:none}
+@keyframes badgePop{from{transform:scale(.3);opacity:0}}
+/* appearance: three miniature previews */
+.set-page .sg .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:none;padding:14px 10px 12px;border:0;background:none;border-radius:0}
+.set-page .sg .theme-opt{flex-direction:column;justify-content:flex-start;gap:8px;height:auto;padding:4px 0;border:0;border-radius:16px;background:none;box-shadow:none!important;color:var(--muted)}
+.set-page .sg .tsw{display:block;position:relative;overflow:hidden;width:68px;height:46px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(128,120,150,.4);transition:box-shadow var(--d-3) var(--m-effects),transform var(--d-4) var(--m-spatial)}
+.set-page .sg .tsw i,.set-page .sg .tsw::after{content:"";position:absolute;left:9px;height:6px;border-radius:3px;background:var(--p-acc)}
+.set-page .sg .tsw i{top:11px;width:30px;border-radius:3px}
+.set-page .sg .tsw::after{top:23px;width:44px;opacity:.35}
+[data-theme-pick=system]{--p-acc:#a78bfa}
+[data-theme-pick=system] .tsw{background:linear-gradient(115deg,#08080c 50%,#f4f1ec 50%)}
+.set-page .sg .theme-opt[aria-checked=true]{color:var(--text)}
+.set-page .sg .theme-opt[aria-checked=true] .tsw{box-shadow:0 0 0 2.5px var(--accent);transform:scale(1.04)}
+.set-page .sg .theme-opt:active .tsw{transform:scale(.94)}
+.set-page .sg .tname{font-size:13px;font-weight:600}
+.set-page .sg .tck{position:absolute;right:calc(50% - 34px - 6px);top:-1px;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--accent);color:var(--accent-ink);stroke-width:3}
+.set-page .sg .theme-opt{position:relative}
+/* preferences: label above a full-width segmented control with a sliding thumb */
+.set-page .sg>.pref-row{display:grid;grid-template-columns:1fr;gap:10px;padding:12px 14px 14px}
+.set-page .pref-row>span{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.set-page .seg-mini{position:relative;width:100%;gap:0;padding:3px;border-radius:12px;background:var(--surface-2)}
+.set-page .seg-mini>button{position:relative;z-index:1;flex:1;height:32px;padding:0 4px;border-radius:9px;background:none!important;box-shadow:none!important;color:var(--muted);font-size:13px;font-weight:700;transition:color var(--d-2) var(--m-effects)}
+.set-page .seg-mini>button.on{color:var(--text)}
+.set-page .seg-mini>.thumb{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:var(--w,0);transform:translateX(var(--x,0));border-radius:9px;background:var(--thumb);box-shadow:var(--sh-1),inset 0 1px 0 var(--hl);transition:transform var(--d-4) var(--m-spatial),width var(--d-4) var(--m-spatial);pointer-events:none}
+.set-page .seg-mini>.thumb.nomove{transition:none}
+/* storage card: summary on top, actions as list rows */
+.set-page .vault{border-radius:22px;padding:16px 0 0;overflow:hidden}
+.set-page .vault>:not(.vt-acts){margin-left:16px;margin-right:16px}
+.set-page .vt-acts{display:block;margin:12px 0 0;border-top:1px solid var(--lq-edge)}
+.set-page .vt-acts .btn{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;height:52px;margin:0;padding:0 16px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--text);font-size:15px;font-weight:600;text-align:left;transition:background var(--d-2) var(--m-effects),opacity var(--d-2)}
+.set-page .vt-acts .btn+.btn{border-top:1px solid var(--lq-edge)}
+.set-page .vt-acts .btn .ic{width:19px;height:19px;color:var(--accent)}
+.set-page .vt-acts .btn.primary{color:var(--accent)}
+.set-page .vt-acts .btn:active{background:var(--lq-edge);transform:none}
+.set-page .vt-acts .btn:disabled{opacity:.4}
+.set-foot{margin:26px 0 8px;text-align:center;color:var(--faint);font-size:12px;line-height:1.7}.set-foot b{color:var(--muted);font-weight:700}
+
+/* ============ VOID 1.1 · motion system ============
+   One vocabulary everywhere: spatial springs for position/size/shape, effects curves for fades and colour.
+   Motion explains a change of state (arriving, leaving, selected, pressed); it never loops without a reason. */
+/* pages: a sub-page pushes in from the right while the page under it eases left; going back reverses it */
+.screen:is(#privacyScreen,#historyScreen,#deletedScreen):not(.open){transform:translate3d(100%,0,0)}
+html[data-nav=push] .screen:not(.open):not(#privacyScreen,#historyScreen,#deletedScreen){transform:translate3d(-24%,0,0) scale(.97)}
+.screen:is(#privacyScreen,#historyScreen,#deletedScreen).open{transition:transform var(--d-4) var(--m-spatial-soft),opacity var(--d-2) ease,visibility 0s}
+.screen:is(#privacyScreen,#historyScreen,#deletedScreen):not(.open){transition:transform var(--d-3) var(--m-exit),opacity var(--d-2) ease var(--d-1),visibility 0s linear var(--d-3)}
+/* content settles in with a short stagger, only when a page opens (never when a list re-renders) */
+body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nth-child(-n+10),body.pg-enter .screen.open #foldersList>:nth-child(-n+10),body.pg-enter .screen.open #deletedList>:nth-child(-n+10),body.pg-enter #home .recent-card:nth-child(-n+6){animation:riseIn var(--d-4) var(--m-spatial) calc(var(--k,0)*var(--stagger)) both}
+.set-page>:nth-child(2){--k:1}.set-page>:nth-child(3){--k:2}.set-page>:nth-child(4){--k:3}.set-page>:nth-child(5){--k:4}.set-page>:nth-child(6){--k:5}.set-page>:nth-child(7){--k:6}.set-page>:nth-child(n+8){--k:7}
+#notesGrid>:nth-child(2),#foldersList>:nth-child(2),#deletedList>:nth-child(2){--k:1}#notesGrid>:nth-child(3),#foldersList>:nth-child(3),#deletedList>:nth-child(3){--k:2}#notesGrid>:nth-child(4),#foldersList>:nth-child(4),#deletedList>:nth-child(4){--k:3}#notesGrid>:nth-child(5),#foldersList>:nth-child(5),#deletedList>:nth-child(5){--k:4}#notesGrid>:nth-child(n+6),#foldersList>:nth-child(n+6),#deletedList>:nth-child(n+6){--k:5}
+/* pressing: everything tappable answers within a frame, then springs back; round things briefly reshape */
+:where(.btn,.icon-btn,.back,.nav-btn,.hx-tile,.chip,.recent-card,.home-search,.fab-plus){transition-property:transform,border-radius,background-color,border-color,box-shadow,opacity,color;transition-duration:var(--d-3);transition-timing-function:var(--m-spatial)}
+:where(.btn,.icon-btn,.back,.hx-tile,.chip):active{transform:scale(.95);transition-duration:70ms}
+.fab-plus:active{border-radius:24px}
+.nav-btn:active{transform:scale(.92);transition-duration:70ms}
+.home-search:focus-within,.home-search:active{transform:scale(1.012)}
+/* selection and progress */
+.vt-cap i,#bkFill{transition:width var(--d-4) var(--m-spatial-soft)}
+:where(.chip,.tag-chip)[aria-pressed=true],:where(.chip,.tag-chip).on{transition:background-color var(--d-2) var(--m-effects),color var(--d-2) var(--m-effects),transform var(--d-4) var(--m-spatial)}
+/* respect the system setting: no travel, no loops, state changes become instant fades */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .screen,.screen.open{transform:none!important}
+}
+
+/* ============ VOID 1.1 · reloader: glass capsule with a rising liquid surface ============ */
+.ptr{position:fixed;z-index:35;left:0;right:0;top:0;height:120px;pointer-events:none;visibility:hidden}
+.ptr.on{visibility:visible}
+.ptr-pill{--p:0;--y:-64px;--o:0;position:absolute;left:50%;top:calc(var(--safe-t,0px) + 8px);height:42px;padding:0 20px 0 12px;display:flex;align-items:center;gap:10px;border-radius:21px;overflow:hidden;white-space:nowrap;color:var(--text);
+  background:var(--sheet);border:1px solid var(--lq-edge);box-shadow:var(--sh-2),inset 0 1px 0 var(--lq-hi);opacity:var(--o);transform:translate3d(-50%,var(--y),0) scale(calc(.9 + var(--p)*.1))}
+.ptr.settle .ptr-pill{transition:transform var(--d-4) var(--m-spatial),opacity var(--d-3) var(--m-effects)}
+.ptr-liq{position:absolute;inset:0;pointer-events:none}
+.ptr-liq b{position:absolute;inset:0;transform:translateY(calc((1 - var(--p))*(100% + 6px) - 10px*var(--p)))}
+.ptr.settle .ptr-liq b{transition:transform var(--d-4) var(--m-spatial-soft)}
+.ptr-liq b::before{content:"";position:absolute;left:0;top:-7px;bottom:0;width:calc(100% + 32px);background:var(--grad);opacity:.34;
+  -webkit-mask:var(--wave-fill) repeat-x 0 0/32px 14px,linear-gradient(#000,#000) 0 13px/100% 100% no-repeat;mask:var(--wave-fill) repeat-x 0 0/32px 14px,linear-gradient(#000,#000) 0 13px/100% 100% no-repeat;animation:wvMove 2.6s linear infinite}
+.ptr[data-state=loading] .ptr-liq b::before{animation-duration:1.2s;opacity:.42}
+.ptr-ico{position:relative;flex:none;width:20px;height:20px;color:var(--accent)}
+.ptr-ico svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:opacity var(--d-2) var(--m-effects),transform var(--d-4) var(--m-spatial)}
+.ptr-ico .i-rf{transform:rotate(calc(var(--p)*180deg))}
+.ptr-ico .i-ck{opacity:0;transform:scale(.4)}
+.ptr[data-state=loading] .i-rf{opacity:0;transform:rotate(180deg) scale(.6)}
+.ptr[data-state=done] .i-rf{opacity:0}.ptr[data-state=done] .i-ck{opacity:1;transform:none}
+.ptr[data-state=loading] .ptr-ico::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent);animation:ptrBreath 1.2s var(--m-effects) infinite}
+@keyframes ptrBreath{0%,100%{transform:scale(.5);opacity:.5}50%{transform:scale(1);opacity:1}}
+.ptr-label{position:relative;font:700 13.5px var(--font);letter-spacing:-.01em}
+.ptr.leave .ptr-pill{opacity:0}
+@media(prefers-reduced-motion:reduce){.ptr-liq b::before,.ptr[data-state=loading] .ptr-ico::after{animation:none!important}}
+.upd-wn .wn-card:focus,.uo-card:focus{outline:none}
 </style>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.8 8.5 2.8 8.5H3.2S6 15 6 8.5M10.2 20.5a2 2 0 0 0 3.6 0"/></symbol>
+<symbol id="i-update" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12A8 8 0 0 1 17.7 6.4M17.7 3v3.4h-3.4M6.3 21v-3.4h3.4"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4 13.5h7.5L10.5 21.5 20 10h-7.5z"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><path d="M3.5 10h17M8 2.8v3.4M16 2.8v3.4"/></symbol>
 <symbol id="i-logo" viewBox="0 0 24 24"><path d="M6.5 3h7.6L19 7.9v11.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3zM14 3.3V8h4.7M8.5 12.5h7M8.5 16h4.5"/></symbol>
@@ -2125,8 +2291,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
       <button class="back" data-close="settingsScreen" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button>
       <strong>Settings</strong>
     </div>
-    <div class="screen-content">
-      <div class="set-hero"><img src="icon-192.png" alt="" width="56" height="56"><div><b>VOID</b><small><span id="heroVer">Version 1.0</span> · Private · Works offline</small></div></div>
+    <div class="screen-content set-page">
+      <div class="set-hero"><img src="icon-192.png" alt="" width="56" height="56"><div><b>VOID</b><small><span id="heroVer"></span> · Private · Works offline</small></div></div>
+
+      <h3 class="group">Software update</h3>
+      <div class="sg">
+        <button class="list-row" id="updCheckBtn" type="button"><span class="row-tile" style="--c:#7c6cf0"><svg class="ic" aria-hidden="true"><use href="#i-update"/></svg></span><span class="row-body"><b>Check for updates</b><small id="updSub">Checking…</small></span><span class="row-badge" id="updBadge" hidden>1</span></button>
+        <button class="list-row" id="updInstallBtn" type="button" hidden><span class="row-tile" style="--c:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="row-body"><b id="updInstallT">Install update</b><small>Ready. Your notes stay safe</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <button class="list-row" id="updHistoryBtn" type="button"><span class="row-tile" style="--c:#8a86a6"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg></span><span class="row-body"><b>Update history</b><small>What changed in each release</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      </div>
 
       <h3 class="group">Appearance</h3>
       <div class="sg">
@@ -2134,10 +2307,16 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
         <button class="theme-opt" data-theme-pick="system" role="radio" aria-checked="false"><span class="tsw"><i></i></span><span class="tname">System</span><svg class="ic tck" aria-hidden="true"><use href="#i-check"/></svg></button>
         <button class="theme-opt" data-theme-pick="dark" role="radio" aria-checked="true"><span class="tsw"><i></i></span><span class="tname">Dark</span><svg class="ic tck" aria-hidden="true"><use href="#i-check"/></svg></button>
         <button class="theme-opt" data-theme-pick="light" role="radio" aria-checked="false"><span class="tsw"><i></i></span><span class="tname">Light</span><svg class="ic tck" aria-hidden="true"><use href="#i-check"/></svg></button>
-      </div></div><h3 class="group">Notes preferences</h3>
+      </div>
+      </div>
+
+      <h3 class="group">Notes preferences</h3>
       <div class="sg">
       <div class="pref-row"><span>Sort notes by</span><div class="seg-mini" id="prefSort"><button type="button" data-sort="updated">Edited</button><button type="button" data-sort="created">Created</button><button type="button" data-sort="alpha">A–Z</button></div></div>
-      <div class="pref-row"><span>New note category</span><div class="seg-mini" id="prefCat"><button type="button" data-dc="">None</button><button type="button" data-dc="personal">Personal</button><button type="button" data-dc="ideas">Ideas</button><button type="button" data-dc="work">Projects</button></div></div></div><h3 class="group">Storage &amp; Backup</h3>
+      <div class="pref-row"><span>New note category</span><div class="seg-mini" id="prefCat"><button type="button" data-dc="">None</button><button type="button" data-dc="personal">Personal</button><button type="button" data-dc="ideas">Ideas</button><button type="button" data-dc="work">Projects</button></div></div>
+      </div>
+
+      <h3 class="group">Storage &amp; Backup</h3>
       <div class="vault" id="vault">
         <div class="vt-top"><span>On this device</span><span class="vt-badge" id="vtBadge">Checking…</span></div>
         <div class="vt-fig"><b id="vtUsed">0 KB</b><span id="vtOf">Measuring…</span></div>
@@ -2155,22 +2334,22 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
         <p class="bk-status" id="bkStatus" role="status"></p>
         <p class="vt-h" id="vtBigH" hidden>Biggest items</p><div class="vt-big" id="vtBig"></div>
       </div>
+
       <div class="sg">
-            <button class="list-row" id="settingsDeletedBtn"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></span><span class="row-body"><b>Recently deleted</b><small>Restore or remove for good</small></span></button></div><h3 class="group">Privacy</h3>
+            <button class="list-row" id="settingsDeletedBtn"><span class="row-tile" style="--c:#ff6b7d"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></span><span class="row-body"><b>Recently deleted</b><small>Restore or remove for good</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+
+      <h3 class="group">Privacy</h3>
       <div class="sg">
-            <button class="list-row" id="privacyBtn"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="row-body"><b>Privacy</b><small>How VOID treats your notes</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
-            <button class="list-row" id="installBtn" hidden><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><span class="row-body"><b>Install VOID</b><small id="installSub">Add VOID to your home screen</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
-            <button class="list-row" id="shareAppBtn"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span class="row-body"><b>Share VOID</b><small>Send the website link to a friend</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button></div><h3 class="group">About VOID</h3>
-      <h3 class="group">Updates</h3>
+            <button class="list-row" id="privacyBtn"><span class="row-tile" style="--c:#3fbf8f"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="row-body"><b>Privacy</b><small>How VOID treats your notes</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <button class="list-row" id="installBtn" hidden><span class="row-tile" style="--c:#4a9bff"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><span class="row-body"><b>Install VOID</b><small id="installSub">Add VOID to your home screen</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <button class="list-row" id="shareAppBtn"><span class="row-tile" style="--c:#f0a050"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span class="row-body"><b>Share VOID</b><small>Send the website link to a friend</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+
+      <h3 class="group">About VOID</h3>
       <div class="sg">
-        <button class="list-row" id="updCheckBtn" type="button"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><span class="row-body"><b>Check for updates</b><small id="updSub">Checking…</small></span></button>
-        <button class="list-row" id="updInstallBtn" type="button" hidden><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="row-body"><b id="updInstallT">Install update</b><small>Ready. Your notes stay safe</small></span></button>
-        <button class="list-row" id="updHistoryBtn" type="button"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b>Update history</b><small>What changed in each release</small></span></button>
+      <button class="list-row" id="wnRow" hidden><span class="row-tile" style="--c:#c48be0"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span><span class="row-body"><b>Welcome highlights</b><small id="wnSub">Writing, selecting and video</small></span></button>
+      <button class="list-row" id="tipsRow"><span class="row-tile" style="--c:#d68cb5"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b>Feature tips</b><small>Replay a short walkthrough</small></span></button>
       </div>
-      <div class="sg">
-      <button class="list-row" id="wnRow" hidden><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span><span class="row-body"><b>What’s new in VOID 1.0</b><small id="wnSub">Writing, selecting and video</small></span></button>
-      <button class="list-row" id="tipsRow"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b>Feature tips</b><small>Replay a short walkthrough</small></span></button>
-      <div class="list-row static"><span class="row-tile"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b id="aboutVer">VOID 1.0</b><small>Offline-first notepad. Notes stay on this device.</small></span></div></div>
+      <p class="set-foot"><b id="aboutVer"></b><br>Offline-first notepad. Notes stay on this device.</p>
     </div>
   </section>
 
@@ -2183,6 +2362,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
     <div class="screen-content">
       <h1 class="page-title">Update history</h1>
       <p class="page-sub">Every VOID release and what changed.</p>
+      <div id="historyHero" class="hs-hero"></div>
       <div id="historyList"></div>
     </div>
   </section>
@@ -2345,25 +2525,17 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 
   <!-- ============ PULL TO REFRESH ============ -->
   <div class="wn" id="wn" role="dialog" aria-modal="true" aria-labelledby="wnT" aria-hidden="true"><div class="wn-card">
-  <img class="wn-logo" src="icon-192.png" alt="" width="72" height="72"><small class="wn-k">VOID 1.0</small><h2 id="wnT">What’s new in VOID 1.0</h2>
+  <img class="wn-logo" src="icon-192.png" alt="" width="72" height="72"><small class="wn-k">VOID</small><h2 id="wnT">Welcome to VOID</h2>
   <div class="wn-count" role="timer" aria-live="off"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.2V12l3.2 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>This notice goes away in</span><b id="wnTime">24:00:00</b></div>
   <ul><li style="--i:0"><svg class="ic"><use href="#i-spark"/></svg><span><b>Liquid Glass design</b>A floating glass navigation capsule, a separate + button and calmer sheets and popups.</span></li><li style="--i:1"><svg class="ic"><use href="#i-spark"/></svg><span><b>New video player controls</b>Swipe for brightness, volume and seeking, with liquid sliders and rotation controls.</span></li><li style="--i:2"><svg class="ic"><use href="#i-link"/></svg><span><b>Web Preview</b>Pasted links show a saved preview card that works offline.</span></li><li style="--i:3"><svg class="ic"><use href="#i-share"/></svg><span><b>Web Capture</b>Share a page from your browser to VOID to save it as a note.</span></li></ul>
   <button type="button" class="btn primary" id="wnGo">Continue</button><span class="wn-mark">VOID</span></div></div>
 
   <div class="ptr" id="ptr" data-state="pull" aria-hidden="true">
-    <div class="ptr-glow"></div>
-    <svg class="ptr-svg" viewBox="0 0 140 210" aria-hidden="true">
-      <defs>
-        <filter id="ptrGoo" x="-40%" y="-20%" width="180%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter>
-        <linearGradient id="ptrLiq" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" style="stop-color:#d9c8ff"/><stop offset=".5" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--rose)"/></linearGradient>
-      </defs>
-      <g filter="url(#ptrGoo)"><ellipse class="liq" id="ptrAnchor" cx="70" cy="-18" rx="38" ry="16"/><path class="liq" id="ptrNeck" d=""/><circle class="liq ptr-orb" id="ptrDrop" cx="70" cy="30" r="26"/></g>
-      <circle class="ptr-ripple" id="ptrRip" cx="70" cy="30" r="26"/>
-      <g id="ptrDetail"><circle class="rim" id="ptrRim" cx="70" cy="30" r="25"/><ellipse class="spec" id="ptrSpec" cx="60" cy="19" rx="9" ry="5" transform="rotate(-28 60 19)"/><ellipse class="spec2" id="ptrSpec2" cx="80" cy="42" rx="5" ry="2.6"/>
-        <g class="ptr-arcwrap" id="ptrArcWrap"><circle class="ptr-arc" cx="70" cy="30" r="20"/></g></g>
-    </svg>
-    <span class="ptr-ico" id="ptrIco"><svg class="i-rf" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.8-6.1M20 4v5h-5"/></svg><svg class="i-ck" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
-    <span class="ptr-label" id="ptrLabel">Pull to refresh</span>
+    <div class="ptr-pill" id="ptrPill">
+      <span class="ptr-liq" aria-hidden="true"><b></b></span>
+      <span class="ptr-ico" id="ptrIco" aria-hidden="true"><svg class="i-rf" viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.8 12 18.3l5.5-5.5"/></svg><svg class="i-ck" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span>
+      <span class="ptr-label" id="ptrLabel">Pull to refresh</span>
+    </div>
   </div>
 
   <!-- ============ ONBOARDING ============ -->
@@ -2379,12 +2551,6 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
     </div>
   </div>
 
-  <div class="install-card" id="installCard" role="dialog" aria-label="Install VOID" hidden>
-    <img src="icon-192.png" alt="" width="46" height="46">
-    <div class="ic-body"><b>Take VOID with you.</b><span>Install it to your device's app launcher and open it like any app.</span></div>
-    <button type="button" class="ic-x" id="installDismiss" aria-label="Dismiss"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <button type="button" class="btn primary ic-go" id="installGo">Install VOID</button>
-  </div>
   <div class="guide" id="installGuide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" aria-hidden="true">
     <div class="guide-card">
       <img src="icon-192.png" alt="" width="52" height="52">
@@ -2398,9 +2564,20 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
   <div class="guide" id="vModal" role="dialog" aria-modal="true" aria-labelledby="vmTitle" aria-hidden="true"><div class="guide-card vm"><h3 id="vmTitle"></h3><div class="vm-body" id="vmBody"></div><div class="vm-btns" id="vmBtns"></div></div></div>
   <div class="ih" id="installHero" role="dialog" aria-modal="true" aria-labelledby="ihT"><img src="icon-512.png" alt="" width="112" height="112"><h2 id="ihT">Welcome to VOID</h2><p>A calm notepad that lives on your home screen.</p><ul><li>Opens full screen, like an app</li><li>Works with no connection</li><li>Notes stay on this device</li></ul><div class="ih-state" id="ihState" role="status"></div><button class="btn primary" id="ihGo" type="button">Install VOID</button><button class="text-btn" id="ihNo" type="button">Not now</button></div>
   <div class="tour" id="tour" aria-hidden="true"><div class="tour-hole" id="tHole"></div><svg class="tour-arrow" id="tArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 14h5v7h6v-7h5z" fill="currentColor"/></svg><div class="tour-tip" id="tTip" role="dialog" aria-live="polite"><b id="tTitle"></b><p id="tText"></p><div class="tour-btns"><button type="button" class="text-btn" id="tSkip">Skip</button><button type="button" class="btn primary" id="tNext">Next</button></div></div></div>
-  <div class="net-pill" id="netPill" role="status" aria-live="polite"></div><i class="net-dot" aria-hidden="true"></i>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <i class="net-dot" aria-hidden="true"></i>
 </div>
+
+<!-- bottom notifications stack here (install card, update popup, transfers) so they can never overlap each other -->
+<div class="dock" id="dock" role="region" aria-label="Notifications">
+    <div class="install-card" id="installCard" role="dialog" aria-label="Install VOID" hidden>
+      <img src="icon-192.png" alt="" width="46" height="46">
+      <div class="ic-body"><b>Take VOID with you.</b><span>Install it to your device's app launcher and open it like any app.</span></div>
+      <button type="button" class="ic-x" id="installDismiss" aria-label="Dismiss"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <button type="button" class="btn primary ic-go" id="installGo">Install VOID</button>
+    </div>
+</div>
+<!-- toasts and the offline pill share one top stack above every dialog -->
+<div class="status" id="status"><div class="net-pill" id="netPill" role="status" aria-live="polite"></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
 
 <script>
 (() => {
@@ -2653,13 +2830,20 @@ function syncNav() {
     indicator.classList.add('hidden');
   }
 }
+const DEPTH = { privacyScreen: 1, historyScreen: 1, deletedScreen: 1 };
+let pgTimer = 0;
 function openScreen(id) {
   if (id === 'deletedScreen') { const cur = anyTabOpen(); if (cur === 'notesScreen' || cur === 'settingsScreen') PARENT.deletedScreen = cur; }
+  /* direction drives the page transition: into a sub-page (push), back out (pop) or between tabs */
+  const prev = anyTabOpen(), d0 = DEPTH[prev] || 0, d1 = DEPTH[id] || 0;
+  document.documentElement.dataset.nav = !prev ? 'tab' : d1 > d0 ? 'push' : d1 < d0 ? 'pop' : 'tab';
+  document.body.classList.add('pg-enter'); clearTimeout(pgTimer); pgTimer = setTimeout(() => document.body.classList.remove('pg-enter'), 900);
   TABS.forEach(t => setOpen($('#' + t), t === id));
   $('#' + id).scrollTop = 0;
   syncNav();
 }
 function closeAllScreens() {
+  document.documentElement.dataset.nav = 'tab';
   TABS.forEach(t => setOpen($('#' + t), false));
   syncNav();
 }
@@ -3846,13 +4030,13 @@ function refreshFromStorage() {
 }
 VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
 (() => {
-  /* VOID liquid reloader: a droplet stretches from the top edge, pinches off at the threshold, and release performs a real reload
-     (service worker update + fresh app shell + page reload). Notes, folders and attachments live in localStorage/IndexedDB and are never touched. */
-  const el = $('#ptr'), label = $('#ptrLabel'), ico = $('#ptrIco');
-  const drop = $('#ptrDrop'), neck = $('#ptrNeck'), rim = $('#ptrRim'), spec = $('#ptrSpec'), spec2 = $('#ptrSpec2'), rip = $('#ptrRip'), arcW = $('#ptrArcWrap'), arcC = arcW.firstElementChild;
-  const THRESH = 72, MAX = 120, R = 26, TOP = 30, HOLD = 84;
+  /* VOID reloader: a quiet glass capsule follows the pull while a liquid surface rises inside it. Release past the threshold performs
+     a real reload (service worker update check, then page reload). It only looks for updates; installing is always the user's choice.
+     Notes, folders and attachments live in localStorage/IndexedDB and are never touched. */
+  const el = $('#ptr'), pill = $('#ptrPill'), label = $('#ptrLabel');
+  const THRESH = 72, MAX = 120;
   const SKIP = 'input,textarea,select,[contenteditable],#editorScreen,.sheet,.action-menu,.picker,.onboard,.scrim,.bottom-nav,.att-view,.vp,.vs';
-  let sy = 0, sx = 0, tracking = false, pulling = false, dist = 0, busy = false, sc = null, wasReady = false;
+  let sy = 0, sx = 0, tracking = false, pulling = false, dist = 0, busy = false, sc = null, wasReady = false, hideT = 0;
 
   function scrollerOf(t) {
     let n = t;
@@ -3869,45 +4053,31 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
     if (el.dataset.state !== s) el.dataset.state = s;
     if (txt && label.textContent !== txt) label.textContent = txt;
   }
-  /* place the droplet at centre-y `cy`; `p` (0..1+) thins the neck until it pinches off */
-  function shape(cy, p, stretch) {
-    const k = Math.max(0, 1 - Math.min(1, p)), wm = 15 * Math.pow(k, 1.4), wb = R * (.35 + .5 * k);
-    const sx = 1 - Math.min(.1, (stretch || 0) * .1), sy2 = 1 + Math.min(.16, (stretch || 0) * .16);
-    [drop, rim, rip].forEach(c => c.setAttribute('cy', cy));
-    drop.style.transform = '';
-    neck.setAttribute('d', wm < .4 ? '' : `M${70 - 30},-8 Q${70 - wm},${cy / 2} ${70 - wb},${cy} L${70 + wb},${cy} Q${70 + wm},${cy / 2} ${70 + 30},-8Z`);
-    spec.setAttribute('transform', `translate(0 ${cy - TOP}) rotate(-28 60 19)`);
-    spec2.setAttribute('transform', `translate(0 ${cy - TOP})`);
-    arcC.setAttribute('cy', cy);
-    el.style.setProperty('--cy', (cy - 10) + 'px'); el.style.setProperty('--ly', (cy + R + 6) + 'px');
+  /* y: where the capsule sits; p: 0..1 progress (liquid level, arrow turn, size) */
+  function place(y, p, o) {
+    pill.style.setProperty('--y', y + 'px'); pill.style.setProperty('--p', p.toFixed(3));
+    pill.style.setProperty('--o', (o == null ? Math.min(1, p * 2.4) : o).toFixed(2));
   }
   function paint(d) {
     const p = Math.min(1, d / THRESH);
-    el.classList.add('on'); el.style.opacity = Math.min(1, d / 22); el.style.setProperty('--p', p.toFixed(3));
-    shape(TOP + d * .95, d / THRESH, Math.min(1, d / THRESH));
+    el.classList.add('on');
+    place(Math.min(18, -58 + d * .95), p);
     const ready = p >= 1;
     if (ready && !wasReady) { try { navigator.vibrate && navigator.vibrate(10); } catch {} }
     wasReady = ready;
-    setState(ready ? 'ready' : 'pull', ready ? 'Release to refresh VOID' : 'Pull to refresh');
+    setState(ready ? 'ready' : 'pull', ready ? 'Release to refresh' : 'Pull to refresh');
   }
   function hide() {
-    el.classList.add('settle'); el.style.opacity = '0'; el.style.setProperty('--p', 0);
-    shape(TOP, 0, 0);
-    setTimeout(() => { if (busy) return; el.classList.remove('settle', 'on', 'leave'); setState('pull', 'Pull to refresh'); wasReady = false; }, 480);
+    el.classList.add('settle'); place(-64, 0, 0);
+    clearTimeout(hideT); hideT = setTimeout(() => { if (busy) return; el.classList.remove('settle', 'on', 'leave'); setState('pull', 'Pull to refresh'); wasReady = false; }, 460);
   }
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const withTimeout = (pr, ms) => Promise.race([pr, wait(ms).then(() => null)]);
 
-  /* the real refresh: update the service worker, replace the cached shell with fresh copies, then reload the page */
+  /* the real refresh: ask the service worker whether a newer release exists, then reload the page from the version that is installed */
   async function hardRefresh() {
     const online = navigator.onLine !== false;
-    let fresh = false;
     if (online) {
-      try {
-        const files = ['index.html', 'manifest.webmanifest'];
-        const resps = await withTimeout(Promise.all(files.map(f => fetch(new URL(f, location.href).href, { cache: 'reload' }))), 6000);
-        if (resps && resps.every(r => r && r.ok)) fresh = true;
-      } catch {}
       try {
         if ('serviceWorker' in navigator) {
           const reg = await withTimeout(navigator.serviceWorker.getRegistration(), 1500);
@@ -3918,23 +4088,22 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
         }
       } catch {}
     }
-    return { online, fresh };
+    return { online };
   }
 
   async function run() {
-    busy = true;
-    el.classList.add('settle', 'on'); el.style.opacity = '1'; el.style.setProperty('--p', 1);
-    shape(HOLD, 1, 0);
-    setState('loading', 'Refreshing VOID…');
+    busy = true; clearTimeout(hideT);
+    el.classList.add('settle', 'on'); place(14, 1, 1);
+    setState('loading', 'Refreshing');
     const t0 = performance.now();
-    let r = { online: true, fresh: false };
+    let r = { online: true };
     try { r = await hardRefresh(); } catch {}
-    await wait(Math.max(0, 1100 - (performance.now() - t0)));
-    setState('done', r.online ? (r.fresh ? 'Updated · reloading' : 'Reloading') : 'Offline · reloading');
+    await wait(Math.max(0, 1000 - (performance.now() - t0)));
+    setState('done', r.online ? 'Reloading' : 'Offline · reloading');
     try { sessionStorage.setItem('void.ptr', r.online ? '1' : 'off'); } catch {}
-    await wait(650);
-    el.classList.add('leave');
-    await wait(220);
+    await wait(600);
+    el.classList.add('leave'); place(-64, 1, 0);
+    await wait(260);
     location.reload();
   }
 
@@ -3959,7 +4128,7 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
       if (dy < 10) return;
       if ((sc ? sc.scrollTop : (window.scrollY || 0)) > 0) { tracking = false; return; }
       pulling = true;
-      el.classList.remove('settle', 'leave');
+      el.classList.remove('settle', 'leave'); clearTimeout(hideT);
     }
     dist = Math.min(MAX, (dy - 10) * 0.6);
     paint(dist);
@@ -3975,11 +4144,11 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
   document.addEventListener('touchend', release, { passive: true });
   document.addEventListener('touchcancel', () => { if (pulling) { pulling = false; tracking = false; hide(); } }, { passive: true });
 
-  shape(TOP, 0, 0);
+  place(-64, 0, 0);
   /* after the reload, confirm it */
   try {
     const f = sessionStorage.getItem('void.ptr');
-    if (f) { sessionStorage.removeItem('void.ptr'); setTimeout(() => toast(f === 'off' ? 'Reloaded from this device' : 'VOID is up to date'), 1700); }
+    if (f) { sessionStorage.removeItem('void.ptr'); setTimeout(() => toast(f === 'off' ? 'Reloaded from this device' : 'Refreshed'), 1700); }
   } catch {}
   window.__voidRefresh = run;
 })();
@@ -4090,21 +4259,45 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
   const KEY = 'void.upd.v1', POLL = 30 * 60 * 1000, MIN_GAP = 10 * 60 * 1000;
   const st = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+  const SEMVER = /^\d+\.\d+\.\d+$/;
+  /* The running page is part of its release, so the stamp release.py writes from version.json is the truth about what is installed.
+     It changes only when a new release has really been activated and the page has been reloaded. */
+  const STAMP = (() => { const m = document.querySelector('meta[name="void-version"]'); return m && SEMVER.test(m.content) ? m.content : ''; })();
   const nums = v => String(v || '0').split('.').map(n => parseInt(n, 10) || 0);
   const cmp = (a, b) => { const x = nums(a), y = nums(b); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
   const kindOf = (from, to, fallback) => { if (!from || from === '0.0.0') return fallback || 'minor'; const a = nums(from), b = nums(to); return b[0] > a[0] ? 'major' : b[1] > a[1] ? 'minor' : 'fix'; };
   const KL = { major: 'Major update', minor: 'Minor update', fix: 'Bug fixes' };
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const fmtDate = d => { try { return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch { return d || ''; } };
-  const U = { reg: null, installed: null, latest: null, phase: 'idle', reason: '', done: 0, total: 0, manual: false, installing: false, checking: false, last: 0, offline: false, supported: false };
-  const ed = $('#editorScreen'), pop = $('#updPop') || (() => {
+  const relsOf = m => m ? [{ version: m.version, type: m.type, date: m.date, notes: m.notes || [] }, ...(m.history || [])] : [];
+  const between = (m, from, to) => relsOf(m).filter(r => cmp(r.version, from) > 0 && cmp(r.version, to) <= 0);
+  /* technical reasons from the worker become plain language; nothing here ever implies data was touched */
+  const why = r => /Verification|Incomplete|Empty|different release|manifest/i.test(r || '') ? 'The new files didn’t verify, so nothing was changed. Your current version keeps working.' : /HTTP|fetch|network|Failed/i.test(r || '') ? 'Couldn’t download the update. Your current version keeps working.' : (r || 'Your current version keeps working.');
+  const U = { reg: null, installed: STAMP || null, latest: null, phase: 'idle', reason: '', done: 0, total: 0, manual: false, installing: false, checking: false, last: 0, offline: false, supported: false, swapped: '' };
+
+  /* version labels everywhere are written from the one stamp: nothing in the markup carries a number */
+  const paintVersion = () => {
+    const v = U.installed; if (!v || v === '0.0.0') return;
+    const hv = $('#heroVer'), av = $('#aboutVer'), ev = $('#updInstalled');
+    if (hv) hv.textContent = 'Version ' + v; if (av) av.textContent = 'VOID ' + v; if (ev) ev.textContent = v;
+  };
+  paintVersion();
+
+  const ed = $('#editorScreen'), dock = $('#dock') || document.body;
+  const pop = $('#updPop') || (() => {
     const d = document.createElement('div'); d.id = 'updPop'; d.className = 'upd-pop'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
-    d.innerHTML = '<div class="up-row"><div class="up-ic"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></div><div class="up-t"><b id="upT"></b><small id="upS"></small></div><span class="up-chip" id="upK"></span></div><div class="up-bar" id="upBar"><i></i></div><div class="up-act"><button type="button" class="up-link" id="upMore">What’s new</button><span></span><button type="button" id="upLater">Later</button><button type="button" id="upGo">Update now</button></div>';
-    document.body.appendChild(d); return d; })();
+    d.innerHTML = '<div class="up-row"><div class="up-ic" aria-hidden="true"><svg class="ic"><use href="#i-download"/></svg></div><div class="up-t"><b id="upT"></b><small id="upS"></small></div><span class="up-chip" id="upK"></span></div>'
+      + '<div class="wv" id="upBar" aria-hidden="true"><div class="wv-fill"><i></i></div><span class="wv-end"></span></div>'
+      + '<div class="up-act"><button type="button" class="up-link" id="upMore">What’s new</button><span></span><button type="button" id="upLater">Later</button><button type="button" id="upGo">Update now</button></div>';
+    dock.appendChild(d); return d; })();
   const ov = (() => { const d = document.createElement('div'); d.id = 'updOv'; d.className = 'upd-ov'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'uoT');
-    d.innerHTML = '<div class="uo-card"><div class="uo-ring" id="uoRing" aria-hidden="true"></div><b id="uoT"></b><small id="uoS"></small><button type="button" id="uoX" hidden>Close</button></div>'; document.body.appendChild(d); return d; })();
+    d.innerHTML = '<div class="uo-card"><div class="uo-mark" id="uoMark" aria-hidden="true"><span class="uo-disc"><span class="uo-liq b"></span><span class="uo-liq f"></span></span>'
+      + '<svg class="uo-glyph" viewBox="0 0 24 24"><use href="#i-logo"/></svg><svg class="uo-ck" viewBox="0 0 24 24"><path d="m5.5 12.8 4.2 4.2L18.5 7.6"/></svg><svg class="uo-bang" viewBox="0 0 24 24"><path d="M12 6.5v7M12 17.4v.1"/></svg></div>'
+      + '<b id="uoT"></b><small id="uoS"></small><ol class="uo-steps" id="uoSteps"><li>Saving your notes</li><li>Switching versions</li><li>Restarting VOID</li></ol><button type="button" id="uoX" hidden>Close</button></div>';
+    document.body.appendChild(d); return d; })();
   const wn = (() => { const d = document.createElement('div'); d.id = 'updWn'; d.className = 'upd-wn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'updWnT');
-    d.innerHTML = '<div class="wn-card"><div class="wn-top"><span class="wn-ok" id="updWnIc" aria-hidden="true">✓</span><div><b id="updWnT"></b><small id="updWnD"></small></div></div><ul class="wn-list" id="updWnL"></ul><button type="button" class="btn primary" id="updWnDone">Done</button></div>'; document.body.appendChild(d); return d; })();
+    d.innerHTML = '<div class="wn-card"><span class="wn-grab" aria-hidden="true"></span><div class="wn-top"><span class="wn-ok" id="updWnIc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.8 4.2 4.2L18.5 7.6"/></svg></span><div><b id="updWnT"></b><small id="updWnD"></small></div></div>'
+      + '<div class="wn-body" id="updWnL"></div><div class="wn-acts"><button type="button" class="btn primary" id="updWnGo" hidden>Update now</button><button type="button" class="btn" id="updWnDone">Done</button><button type="button" class="wn-link" id="updWnHist">Update history</button></div></div>'; document.body.appendChild(d); return d; })();
 
   /* ---- talking to the service worker ---- */
   const ask = (w, msg, ms = 1800) => new Promise(res => {
@@ -4114,8 +4307,9 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
     try { w.postMessage(msg, [ch.port2]); } catch { clearTimeout(t); res(null); }
   });
   const getInstalled = async () => {
+    if (STAMP) { U.installed = STAMP; return STAMP; }
     const s = await ask(U.reg && U.reg.active, { type: 'GET_STATE' });
-    U.installed = s ? (s.active || s.version) : '0.0.0';   /* an older service worker that can't answer is treated as the pre-update-system version */
+    U.installed = s ? (s.active || s.version) : '0.0.0';   /* unstamped dev copy: fall back to the worker's answer */
     return U.installed;
   };
   const fetchLatest = async () => {
@@ -4127,67 +4321,90 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
   };
   const fetchInstalledManifest = async () => { try { const r = await fetch('version.json'); if (r.ok) return await r.json(); } catch {} return null; };
   const newer = () => !!(U.latest && U.installed && cmp(U.latest.version, U.installed) > 0);
+  /* another window already switched versions: this one keeps running its own files until the user reloads it */
+  const checkSwapped = async () => {
+    const s = await ask(U.reg && U.reg.active, { type: 'GET_STATE' });
+    U.swapped = (s && s.active && U.installed && cmp(s.active, U.installed) > 0) ? s.active : '';
+    return U.swapped;
+  };
 
   /* ---- state ---- */
   function setPhase(p, reason) { U.phase = p; U.reason = reason || ''; render(); queuePrompt(); }
   function render() {
-    const sub = $('#updSub'), ib = $('#updInstallBtn'); if (!sub) return;
-    const v = U.latest && U.latest.version, n = newer();
-    ib.hidden = !(n && U.phase === 'ready');
+    const sub = $('#updSub'), ib = $('#updInstallBtn'), bd = $('#updBadge'); if (!sub) return;
+    const v = U.latest && U.latest.version, n = newer(), inst = U.installed && U.installed !== '0.0.0' ? U.installed : '';
+    const tail = inst ? ' · Installed ' + inst : '';
+    ib.hidden = !(n && U.phase === 'ready' && !U.installing);
     if (!ib.hidden) $('#updInstallT').textContent = 'Install VOID ' + v;
     let t;
     if (!U.supported) t = 'Available in the installed or hosted app';
     else if (U.installing) t = 'Installing…';
-    else if (U.checking) t = 'Checking…';
-    else if (n && U.phase === 'ready') t = 'VOID ' + v + ' is ready to install';
-    else if (n && U.phase === 'preparing') t = 'Downloading VOID ' + v + (U.total ? ' (' + U.done + ' of ' + U.total + ')' : '…');
-    else if (n && U.phase === 'failed') t = 'Couldn’t prepare VOID ' + v + '. Tap to retry';
-    else if (U.offline) t = 'You’re offline. Showing VOID ' + (U.installed || '') ;
-    else t = 'VOID ' + (U.installed && U.installed !== '0.0.0' ? U.installed : '') + ' · Up to date';
-    sub.textContent = t.replace('  ', ' ');
-    const hv = $('#heroVer'), av = $('#aboutVer');
-    if (U.installed && U.installed !== '0.0.0') { if (hv) hv.textContent = 'Version ' + U.installed; if (av) av.textContent = 'VOID ' + U.installed; }
+    else if (U.checking) t = 'Checking…' + tail;
+    else if (U.swapped) t = 'VOID ' + U.swapped + ' is installed. Reload to use it';
+    else if (n && U.phase === 'ready') t = 'VOID ' + v + ' is ready' + tail;
+    else if (n && U.phase === 'preparing') t = 'Downloading VOID ' + v + (U.total ? ' (' + U.done + ' of ' + U.total + ')' : '…') + tail;
+    else if (n && U.phase === 'failed') t = 'Couldn’t prepare VOID ' + v + '. Tap to retry' + tail;
+    else if (U.offline) t = 'You’re offline' + tail;
+    else t = inst ? 'Installed ' + inst + ' · Up to date' : 'Up to date';
+    sub.textContent = t;
+    if (bd) bd.hidden = !(U.supported && (n || U.swapped) && !U.installing);
+    paintVersion();
     paintPop();
   }
 
   /* ---- compact popup (never over the editor, a sheet, the player or another card) ---- */
-  let popOn = false, ticker = 0;
+  let popOn = false, ticker = 0, lastKey = '';
   const blocked = () => ed.classList.contains('open') || document.hidden || U.installing
-    || !!document.querySelector('.vp:not(.out),.sheet.open,#onboard.open,#tour.open,#wn.open,.guide.open,#xfer.show,#updOv.show,#updWn.show,.att-view');
-  const wantPop = () => newer() && ['preparing', 'ready', 'failed'].includes(U.phase) && (U.manual || (st.dismissed !== U.latest.version && U.phase !== 'failed'));
+    || !!document.querySelector('.vp:not(.out),.sheet.open,#onboard.open,#tour.open,#wn.open,.guide.open,.picker.open,#installHero.open,#updOv.show,#updWn.show,.att-view');
+  const wantPop = () => U.swapped ? !st.reloadLater : (newer() && ['preparing', 'ready', 'failed'].includes(U.phase) && (U.manual || (st.dismissed !== U.latest.version && U.phase !== 'failed')));
   function paintPop() {
     const show = wantPop() && !blocked();
     if (show) {
-      const v = U.latest.version, k = kindOf(U.installed, v, U.latest.type), ready = U.phase === 'ready', fail = U.phase === 'failed';
-      $('#upT').textContent = fail ? 'Couldn’t prepare the update' : 'VOID ' + v + ' is available';
-      $('#upS').textContent = fail ? (U.reason || 'Your current version keeps working.') : ready ? 'Ready to install. Your notes stay safe' : (U.total ? 'Downloading ' + U.done + ' of ' + U.total + ' files' : 'Getting ready…');
-      $('#upK').textContent = KL[k] || 'Update'; $('#upK').hidden = fail;
-      const bar = $('#upBar'); bar.className = 'up-bar' + (fail || ready ? ' off' : U.total ? '' : ' ind'); bar.firstChild.style.width = U.total ? Math.round(U.done / U.total * 100) + '%' : '';
-      const go = $('#upGo'); go.disabled = !ready && !fail; go.textContent = fail ? 'Retry' : ready ? 'Update now' : 'Preparing…';
-      $('#upLater').textContent = fail ? 'Close' : 'Later'; $('#upMore').hidden = fail;
+      const sw = !!U.swapped, v = sw ? U.swapped : U.latest.version, k = sw ? '' : kindOf(U.installed, v, U.latest.type), ready = sw || U.phase === 'ready', fail = !sw && U.phase === 'failed';
+      const pct = U.total ? Math.max(.06, Math.min(1, U.done / U.total)) : 0;
+      const key = [sw, v, U.phase, U.done, U.total, U.reason, k].join('|');
+      if (key !== lastKey) {
+        lastKey = key;
+        $('#upT').textContent = sw ? 'VOID ' + v + ' is installed' : fail ? 'Couldn’t prepare the update' : 'VOID ' + v + ' is available';
+        $('#upS').textContent = sw ? 'Reload this window to use it' : fail ? why(U.reason) : ready ? 'Ready to install. Your notes stay safe' : (U.total ? 'Downloading · ' + U.done + ' of ' + U.total + ' files' : 'Getting ready…');
+        $('#upK').textContent = KL[k] || 'Update'; $('#upK').hidden = fail || sw; $('#upK').dataset.k = k;
+        const bar = $('#upBar'); bar.className = 'wv' + (fail || ready ? ' off' : U.total ? '' : ' ind'); bar.style.setProperty('--p', pct.toFixed(3));
+        const go = $('#upGo'); go.disabled = !ready && !fail; go.textContent = sw ? 'Reload' : fail ? 'Retry' : ready ? 'Update now' : 'Preparing…';
+        $('#upLater').textContent = fail ? 'Close' : 'Later'; $('#upMore').hidden = fail || sw;
+        pop.classList.toggle('is-ready', ready && !fail); pop.classList.toggle('is-fail', fail);
+      }
     }
-    pop.classList.toggle('show', show); popOn = show;
+    if (show !== popOn) { pop.classList.toggle('show', show); popOn = show; }
   }
-  function queuePrompt() { clearInterval(ticker); if (wantPop()) ticker = setInterval(() => { paintPop(); if (!wantPop()) clearInterval(ticker); }, 1500); }
-  $('#upLater').onclick = () => { if (U.latest) { st.dismissed = U.latest.version; save(); } U.manual = false; paintPop(); queuePrompt(); };
-  $('#upGo').onclick = () => { if (U.phase === 'failed') { U.manual = true; check({ manual: true }); } else installNow(); };
-  $('#upMore').onclick = () => showNotes(U.latest, 'preview');
+  /* poll only while a notification is wanted but something else (editor, sheet…) is in the way */
+  function queuePrompt() { clearInterval(ticker); if (wantPop() && !popOn) ticker = setInterval(() => { paintPop(); if (popOn || !wantPop()) clearInterval(ticker); }, 1500); }
+  const reloadClean = () => { const u = new URL(location.href); ['action', 'title', 'text', 'url', 'note'].forEach(k => u.searchParams.delete(k)); location.replace(u.href); };
+  $('#upLater').onclick = () => { if (U.swapped) st.reloadLater = 1; else if (U.latest) st.dismissed = U.latest.version; save(); U.manual = false; lastKey = ''; paintPop(); queuePrompt(); };
+  $('#upGo').onclick = () => { if (U.swapped) { try { window.dispatchEvent(new Event('pagehide')); } catch {} reloadClean(); } else if (U.phase === 'failed') { U.manual = true; check({ manual: true }); } else installNow(); };
+  $('#upMore').onclick = () => showNotes(between(U.latest, U.installed || '0.0.0', U.latest.version).length ? between(U.latest, U.installed || '0.0.0', U.latest.version) : [relsOf(U.latest)[0]], 'preview');
 
   /* ---- what's new ---- */
-  const wnClose = () => { wn.classList.remove('show'); };
-  function showNotes(rel, mode) {
-    if (!rel) return;
-    const done = mode === 'installed';
+  const wnClose = () => { wn.classList.remove('show'); if (wn._back) { try { wn._back.focus({ preventScroll: true }); } catch {} wn._back = null; } };
+  function showNotes(rels, mode) {
+    rels = [].concat(rels).filter(r => r && r.notes); if (!rels.length) return;
+    const done = mode === 'installed', top = rels[0], ready = !done && U.phase === 'ready' && newer() && !U.installing;
     $('#updWnIc').hidden = !done;
-    $('#updWnT').textContent = done ? 'VOID updated to ' + rel.version : 'What’s new in ' + rel.version;
-    $('#updWnD').textContent = (KL[rel.type] || '') + (rel.date ? ' · ' + fmtDate(rel.date) : '');
-    $('#updWnL').innerHTML = rel.notes.map(x => '<li>' + safe(x) + '</li>').join('');
-    $('#updWnDone').textContent = done ? 'Done' : 'Close';
-    wn.classList.add('show'); $('#updWnDone').focus();
+    $('#updWnT').textContent = done ? 'VOID updated to ' + top.version : 'What’s new in ' + top.version;
+    $('#updWnD').textContent = (KL[top.type] || '') + (top.date ? ' · ' + fmtDate(top.date) : '');
+    $('#updWnL').innerHTML = rels.map((r, i) => '<section class="wn-rel" style="--i:' + i + '">' + (rels.length > 1 ? '<h4>VOID ' + safe(r.version) + '<span class="rel-tag k-' + safe(r.type) + '">' + (KL[r.type] || 'Update') + '</span></h4>' : '')
+      + '<ul class="wn-list">' + r.notes.map((x, j) => '<li style="--j:' + (i * 4 + j) + '">' + safe(x) + '</li>').join('') + '</ul></section>').join('');
+    $('#updWnGo').hidden = !ready; $('#updWnDone').textContent = done ? 'Done' : ready ? 'Not now' : 'Close';
+    $('#updWnHist').hidden = false; $('#updWnL').scrollTop = 0;
+    wn._back = document.activeElement; wn.classList.add('show'); const card = wn.firstElementChild; card.tabIndex = -1; card.focus({ preventScroll: true });   /* dialog title is announced via aria-labelledby */
   }
   $('#updWnDone').onclick = wnClose;
+  $('#updWnGo').onclick = () => { wnClose(); installNow(); };
+  $('#updWnHist').onclick = () => { wnClose(); openScreen('historyScreen'); renderHistory(); };
   wn.addEventListener('click', e => { if (e.target === wn) wnClose(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (wn.classList.contains('show')) wnClose(); else if (popOn) $('#upLater').click(); } });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (wn.classList.contains('show')) wnClose(); else if (ov.classList.contains('show') && !$('#uoX').hidden) $('#uoX').click(); else if (popOn) $('#upLater').click();
+  });
 
   /* ---- tracking a prepared update ---- */
   function watch(w) {
@@ -4195,6 +4412,7 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
     w.addEventListener('statechange', () => { if (w.state === 'installed') track(); else if (w.state === 'redundant' && U.phase === 'preparing') setPhase('failed', U.reason || 'The new files could not be verified'); });
   }
   async function track() {
+    if (!U.latest) return;   /* a worker finished installing before any check: the next check will pick it up */
     const reg = U.reg, want = U.latest.version;
     const s = await ask(reg.waiting, { type: 'GET_STATE' });
     if (s && s.version === want && s.complete) return setPhase('ready');
@@ -4216,6 +4434,7 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
     U.checking = true; if (o.manual) U.manual = true; render();
     try {
       if (!U.installed) await getInstalled();
+      if (await checkSwapped()) { U.checking = false; render(); queuePrompt(); if (o.manual) toast('VOID ' + U.swapped + ' is installed. Reload to use it'); return; }
       try { U.latest = await fetchLatest(); U.offline = false; }
       catch { U.offline = true; U.checking = false; render(); if (o.manual) toast(navigator.onLine === false ? 'You’re offline. Try again when connected.' : 'Couldn’t reach the update server. Try again later.', 'warn'); return; }
       U.last = Date.now();
@@ -4227,47 +4446,69 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
   window.__updCheck = check;
 
   /* ---- installing (only ever started by the user) ---- */
-  const ovShow = (t, s, mode, close) => { $('#uoT').textContent = t; $('#uoS').textContent = s || ''; const r = $('#uoRing'); r.className = 'uo-ring' + (mode ? ' ' + mode : ''); r.textContent = mode === 'ok' ? '✓' : mode === 'err' ? '!' : ''; $('#uoX').hidden = !close; ov.classList.add('show'); if (close) $('#uoX').focus(); };
+  const STEPS = [...ov.querySelectorAll('#uoSteps li')], mark = $('#uoMark');
+  const ovShow = (t, s, mode, close, step) => {
+    $('#uoT').textContent = t; $('#uoS').textContent = s || '';
+    mark.className = 'uo-mark' + (mode ? ' ' + mode : ''); mark.style.setProperty('--p', mode === 'ok' ? 1 : (step == null ? 0 : (step + .35) / 3).toFixed(3));
+    STEPS.forEach((li, i) => { li.className = mode === 'ok' ? 'done' : mode === 'err' ? (i < (step || 0) ? 'done' : '') : step == null ? '' : i < step ? 'done' : i === step ? 'on' : ''; });
+    $('#uoSteps').hidden = mode === 'err';
+    $('#uoX').hidden = !close; ov.classList.add('show'); const oc = ov.firstElementChild; oc.tabIndex = -1; oc.focus({ preventScroll: true });
+  };
   $('#uoX').onclick = () => ov.classList.remove('show');
   async function installNow() {
     if (U.installing || U.phase !== 'ready' || !newer()) return;
-    U.installing = true; paintPop(); render();
-    const v = U.latest.version;
-    ovShow('Installing VOID ' + v + '…', 'Your notes are being saved first');
+    U.installing = true; lastKey = ''; paintPop(); render();
+    const v = U.latest.version, from = U.installed; let step = 0;
     try {
+      ovShow('Installing VOID ' + v, 'Your current version stays active until this finishes', '', false, 0);
       try { window.dispatchEvent(new Event('pagehide')); } catch {}        /* saves an open note and flushes storage */
-      await wait(350);
+      await wait(600);
+      step = 1; ovShow('Installing VOID ' + v, 'Switching to the verified files', '', false, 1);
       const reg = U.reg; let w = null;
       for (const c of [reg.waiting, reg.active]) { const s = await ask(c, { type: 'GET_STATE' }); if (s && s.version === v && s.complete) { w = c; break; } }
       if (!w) throw new Error('The prepared update is no longer available.');
       const swap = new Promise(res => navigator.serviceWorker.addEventListener('controllerchange', res, { once: true }));
       const r = await ask(w, { type: 'ACTIVATE_RELEASE' }, 8000);
       if (!r || !r.ok) throw new Error('The update could not be activated.');
-      st.pendingNotes = v; save();
+      st.pendingNotes = v; st.pendingFrom = from; save();
       await Promise.race([swap, wait(3500)]);
+      step = 2; ovShow('Installing VOID ' + v, 'Almost done', '', false, 2);
+      await wait(600);
       ovShow('VOID ' + v + ' installed', 'Restarting…', 'ok');
-      await wait(650);
-      location.reload();
+      await wait(1000);
+      reloadClean();
     } catch (e) {
-      U.installing = false; delete st.pendingNotes; save();
-      ovShow('Update not installed', 'Your current version keeps working and nothing was changed. ' + ((e && e.message) || ''), 'err', true);
+      U.installing = false; delete st.pendingNotes; delete st.pendingFrom; save();
+      ovShow('Update not installed', 'Your current version keeps working and nothing was changed. ' + ((e && e.message) || ''), 'err', true, step);
       render();
     }
   }
-  $('#updInstallBtn').onclick = installNow;
-  $('#updCheckBtn').onclick = () => { if (U.phase === 'ready' && newer()) return installNow(); U.manual = true; if (U.phase === 'failed') U.phase = 'idle'; check({ manual: true }); };
+  $('#updInstallBtn').onclick = () => showNotes(between(U.latest, U.installed || '0.0.0', U.latest.version).length ? between(U.latest, U.installed || '0.0.0', U.latest.version) : [relsOf(U.latest)[0]], 'preview');
+  $('#updCheckBtn').onclick = () => {
+    if (U.swapped) return $('#upGo').click();
+    if (U.phase === 'ready' && newer()) return $('#updInstallBtn').click();
+    U.manual = true; if (U.phase === 'failed') U.phase = 'idle'; check({ manual: true });
+  };
 
   /* ---- history ---- */
   async function renderHistory() {
-    const box = $('#historyList'); box.innerHTML = '';
+    const box = $('#historyList'), hero = $('#historyHero'); box.innerHTML = '';
     const m = (await fetchInstalledManifest()) || U.latest;
+    const inst = U.installed, n = newer(), v = U.latest && U.latest.version;
+    if (hero) {
+      hero.className = 'hs-hero' + (n ? ' has-new' : '');
+      hero.innerHTML = '<span class="hs-k">Installed</span><b>' + safe(inst || '') + '</b><small>' + (U.swapped ? 'VOID ' + safe(U.swapped) + ' is installed. Reload to use it' : n ? 'VOID ' + safe(v) + ' ' + (U.phase === 'ready' ? 'is ready to install' : 'is available') : 'You’re on the latest version') + '</small>'
+        + (n && U.phase === 'ready' ? '<button type="button" class="btn primary" id="hsGo">Install VOID ' + safe(v) + '</button>' : '');
+      const go = $('#hsGo'); if (go) go.onclick = () => $('#updInstallBtn').click();
+    }
     if (!m) { box.innerHTML = '<p class="page-sub">History isn’t available yet. Open VOID once while online.</p>'; return; }
-    const list = [{ version: m.version, type: m.type, date: m.date, notes: m.notes }, ...(m.history || [])];
-    if (newer() && !list.some(r => r.version === U.latest.version)) list.unshift(U.latest);
-    box.innerHTML = list.map(r => {
-      const inst = r.version === U.installed, avail = newer() && r.version === U.latest.version;
-      return `<article class="rel${inst ? ' cur' : ''}"><div class="rel-h"><b>VOID ${safe(r.version)}</b><span class="rel-tag">${KL[r.type] || 'Update'}</span>${inst ? '<span class="rel-tag on">Installed</span>' : ''}${avail ? '<span class="rel-tag">Available</span>' : ''}<small>${safe(fmtDate(r.date))}</small></div><ul class="wn-list">${(r.notes || []).map(x => '<li>' + safe(x) + '</li>').join('')}</ul></article>`;
-    }).join('');
+    const list = relsOf(m);
+    if (n && !list.some(r => r.version === v)) list.unshift(relsOf(U.latest)[0]);
+    box.innerHTML = '<div class="rel-list">' + list.map((r, i) => {
+      const cur = r.version === inst, avail = n && r.version === v;
+      return `<article class="rel${cur ? ' cur' : ''}${avail ? ' new' : ''}" style="--i:${i}"><div class="rel-h"><b>VOID ${safe(r.version)}</b><span class="rel-tag k-${safe(r.type)}">${KL[r.type] || 'Update'}</span>${cur ? '<span class="rel-tag on">Installed</span>' : ''}${avail ? '<span class="rel-tag av">Available</span>' : ''}</div>`
+        + `<small class="rel-d">${fmtDate(r.date)}</small><ul class="rel-n">${(r.notes || []).map(x => '<li>' + safe(x) + '</li>').join('')}</ul></article>`;
+    }).join('') + '</div>';
   }
   $('#updHistoryBtn').onclick = () => { openScreen('historyScreen'); renderHistory(); };
   $('#historyBack').onclick = () => openScreen('settingsScreen');
@@ -4275,12 +4516,15 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
   /* ---- start up ---- */
   async function afterInstall() {
     const inst = U.installed; if (!inst || inst === '0.0.0') return;
-    const need = st.pendingNotes === inst || (st.seen && cmp(inst, st.seen) > 0);
+    const from = st.pendingFrom || st.seen, need = st.pendingNotes === inst || (st.seen && cmp(inst, st.seen) > 0);
     if (need) {
       const m = await fetchInstalledManifest();
-      if (m && m.version === inst) { const t = setInterval(() => { if (!blocked()) { clearInterval(t); showNotes(m, 'installed'); } }, 800); }
+      if (m && m.version === inst) {
+        const rels = from ? between(m, from, inst) : [];
+        const t = setInterval(() => { if (!blocked()) { clearInterval(t); showNotes(rels.length ? rels : [relsOf(m)[0]], 'installed'); } }, 800);
+      }
     }
-    delete st.pendingNotes; st.seen = inst; save();
+    delete st.pendingNotes; delete st.pendingFrom; delete st.reloadLater; st.seen = inst; save();
   }
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     U.supported = true; render();
@@ -4288,10 +4532,11 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
       try {
         U.reg = await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' });
       } catch { U.supported = false; render(); return; }
+      if (!U.reg) { U.supported = false; render(); return; }
       navigator.serviceWorker.addEventListener('message', e => {
         const d = e.data; if (!d || d.type !== 'VOID_UPDATE' || !U.latest || d.version !== U.latest.version) return;
         if (d.phase === 'progress') { U.done = d.done; U.total = d.total; if (U.phase !== 'ready') { U.phase = 'preparing'; render(); queuePrompt(); } }
-        else if (d.phase === 'failed') { U.reason = d.reason || ''; }
+        else if (d.phase === 'failed') { U.reason = d.reason || ''; if (U.phase === 'preparing') setPhase('failed', U.reason); }
       });
       U.reg.addEventListener('updatefound', () => { watch(U.reg.installing); });
       await navigator.serviceWorker.ready;
@@ -4303,6 +4548,20 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
       addEventListener('online', () => check());
     });
   } else render();
+})();
+
+/* ============ Segmented controls: a thumb that glides between options ============ */
+(() => {
+  const segs = [...document.querySelectorAll('.set-page .seg-mini')];
+  segs.forEach(seg => {
+    const th = document.createElement('i'); th.className = 'thumb nomove'; seg.prepend(th);
+    let raf = 0;
+    const place = () => { raf = 0; const on = seg.querySelector('button.on'); if (!on || !on.offsetWidth) return; th.style.setProperty('--x', on.offsetLeft + 'px'); th.style.setProperty('--w', on.offsetWidth + 'px'); requestAnimationFrame(() => th.classList.remove('nomove')); };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
+    new MutationObserver(queue).observe(seg, { attributes: true, subtree: true, attributeFilter: ['class'] });
+    if ('ResizeObserver' in window) new ResizeObserver(() => { th.classList.add('nomove'); queue(); }).observe(seg);
+    queue();
+  });
 })();
 
 /* ============ v0.6.2 FEATURES ============ */
@@ -4392,8 +4651,8 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
       if (++tries < 2) { raf = requestAnimationFrame(settle); return; }
       tOpen = true; tour.classList.add('open'); tour.setAttribute('aria-hidden', 'false');
       const re = () => { if (tOpen && !place()) end(false); };
-      addEventListener('resize', re); addEventListener('scroll', re, true); const ro = window.ResizeObserver ? new ResizeObserver(re) : null; ro && ro.observe(el);
-      tCleanup = () => { removeEventListener('resize', re); removeEventListener('scroll', re, true); ro && ro.disconnect(); };
+      addEventListener('resize', re); addEventListener('scroll', re, { capture: true, passive: true }); const ro = window.ResizeObserver ? new ResizeObserver(re) : null; ro && ro.observe(el);
+      tCleanup = () => { removeEventListener('resize', re); removeEventListener('scroll', re, { capture: true }); ro && ro.disconnect(); };
       place(); $('#tNext').onclick = () => end(true); $('#tSkip').onclick = () => end(true); setTimeout(() => $('#tNext').focus({ preventScroll: true }), 50);
     };
     settle(); tOpen = tOpen || false;
@@ -4442,7 +4701,7 @@ window.__xfer = (o) => {
   let el = document.getElementById('xfer'); if (el) el.remove();
   el = document.createElement('div'); el.id = 'xfer'; el.className = 'xfer busy'; el.setAttribute('role', 'status');
   el.innerHTML = '<div class="xf-ic"><i></i><i></i><i></i></div><div class="xf-t"><b></b><small></small></div><div class="xf-a"></div><span class="xf-bar" aria-hidden="true"></span>';
-  document.querySelector('.app, body').appendChild(el);
+  (document.getElementById('dock') || document.body).appendChild(el);
   const T = el.querySelector('b'), S = el.querySelector('small'), A = el.querySelector('.xf-a'); let timer = 0;
   const set = (c, t, sub) => { el.className = 'xfer ' + c + ' show'; T.textContent = t; S.textContent = sub || ''; };
   const hide = () => { el.classList.remove('show'); setTimeout(() => el.remove(), 320); };
@@ -4628,7 +4887,13 @@ window.__xfer = (o) => {
   const openWn = () => { if (left() <= 0) { paintRow(); return; } paintCount(); wn.classList.add('open'); wn.setAttribute('aria-hidden', 'false'); setTimeout(() => $('#wnGo').focus({ preventScroll: true }), 80); };
   $('#wnGo').onclick = closeWn;
   $('#wnRow').onclick = openWn;
-  setInterval(() => { if (document.hidden) return; if (wn.classList.contains('open')) paintCount(); if ($('#settingsScreen').classList.contains('open')) paintRow(); }, 1000);
+  /* Tick once a second only while the countdown is actually on screen; otherwise idle at 30s and never while hidden. */
+  const tickWn = () => {
+    const live = !document.hidden && (wn.classList.contains('open') || $('#settingsScreen').classList.contains('open'));
+    if (!document.hidden) { if (wn.classList.contains('open')) paintCount(); if ($('#settingsScreen').classList.contains('open')) paintRow(); }
+    setTimeout(tickWn, live ? 1000 : 30000);
+  };
+  setTimeout(tickWn, 1000);
   if (!rec || rec.id !== REL) {
     if (hasOnboarded()) { rec = { id: REL, at: Date.now() }; saveRec(); setTimeout(() => { if (!document.querySelector('#tour.open') && !$('#onboard').classList.contains('open')) openWn(); }, 900); }
     else { rec = { id: REL, at: 0 }; saveRec(); }

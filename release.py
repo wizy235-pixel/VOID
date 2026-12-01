@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
-"""Publish a new VOID release in one command. You never edit sw.js or version.json by hand.
+"""Publish a new VOID release in one command. version.json is the ONE place a version number lives.
 
   python3 release.py fix   "Fixed the search box"
   python3 release.py minor "New folder colours" "Faster startup"
   python3 release.py major "A brand new look"
+  python3 release.py            re-stamp + re-hash the current release (run this after editing index.html)
+  python3 release.py --check    verify everything is in sync, change nothing (exit 1 if not)
 
-It bumps the version (fix = 1.2.0 -> 1.2.1, minor -> 1.3.0, major -> 2.0.0), sets today's date,
-moves the old release into the history, updates sw.js, and writes the SHA-256 of every file.
-Then upload ALL the files (index.html, sw.js, version.json, manifest.webmanifest, icons) to GitHub together.
-Run it with no arguments to only refresh the file hashes (use this after editing index.html)."""
+A release bumps the version (fix = 1.1.0 -> 1.1.1, minor -> 1.2.0, major -> 2.0.0), sets today's date and moves the
+old release into the history. The version is then stamped into sw.js and into index.html (<meta name="void-version">),
+and the SHA-256 of every shipped file is written to version.json. Upload ALL files to GitHub together."""
 import hashlib, json, re, sys, pathlib, datetime
 root = pathlib.Path(__file__).parent
-vp, sp = root / 'version.json', root / 'sw.js'
+vp, sp, hp = root / 'version.json', root / 'sw.js', root / 'index.html'
+SEMVER = re.compile(r'^\d+\.\d+\.\d+$')
+SW_RE = re.compile(r"(const VERSION = ')([^']*)(')")
+META_RE = re.compile(r'(<meta name="void-version" content=")([^"]*)(">)')
+SHIP = [('index.html', False), ('manifest.webmanifest', False), ('icon-192.png', True), ('icon-512.png', True), ('icon-maskable-512.png', True), ('apple-touch-icon.png', True)]
 man = json.loads(vp.read_text(encoding='utf-8'))
-sw = sp.read_text(encoding='utf-8')
-cur = re.search(r"const VERSION = '([^']+)'", sw).group(1)
 args = sys.argv[1:]
+check = args == ['--check']
+if check: args = []
+def fail(msg): sys.exit('release.py: ' + msg)
+if not SEMVER.match(man.get('version', '')): fail('version.json has no valid "version"')
+cur = man['version']
 if args:
     kind, notes = args[0], args[1:]
     if kind not in ('major', 'minor', 'fix') or not notes: sys.exit(__doc__)
@@ -24,15 +32,23 @@ if args:
     old = {k: man[k] for k in ('version', 'type', 'date', 'notes')}
     man.update(version=new, type=kind, date=datetime.date.today().isoformat(), notes=notes)
     man['history'] = [old] + man.get('history', [])
-    sw = sw.replace(f"const VERSION = '{cur}'", f"const VERSION = '{new}'")
-    sp.write_text(sw, encoding='utf-8'); cur = new
-if cur != man['version']: sys.exit(f"sw.js VERSION {cur} does not match version.json {man['version']}")
+    cur = new
+sw, html = sp.read_text(encoding='utf-8'), hp.read_text(encoding='utf-8')
+if not SW_RE.search(sw): fail('sw.js has no "const VERSION = \'x\'" line')
+if not META_RE.search(html): fail('index.html has no <meta name="void-version" content="..."> tag')
+sw2, html2 = SW_RE.sub(lambda m: m.group(1) + cur + m.group(3), sw, 1), META_RE.sub(lambda m: m.group(1) + cur + m.group(3), html, 1)
 files = []
-for path, optional in [('index.html', False), ('manifest.webmanifest', False), ('icon-192.png', True), ('icon-512.png', True), ('icon-maskable-512.png', True), ('apple-touch-icon.png', True)]:
+for path, optional in SHIP:
     p = root / path
-    if p.exists(): files.append({'path': path, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()})
-    elif not optional: sys.exit(f'missing required file {path}')
+    data = html2.encode('utf-8') if path == 'index.html' else (p.read_bytes() if p.exists() else None)
+    if data is not None: files.append({'path': path, 'sha256': hashlib.sha256(data).hexdigest()})
+    elif not optional: fail(f'missing required file {path}')
     else: files.append({'path': path, 'optional': True})
 man['files'] = files
-vp.write_text(json.dumps(man, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+out = json.dumps(man, indent=2, ensure_ascii=False) + '\n'
+if check:
+    bad = [n for n, ok in (('sw.js VERSION', sw == sw2), ('index.html void-version', html == html2), ('version.json hashes', vp.read_text(encoding='utf-8') == out)) if not ok]
+    if bad: sys.exit('Out of sync: ' + ', '.join(bad) + '. Run: python3 release.py')
+    print(f'OK. VOID {cur} is consistent across version.json, sw.js, index.html and file hashes.'); sys.exit(0)
+sp.write_text(sw2, encoding='utf-8'); hp.write_text(html2, encoding='utf-8'); vp.write_text(out, encoding='utf-8')
 print(f'Release {cur} ready ({man["type"]}, {man["date"]}). Upload every file to GitHub together.')
