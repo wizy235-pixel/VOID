@@ -1,21 +1,21 @@
 {
   "id": "void-experimental",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "minApp": "1.3.0",
   "notes": [
-    "Floating liquid tab bar, Notes-app style list and editor, compact Home, light theme, connected motion"
+    "More solid floating tab bar, Notes-app style list and editor, compact Home, light theme, connected motion"
   ],
   "files": [
     {
       "path": "xp.css",
-      "size": 43949,
-      "sha256": "95d415fe42a8c20a88f7a3bb04048b99ff36ee6d4d2660588db2516bc0220958",
+      "size": 43948,
+      "sha256": "2376fc1db14e0ba30798beade7cf72351e3a6db65a1bf6d5dc77694cb7e60b4e",
       "required": true
     },
     {
       "path": "xp.js",
       "size": 9193,
-      "sha256": "7f571e189ff0feed3d04d3db03a274b5814674fb9a6b410be2c0345c438dea19",
+      "sha256": "0b60d4bfbaec2f884fa48400e2104a0b901542ca2664c0aeed28865f7b17580a",
       "required": true
     },
     {

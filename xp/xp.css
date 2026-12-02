@@ -377,8 +377,8 @@ html[data-xp] .notes-grid .nc-date{display:inline!important;margin-right:8px;col
 html[data-xp] .editor-meta{font:500 12px/1.3 inherit!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important}
 
 /* ================= v1.8 · floating liquid tab bar (iOS style): small glass pill, sliding bubble, round action key ================= */
-html[data-xp] .bottom-nav{height:58px!important;padding:4px!important;border-radius:999px!important;background:rgba(24,19,38,.55)!important;backdrop-filter:blur(18px) saturate(1.7);-webkit-backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.14)!important;box-shadow:var(--xhi),0 16px 34px -16px rgba(0,0,0,.75)!important}
-html[data-theme=light][data-xp] .bottom-nav{background:rgba(255,255,255,.62)!important;border-color:rgba(98,71,201,.16)!important}
+html[data-xp] .bottom-nav{height:58px!important;padding:4px!important;border-radius:999px!important;background:rgba(20,16,32,.9)!important;backdrop-filter:blur(18px) saturate(1.7);-webkit-backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.14)!important;box-shadow:var(--xhi),0 16px 34px -16px rgba(0,0,0,.75)!important}
+html[data-theme=light][data-xp] .bottom-nav{background:rgba(255,255,255,.92)!important;border-color:rgba(98,71,201,.16)!important}
 html[data-xp] .nav-btn{border-radius:999px;gap:1px;font-size:10px;font-weight:600}
 html[data-xp] .nav-btn .ic{width:21px;height:21px}
 html[data-xp] .nav-indicator{border-radius:999px!important;opacity:1!important;background:rgba(255,255,255,.15)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 6px 16px -8px rgba(0,0,0,.6)!important;transition:transform .55s var(--xspring),width .55s var(--xspring)!important}

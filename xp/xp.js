@@ -114,6 +114,6 @@
     ['xpDefs', 'xpGooDefs'].forEach(i => { const d = document.getElementById(i); if (d) d.remove(); });
     delete window.VOID_XP;
   }
-  window.VOID_XP = { version: '1.8.0', mount, unmount, wave };
+  window.VOID_XP = { version: '1.8.1', mount, unmount, wave };
   mount();
 })();
