@@ -22,6 +22,7 @@
     if (!nav || ro) return;
     if ('ResizeObserver' in window) { ro = new ResizeObserver(() => dispatchEvent(new Event('resize'))); ro.observe(nav); }
     /* tactile press feedback: a tiny haptic where the device supports it, never required */
+    on(nav, 'click', e => { const i = nav.querySelector('.nav-indicator'); if (i && e.target.closest('.nav-btn') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { i.classList.remove('xp-squish'); void i.offsetWidth; i.classList.add('xp-squish'); } });
     on(nav, 'pointerdown', e => { if (e.target.closest('.nav-btn') && navigator.vibrate) try { navigator.vibrate(6); } catch (_) {} }, { passive: true });
   }
 
@@ -113,6 +114,6 @@
     ['xpDefs', 'xpGooDefs'].forEach(i => { const d = document.getElementById(i); if (d) d.remove(); });
     delete window.VOID_XP;
   }
-  window.VOID_XP = { version: '1.7.0', mount, unmount, wave };
+  window.VOID_XP = { version: '1.8.0', mount, unmount, wave };
   mount();
 })();
