@@ -1,21 +1,21 @@
 {
   "id": "void-experimental",
-  "version": "1.5.0",
+  "version": "1.7.0",
   "minApp": "1.3.0",
   "notes": [
-    "Floating note rows, liquid delete, glass segments, attachment and video expansion"
+    "Notes-app style list and editor, compact Home, liquid glass dock, light theme, connected motion"
   ],
   "files": [
     {
       "path": "xp.css",
-      "size": 38820,
-      "sha256": "0d50bb0e92793337f374176010df695d210d87f9e40442781c46e56d3d92737e",
+      "size": 41880,
+      "sha256": "08b3b03a1a33bdc555f3a9f23c8f4f295f0b4285a61fd375c28184fd75d85b53",
       "required": true
     },
     {
       "path": "xp.js",
       "size": 8929,
-      "sha256": "818d60dd137e2e5bd3359aea174a760245933ddbd7617b8b1e8f2ad568fdd425",
+      "sha256": "3e7c7f0f73dfe9a688e790a30c40f2ce1b791a50a95546b406d0d2d9404a5bdb",
       "required": true
     },
     {

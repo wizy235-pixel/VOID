@@ -344,3 +344,34 @@ html[data-xp] .seg-mini :is(.on,.active,[aria-pressed=true],[aria-checked=true])
 html[data-xp] .theme-opt{border-radius:20px;box-shadow:var(--xhi);transition:transform .45s var(--xspring),border-color .25s}
 html[data-xp] .theme-opt:active{transform:scale(.94)}
 html[data-xp] .theme-opt[aria-checked=true]{border-color:var(--xv);box-shadow:var(--xhi),0 0 0 3px var(--accent-soft)}
+
+/* ================= v1.6 · compact Home ================= */
+html[data-xp] .hx-tile{min-height:0!important;height:76px!important;border-radius:24px;gap:6px}
+html[data-xp] .hx-tile:first-child{height:auto!important}
+html[data-xp] .home-search{height:46px!important;min-height:0!important;border-radius:999px}
+html[data-xp] .hx-orb{width:130px;height:130px}
+html[data-xp] .mascot{width:46px;height:46px}
+html[data-xp] .hx-who{gap:10px}
+
+/* ================= v1.7 · Notes-app style list and editor ================= */
+html[data-xp] #notesScreen .screen-head strong{font-size:20px;letter-spacing:-.02em}
+html[data-xp] .notes-grid{display:block!important;margin:0 14px;border:1px solid var(--xo-edge);border-radius:18px;background:var(--xo-2);overflow:hidden;box-shadow:var(--xhi)}
+html[data-xp] .notes-grid .note-card{border:0!important;border-bottom:1px solid var(--xo-edge)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:11px 16px;width:auto;min-height:0}
+html[data-xp] .notes-grid .note-card:last-child{border-bottom:0!important}
+html[data-xp] .notes-grid .note-card:active{background:var(--xo-3)!important;transform:none}
+html[data-xp] .notes-grid .note-title{font-size:16px;font-weight:650;letter-spacing:-.01em}
+html[data-xp] .notes-grid .nc-main{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;min-width:0;flex:1}
+html[data-xp] .notes-grid .note-head{flex:0 0 100%}
+html[data-xp] .notes-grid .nc-date{order:1;font:500 12.5px/1.4 inherit;letter-spacing:0;text-transform:none;color:var(--muted)}
+html[data-xp] .notes-grid .note-preview{order:2;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;-webkit-line-clamp:1}
+/* editor: quiet header, plain Done, small centred date */
+html[data-xp] #editorScreen .head-right>span{display:none}
+html[data-xp] .ed-done{border:0!important;background:none!important;box-shadow:none!important;color:var(--xv-hi);font-weight:700;padding:0 8px}
+html[data-xp] #editorScreen :is([class*=stamp],[class*=ed-date],[class*=ed-when]){font:500 12px/1.3 inherit;letter-spacing:0;text-transform:none;color:var(--muted)}
+html[data-xp] #editorScreen :is([class*=stats],[class*=ed-count]){opacity:.55;letter-spacing:0;text-transform:none;font-size:11.5px}
+html[data-xp] .editor-title{font-size:28px;font-weight:800;letter-spacing:-.03em}
+html[data-xp] .notes-grid .note-card{width:100%!important;box-sizing:border-box}
+html[data-xp] .notes-grid .nc-date{flex:0 0 auto!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important;font-family:inherit!important;white-space:nowrap}
+html[data-xp] .notes-grid .note-preview{display:block!important;flex:0 0 100%!important;order:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-xp] .notes-grid .nc-date{display:inline!important;margin-right:8px;color:var(--text-2)}
+html[data-xp] .editor-meta{font:500 12px/1.3 inherit!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important}
