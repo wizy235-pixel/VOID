@@ -101,14 +101,14 @@
   },
   "screenshots": [
     {
-      "src": "screenshots/home-mobile.png",
+      "src": "screenshot-mobile.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "VOID home: search, new note, folders"
     },
     {
-      "src": "screenshots/home-wide.png",
+      "src": "screenshot-wide.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
