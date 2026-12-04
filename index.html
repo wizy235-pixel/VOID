@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#040406">
-<meta name="void-version" content="1.5.0">
+<meta name="void-version" content="1.6.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -2230,6 +2230,60 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
 .chk-spin{width:46px;height:46px;border-radius:50%;border:4px solid color-mix(in srgb,var(--accent) 22%,transparent);border-top-color:var(--accent);animation:chkSpin .9s linear infinite}
 @keyframes chkSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.chk-spin{animation-duration:2.4s}}
+
+/* ============ VOID 1.6.0 · DEEP LIQUID / EXPRESSIVE ============ */
+:root{--motion-standard:cubic-bezier(.2,.8,.2,1);--motion-emphasized:cubic-bezier(.2,1,.25,1);--liquid-blur:28px}
+.set-page{padding-top:12px}
+.set-page .screen-head{box-shadow:0 8px 28px rgba(0,0,0,.06)}
+.set-hero{position:relative;overflow:hidden;min-height:94px;padding:18px 18px;border-radius:30px;background:radial-gradient(100% 150% at 100% 0%,rgba(167,139,250,.24),transparent 62%),linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.015)),var(--lq-card);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px -24px var(--accent-glow)}
+.set-hero img{width:54px;height:54px;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.set-hero-caption{display:block;margin-top:4px;color:var(--muted);font-size:11px;font-weight:600}
+.set-version-orb{margin-left:auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:20px;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.34),transparent 55%),var(--accent-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 18px -8px var(--accent-glow)}
+.set-page .group{margin:28px 8px 11px;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.set-page .sg{border-radius:26px;backdrop-filter:blur(var(--liquid-blur)) saturate(170%);-webkit-backdrop-filter:blur(var(--liquid-blur)) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 12px 34px -28px rgba(0,0,0,.7);transition:transform .45s var(--motion-emphasized),border-color .3s}
+.set-page .sg:active{border-color:var(--accent-line)}
+.appearance-card{padding:15px!important;overflow:visible!important}
+.appearance-intro{display:flex;align-items:center;gap:12px;padding:2px 2px 14px}
+.appearance-glyph{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;font-size:23px;color:var(--accent);background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.22),transparent 65%),var(--accent-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.appearance-intro b{display:block;font-size:14px;font-weight:800;letter-spacing:-.025em}
+.appearance-intro small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.4}
+.appearance-card .themes{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:none;padding:4px;border:1px solid var(--line);border-radius:19px;background:rgba(0,0,0,.12);overflow:hidden}
+:root[data-theme=light] .appearance-card .themes{background:rgba(30,20,10,.055)}
+.appearance-card .theme-track{position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.055)),var(--surface-3);border:1px solid var(--accent-line);box-shadow:0 5px 18px -10px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.22);transform:translateX(calc(var(--theme-index,2)*100%));transition:transform .72s var(--spring)}
+.appearance-card .theme-opt{height:54px;min-width:0;gap:5px;flex-direction:column;border:1px solid transparent;border-radius:15px;background:transparent;box-shadow:none;padding:4px 2px;color:var(--muted);transition:color .3s,transform .5s var(--spring)}
+.appearance-card .theme-opt[aria-checked=true]{color:var(--text);background:transparent;box-shadow:none}
+.appearance-card .theme-opt:active{transform:scale(.92)}
+.appearance-card .tname{font-size:11px;font-weight:800}
+.appearance-card .tsw{width:22px;height:22px;box-shadow:inset 0 0 0 1px var(--line-strong),0 2px 7px rgba(0,0,0,.12);transition:transform .55s var(--spring)}
+.appearance-card .theme-opt[aria-checked=true] .tsw{transform:scale(1.12)}
+.appearance-card .tsw i{width:9px;height:9px}
+.appearance-card .tck{display:none}
+.appearance-foot{display:flex;align-items:center;gap:7px;padding:12px 2px 0;color:var(--muted);font-size:10px;font-weight:700}
+.appearance-dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px color-mix(in srgb,var(--success) 14%,transparent)}
+.appearance-foot-mark{margin-left:auto;font:500 9px var(--mono);letter-spacing:.08em;color:var(--faint)}
+/* Purposeful page and sheet choreography */
+.screen{transition:transform .58s var(--motion-emphasized),opacity .28s var(--motion-standard),visibility 0s linear .28s}
+.screen.open{transition:transform .68s var(--spring),opacity .32s var(--motion-standard),visibility 0s}
+.list-row,.note-card,.fl-card,.btn,.icon-btn,.bottom-nav,.fab-plus{will-change:transform}
+.bottom-nav{backdrop-filter:blur(30px) saturate(210%);-webkit-backdrop-filter:blur(30px) saturate(210%);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.035) 55%,rgba(255,255,255,.08)),rgba(24,22,36,.48);box-shadow:0 18px 44px -17px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.2)}
+:root[data-theme=light] .bottom-nav{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.64)),rgba(255,255,255,.62);box-shadow:0 16px 34px -16px rgba(70,50,25,.3),inset 0 1px 0 #fff}
+.nav-indicator{filter:saturate(1.12);box-shadow:0 8px 24px -8px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -5px 10px rgba(0,0,0,.13)}
+.nav-btn.active .ic{filter:drop-shadow(0 1px 4px rgba(255,255,255,.2))}
+#updCheckBtn .row-tile{position:relative;overflow:hidden}
+#updCheckBtn .row-tile:after{content:"";position:absolute;inset:-35%;border:1px solid currentColor;border-radius:40%;opacity:0;transform:scale(.5) rotate(-20deg)}
+#updCheckBtn:active .row-tile:after{animation:updLiquidPing .75s var(--motion-emphasized)}
+@keyframes updLiquidPing{0%{opacity:.55;transform:scale(.5) rotate(-20deg)}100%{opacity:0;transform:scale(1.5) rotate(25deg)}}
+#updCheckBtn .ic{transition:transform .7s var(--spring)}
+#updCheckBtn:active .ic{transform:rotate(35deg) scale(1.12)}
+#ptrPill{backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);box-shadow:0 14px 38px -12px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.32)}
+@media(prefers-reduced-motion:no-preference){
+ .set-hero{animation:settingsArrive .7s var(--spring) both}
+ .appearance-card{animation:settingsArrive .62s var(--spring) .06s both}
+}
+@keyframes settingsArrive{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:380px){.appearance-foot-mark{display:none}.appearance-card{padding:12px!important}.appearance-intro small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.set-hero,.appearance-card{animation:none!important}.appearance-card .theme-track,.screen,.bottom-nav,.nav-indicator{transition:none!important}}
+
 </style>
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
@@ -2380,7 +2434,7 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
       <strong>Settings</strong>
     </div>
     <div class="screen-content set-page">
-      <div class="set-hero"><img src="icon-192.png" alt="" width="56" height="56"><div><b>VOID</b><small><span id="heroVer"></span> · Private · Works offline</small></div></div>
+      <div class="set-hero"><img src="icon-192.png" alt="" width="56" height="56"><div><b>VOID</b><small><span id="heroVer"></span> · Private · Works offline</small><span class="set-hero-caption">A quieter place for everything on your mind.</span></div><span class="set-version-orb" aria-hidden="true">✦</span></div>
 
       <h3 class="group">Software update</h3>
       <div class="sg">
@@ -2389,12 +2443,15 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
       </div>
 
       <h3 class="group">Appearance</h3>
-      <div class="sg">
-      <div class="themes" id="themes" role="radiogroup" aria-label="Theme">
-        <button class="theme-opt" data-theme-pick="system" role="radio" aria-checked="false"><span class="tsw"><i></i></span><span class="tname">System</span><svg class="ic tck" aria-hidden="true"><use href="#i-check"/></svg></button>
-        <button class="theme-opt" data-theme-pick="dark" role="radio" aria-checked="true"><span class="tsw"><i></i></span><span class="tname">Dark</span><svg class="ic tck" aria-hidden="true"><use href="#i-check"/></svg></button>
-        <button class="theme-opt" data-theme-pick="light" role="radio" aria-checked="false"><span class="tsw"><i></i></span><span class="tname">Light</span><svg class="ic tck" aria-hidden="true"><use href="#i-check"/></svg></button>
-      </div>
+      <div class="sg appearance-card">
+        <div class="appearance-intro"><span class="appearance-glyph">◐</span><div><b>Choose your atmosphere</b><small>Soft light, deep dark, or follow your device.</small></div></div>
+        <div class="themes" id="themes" role="radiogroup" aria-label="Theme">
+          <span class="theme-track" aria-hidden="true"></span>
+          <button class="theme-opt" data-theme-pick="system" role="radio" aria-checked="false"><span class="tsw"><i></i></span><span class="tname">Auto</span></button>
+          <button class="theme-opt" data-theme-pick="light" role="radio" aria-checked="false"><span class="tsw"><i></i></span><span class="tname">Light</span></button>
+          <button class="theme-opt" data-theme-pick="dark" role="radio" aria-checked="true"><span class="tsw"><i></i></span><span class="tname">Dark</span></button>
+        </div>
+        <div class="appearance-foot"><span class="appearance-dot"></span><span id="themeHint">Deep focus, low-glare surfaces</span><span class="appearance-foot-mark">VOID / 1.6</span></div>
       </div>
 
       <h3 class="group">Notes preferences</h3>
@@ -3580,6 +3637,10 @@ function paintThemeState(t) {
   const m = $('meta[name=theme-color]');
   if (m) m.setAttribute('content', THEMES[r].c);
   $$('[data-theme-pick]').forEach(b => b.setAttribute('aria-checked', b.dataset.themePick === t));
+  const themeOrder = ['system','light','dark'], themeRoot = $('#themes');
+  if (themeRoot) themeRoot.style.setProperty('--theme-index', Math.max(0, themeOrder.indexOf(t)));
+  const hint = $('#themeHint');
+  if (hint) hint.textContent = t === 'system' ? 'Adapts to your device appearance' : (t === 'light' ? 'Warm paper, soft contrast' : 'Deep focus, low-glare surfaces');
 }
 function swapTheme(t) {
   const html = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
