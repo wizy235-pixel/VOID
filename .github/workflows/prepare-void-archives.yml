@@ -1,0 +1,114 @@
+name: Prepare VOID archived releases
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive-releases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the release-isolation branch
+        uses: actions/checkout@v4
+        with:
+          ref: release-isolation
+          fetch-depth: 0
+
+      - name: Recover the original release snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          recover_release() {
+            local version="$1"
+            local commit="$2"
+            local tmp
+            tmp="$(mktemp -d)"
+            git archive "$commit" | tar -x -C "$tmp"
+            mkdir -p "releases/$version"
+
+            for file in index.html sw.js manifest.webmanifest version.json \
+                        icon-192.png icon-512.png icon-maskable-512.png \
+                        icon-monochrome-512.png apple-touch-icon.png \
+                        screenshot-mobile.png screenshot-wide.png; do
+              if [ -f "$tmp/$file" ]; then
+                cp "$tmp/$file" "releases/$version/$file"
+              fi
+            done
+            rm -rf "$tmp"
+          }
+
+          recover_release "1.0.0" "39af1ee6aa69cb3c1924776281eed4b00b8420d0"
+          recover_release "1.5.0" "4cdc160106b7823bf3d06abfb2b2f2322afbe3ff"
+          recover_release "1.6.0" "856d5c5a4671a907d0c294af41d5759a62944b2b"
+
+      - name: Isolate each archived service worker cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          from pathlib import Path
+
+          p = Path("releases/1.0.0/sw.js")
+          s = p.read_text()
+          s = s.replace("const CACHE = 'void-shell-v14';",
+                        "const CACHE = 'void-shell-release-1.0.0';")
+          old_activate = """self.addEventListener('activate', e => {
+            e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k.startsWith('void-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+          });"""
+          new_activate = """self.addEventListener('activate', e => {
+            e.waitUntil(self.clients.claim());
+          });"""
+          if old_activate not in s:
+              raise SystemExit("Could not safely locate the 1.0.0 cache-cleanup block; stopping.")
+          p.write_text(s.replace(old_activate, new_activate))
+
+          for version in ("1.5.0", "1.6.0"):
+              p = Path(f"releases/{version}/sw.js")
+              s = p.read_text()
+              old = "const PREFIX = 'void-shell-', META = 'void-meta', FONTS = 'void-fonts';"
+              new = (
+                  f"const PREFIX = 'void-shell-release-{version}-', "
+                  f"META = 'void-meta-release-{version}', "
+                  f"FONTS = 'void-fonts-release-{version}';"
+              )
+              if old not in s:
+                  raise SystemExit(f"Could not safely locate cache constants in {p}; stopping.")
+              p.write_text(s.replace(old, new))
+          PY
+
+      - name: Verify archived files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for version in 1.0.0 1.5.0 1.6.0; do
+            test -s "releases/$version/index.html"
+            test -s "releases/$version/manifest.webmanifest"
+            test -s "releases/$version/sw.js"
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for version in ("1.5.0", "1.6.0"):
+              manifest = json.loads(Path(f"releases/{version}/version.json").read_text())
+              if manifest.get("version") != version:
+                  raise SystemExit(f"Version mismatch in {version}/version.json")
+          print("Archived release files passed basic checks.")
+          PY
+
+      - name: Commit archived releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases/1.0.0 releases/1.5.0 releases/1.6.0
+          if git diff --cached --quiet; then
+            echo "No archive changes to commit."
+            exit 0
+          fi
+          git commit -m "Archive VOID releases 1.0.0, 1.5.0 and 1.6.0"
+          git push origin HEAD:release-isolation
+          
