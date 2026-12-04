@@ -1,3 +1,4 @@
+
 name: Prepare VOID archived releases
 
 on:
@@ -10,10 +11,10 @@ jobs:
   archive-releases:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the release-isolation branch
+      - name: Check out the published main branch
         uses: actions/checkout@v4
         with:
-          ref: release-isolation
+          ref: main
           fetch-depth: 0
 
       - name: Recover the original release snapshots
@@ -110,5 +111,5 @@ jobs:
             exit 0
           fi
           git commit -m "Archive VOID releases 1.0.0, 1.5.0 and 1.6.0"
-          git push origin HEAD:release-isolation
+          git push origin HEAD:main
           
