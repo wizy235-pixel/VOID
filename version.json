@@ -3,21 +3,20 @@
   "type": "major",
   "date": "2026-12-04",
   "notes": [
-    "A complete Deep Liquid visual refresh with expressive, purposeful motion",
-    "A rebuilt Settings experience with a premium animated three-way theme selector",
-    "Refined iPhone-inspired navigation with richer liquid-glass depth and spring feedback",
-    "Smoother screen transitions, layered surfaces and tactile interaction states",
-    "A more fluid update-check response and pull-to-refresh finish",
-    "Updated release metadata and verified offline update package"
+    "A larger, bolder floating navigation dock with readable labels and generous touch targets",
+    "A rebuilt, card-based Settings layout with clearer sections and roomier controls",
+    "A simple animated Dark mode on/off switch",
+    "The in-app updater, service worker and release manifest are synchronized to the same installed version",
+    "Existing notes, storage, backup and offline update behavior are preserved"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "415759e5ac7cbe1f367981c901811303bc7d232c8bae476f06095a0bb8fc408a"
+      "sha256": "f671b84c813567bfe275062fdc36b4832008717d3cc415ad40ed83de43cca105"
     },
     {
       "path": "manifest.webmanifest",
-      "sha256": "3d4d8b233271e3919454bd5688833d8f33e9515b1ecb061eabdecc9f27624a10"
+      "sha256": "8b99550bea51e5b0df92d32a9e306ac75fee9466b98d9cc92eb05d1a4f672bc1"
     },
     {
       "path": "icon-192.png",
