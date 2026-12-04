@@ -1,0 +1,125 @@
+{
+  "version": "1.6.0",
+  "type": "major",
+  "date": "2026-12-04",
+  "notes": [
+    "A larger, bolder floating navigation dock with readable labels and generous touch targets",
+    "A rebuilt, card-based Settings layout with clearer sections and roomier controls",
+    "A simple animated Dark mode on/off switch",
+    "The in-app updater, service worker and release manifest are synchronized to the same installed version",
+    "Existing notes, storage, backup and offline update behavior are preserved"
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "f671b84c813567bfe275062fdc36b4832008717d3cc415ad40ed83de43cca105"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "8b99550bea51e5b0df92d32a9e306ac75fee9466b98d9cc92eb05d1a4f672bc1"
+    },
+    {
+      "path": "icon-192.png",
+      "sha256": "ad9200e74d876fcedcce1dd16d81f4dc78b34cceb338b124a7645bba63d86262",
+      "optional": true
+    },
+    {
+      "path": "icon-512.png",
+      "sha256": "d7f90542394f7188b4e85dd1a490060f6f67adf6a522bfafb7bb88282a3f3150",
+      "optional": true
+    },
+    {
+      "path": "icon-maskable-512.png",
+      "sha256": "2d82edca5a0124f475697ccf4aecf67528782d104e5fec58bdbd39f52a19d515",
+      "optional": true
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "sha256": "2361cf4567cfbe1fa369390b7791dfd7a4c3e5f21e240078a30ff692f53a5213",
+      "optional": true
+    }
+  ],
+  "history": [
+    {
+      "version": "1.5.0",
+      "type": "minor",
+      "date": "2026-12-04",
+      "notes": [
+        "A smaller floating navigation pill",
+        "Tap + and start writing straight away",
+        "A friendlier, more refined note editor",
+        "Rounder, softer shapes throughout",
+        "A full-screen blur while VOID checks for updates",
+        "Experimental Mode and Update history have been removed"
+      ]
+    },
+    {
+      "version": "1.4.2",
+      "type": "fix",
+      "date": "2026-12-02",
+      "notes": [
+        "Reliability and refinement: sharper, more precise corners across the app",
+        "A new Check for updates animation with clear checking, up to date, new version and error states",
+        "A fuller feature walkthrough covering attachments, sharing, Recently Deleted, updates and Experimental Mode",
+        "Faster start-up and a quicker restart after installing an update"
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "type": "minor",
+      "date": "2026-12-01",
+      "notes": [
+        "Experimental Mode is now a separate downloadable package with its own verified install, restart and switch-back",
+        "Obsidian redesign of Home, navigation, notes, editor, folders, search, Recently Deleted, attachments, sharing, player, settings and notifications"
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "type": "minor",
+      "date": "2026-12-01",
+      "notes": [
+        "Experimental Mode: an optional alternative VOID experience with new navigation, note tiles and settings design"
+      ]
+    },
+    {
+      "version": "1.2.1",
+      "type": "fix",
+      "date": "2026-12-01",
+      "notes": [
+        "Fixed overlapping and clipped rows in Settings",
+        "Roomier Update now / Later buttons and a refined install animation"
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "type": "fix",
+      "date": "2026-12-01",
+      "notes": [
+        "Fixed updates not installing on devices running an older version"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "type": "minor",
+      "date": "2026-12-01",
+      "notes": [
+        "Settings redesigned: grouped, iPhone-style rows with every option kept",
+        "A calmer, springier motion language across pages, sheets, buttons and lists",
+        "A new minimal pull-to-refresh with a liquid wave",
+        "Optional updates: VOID downloads new versions quietly and you choose when to install. Later keeps your current version",
+        "Refined update screens: wavy download progress, a clear install step, What’s New and Update History",
+        "Layout fixes for overlapping buttons, popups and small or split-screen windows",
+        "Faster, smoother scrolling and navigation",
+        "Notes tab, System/Light/Dark themes, a larger on-device Storage center with backup and restore, and safer saving"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "type": "major",
+      "date": "2026-11-28",
+      "notes": [
+        "First release of VOID: private notes that work offline"
+      ]
+    }
+  ]
+}
