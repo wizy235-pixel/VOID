@@ -1,17 +1,19 @@
 {
-  "version": "1.4.2",
-  "type": "fix",
-  "date": "2026-12-02",
+  "version": "1.5.0",
+  "type": "minor",
+  "date": "2026-12-04",
   "notes": [
-    "Reliability and refinement: sharper, more precise corners across the app",
-    "A new Check for updates animation with clear checking, up to date, new version and error states",
-    "A fuller feature walkthrough covering attachments, sharing, Recently Deleted, updates and Experimental Mode",
-    "Faster start-up and a quicker restart after installing an update"
+    "A smaller floating navigation pill",
+    "Tap + and start writing straight away",
+    "A friendlier, more refined note editor",
+    "Rounder, softer shapes throughout",
+    "A full-screen blur while VOID checks for updates",
+    "Experimental Mode and Update history have been removed"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "b5577e1360325a673deca18de33dac151549ba48b31a636ad05dca77e2f336b2"
+      "sha256": "42fc1715d0481de2090c7d40bfe89e259deda0d4b8ae52a65f73324689cf565f"
     },
     {
       "path": "manifest.webmanifest",
@@ -39,6 +41,17 @@
     }
   ],
   "history": [
+    {
+      "version": "1.4.2",
+      "type": "fix",
+      "date": "2026-12-02",
+      "notes": [
+        "Reliability and refinement: sharper, more precise corners across the app",
+        "A new Check for updates animation with clear checking, up to date, new version and error states",
+        "A fuller feature walkthrough covering attachments, sharing, Recently Deleted, updates and Experimental Mode",
+        "Faster start-up and a quicker restart after installing an update"
+      ]
+    },
     {
       "version": "1.4.0",
       "type": "minor",

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#040406">
-<meta name="void-version" content="1.4.2">
+<meta name="void-version" content="1.5.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -2095,10 +2095,10 @@ body:has(.sheet.open,.scrim.open,.guide.open,.picker.open,#onboard.open,#tour.op
    One vocabulary everywhere: spatial springs for position/size/shape, effects curves for fades and colour.
    Motion explains a change of state (arriving, leaving, selected, pressed); it never loops without a reason. */
 /* pages: a sub-page pushes in from the right while the page under it eases left; going back reverses it */
-.screen:is(#privacyScreen,#historyScreen,#deletedScreen):not(.open){transform:translate3d(100%,0,0)}
-html[data-nav=push] .screen:not(.open):not(#privacyScreen,#historyScreen,#deletedScreen){transform:translate3d(-24%,0,0) scale(.97)}
-.screen:is(#privacyScreen,#historyScreen,#deletedScreen).open{transition:transform var(--d-4) var(--m-spatial-soft),opacity var(--d-2) ease,visibility 0s}
-.screen:is(#privacyScreen,#historyScreen,#deletedScreen):not(.open){transition:transform var(--d-3) var(--m-exit),opacity var(--d-2) ease var(--d-1),visibility 0s linear var(--d-3)}
+.screen:is(#privacyScreen,#deletedScreen):not(.open){transform:translate3d(100%,0,0)}
+html[data-nav=push] .screen:not(.open):not(#privacyScreen,#deletedScreen){transform:translate3d(-24%,0,0) scale(.97)}
+.screen:is(#privacyScreen,#deletedScreen).open{transition:transform var(--d-4) var(--m-spatial-soft),opacity var(--d-2) ease,visibility 0s}
+.screen:is(#privacyScreen,#deletedScreen):not(.open){transition:transform var(--d-3) var(--m-exit),opacity var(--d-2) ease var(--d-1),visibility 0s linear var(--d-3)}
 /* content settles in with a short stagger, only when a page opens (never when a list re-renders) */
 body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nth-child(-n+10),body.pg-enter .screen.open #foldersList>:nth-child(-n+10),body.pg-enter .screen.open #deletedList>:nth-child(-n+10),body.pg-enter #home .recent-card:nth-child(-n+6){animation:riseIn var(--d-4) var(--m-spatial) calc(var(--k,0)*var(--stagger)) both}
 .set-page>:nth-child(2){--k:1}.set-page>:nth-child(3){--k:2}.set-page>:nth-child(4){--k:3}.set-page>:nth-child(5){--k:4}.set-page>:nth-child(6){--k:5}.set-page>:nth-child(7){--k:6}.set-page>:nth-child(n+8){--k:7}
@@ -2185,283 +2185,7 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
 .uo-card button{margin-top:22px}
 @media (prefers-reduced-motion:reduce){.uo-mark::after,.wv.ind .wv-fill{animation:none}}
 
-/* ============ Experimental Mode card (always present; the experience itself is a separately downloaded package) ============ */
-html[data-xp-boot] body{visibility:hidden}
-.xp-card2{margin:0 0 8px;padding:16px;border-radius:26px;background:radial-gradient(110% 90% at 100% 0,rgba(130,84,255,.22),transparent 62%),var(--surface);border:1px solid var(--accent-line);overflow:hidden}
-.xp-c-top{display:flex;align-items:center;gap:12px}
-.xp-c-ic{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e9deff,#a98aff 40%,#6c3cff);color:#0b0618}
-.xp-c-ic .ic{width:22px;height:22px}
-.xp-c-top>div{min-width:0}
-.xp-c-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:-.03em}
-.xp-new{padding:2px 6px;border-radius:6px;font:500 8.5px var(--mono);letter-spacing:.16em;color:#0b0618;background:linear-gradient(135deg,#e9deff,#a98aff);animation:xpNew 2.4s ease-in-out infinite alternate}
-.xp-new[hidden]{display:none}
-@keyframes xpNew{from{opacity:.75}to{opacity:1}}
-.xp-c-top small{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
-.xp-c-desc{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
-.xp-prog{display:flex;align-items:center;gap:12px;margin-top:14px}
-.xp-prog[hidden]{display:none}
-.xp-prog>div{flex:1;min-width:0}
-.xp-prog>span{flex:none;min-width:40px;text-align:right;font:500 11px var(--mono);color:var(--accent)}
-.xpw{display:block;width:100%;height:14px;overflow:visible}
-.xpw path{fill:none;stroke-width:3.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.xpw .tr{stroke:var(--line-strong);opacity:.7}.xpw .fl{stroke:var(--accent);transition:stroke-dashoffset .35s var(--ease)}
-.xpw.ind .fl{animation:xpwF 1.5s linear infinite}
-@keyframes xpwF{to{stroke-dashoffset:-48}}
-.xp-c-acts{display:grid;gap:8px;margin-top:14px}
-.xp-b{height:48px;border-radius:16px;font:inherit;font-weight:800;font-size:14.5px;color:var(--text);background:var(--surface-2);border:1px solid var(--line-strong);cursor:pointer;transition:transform .3s var(--spring),opacity .2s}
-.xp-b:active{transform:scale(.96)}.xp-b[hidden]{display:none}.xp-b:disabled{opacity:.55;pointer-events:none}
-.xp-b.go{background:var(--grad);color:var(--accent-ink);border:0}
-.xp-c-more{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
-.xp-link{background:none;border:0;padding:10px 0;font:inherit;font-weight:700;font-size:12.5px;color:var(--accent);cursor:pointer}.xp-link[hidden]{display:none}
-.xp-link.dg{color:var(--danger)}
-.xp-note{margin:10px 4px 0;font-size:12px;line-height:1.5;color:var(--muted)}
-.xp-note.warn{color:var(--warn)}.xp-note[hidden]{display:none}
-.xp-dlg{position:fixed;inset:0;z-index:99995;display:grid;place-items:center;padding:24px;background:rgba(2,2,6,.6);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
-.xp-dlg.show{opacity:1;visibility:visible;transition-delay:0s}
-.xp-dlg .xp-dc{width:min(340px,100%);padding:24px 22px 18px;border-radius:28px;background:var(--sheet);color:var(--text);border:1px solid var(--line-strong);box-shadow:0 28px 70px -18px rgba(0,0,0,.8);transform:translateY(16px) scale(.97);transition:transform .5s var(--spring-soft)}
-.xp-dlg.show .xp-dc{transform:none}
-.xp-dc h3{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.03em}
-.xp-dc p{margin:0 0 18px;font-size:13.5px;line-height:1.55;color:var(--muted)}
-.xp-acts{display:grid;gap:10px}
-.xp-acts button{height:50px;border-radius:16px;font:inherit;font-weight:800;font-size:15px;color:var(--text);background:var(--surface-2);border:1px solid var(--line-strong);cursor:pointer;transition:transform .3s var(--spring)}
-.xp-acts button:active{transform:scale(.96)}
-.xp-acts .go{background:var(--grad);color:var(--accent-ink);border:0}
-.xp-acts .dg{background:var(--danger);color:var(--danger-ink);border:0}
-.xp-veil{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:var(--bg);color:var(--text);pointer-events:none;visibility:hidden;clip-path:circle(0 at var(--x,50%) var(--y,50%))}
-.xp-veil.in{visibility:visible;pointer-events:auto;clip-path:circle(150% at var(--x,50%) var(--y,50%));transition:clip-path .55s var(--ease)}
-.xp-veil.out{visibility:visible;opacity:0;transition:opacity .45s ease;clip-path:circle(150% at var(--x,50%) var(--y,50%))}
-.xp-veil div{text-align:center}
-.xp-veil svg{width:44px;height:44px;color:var(--accent);margin-bottom:16px;animation:xpMark 1.6s var(--ease) infinite alternate}
-.xp-veil b{display:block;font:500 11px var(--mono);letter-spacing:.24em;text-transform:uppercase}
-.xp-veil small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
-@keyframes xpMark{from{transform:scale(.92);opacity:.6}to{transform:scale(1.04);opacity:1}}
-@media (prefers-reduced-motion:reduce){.xp-veil.in,.xp-veil.out{transition:opacity .15s ease;clip-path:none}.xp-veil svg,.xp-new,.xpw.ind .fl{animation:none}.xp-dc,.xpw .fl{transition:none}}
-</style>
-<script>/* Experimental package boot: applies the installed, verified package before first paint. Never reloads; never loops. */
-(function(){var K='void.xp.v2',C='void-xp-pkg',h=document.documentElement;try{
-var s=JSON.parse(localStorage.getItem(K)||'{}');if(!s.on||!s.inst||!window.caches||!crypto.subtle)return;
-if(s.booting)s.fails=(s.fails||0)+1;
-if((s.fails||0)>=2){s.booting=0;s.on=0;s.paused=1;localStorage.setItem(K,JSON.stringify(s));return}
-s.booting=1;localStorage.setItem(K,JSON.stringify(s));
-h.setAttribute('data-xp-boot','1');setTimeout(function(){h.removeAttribute('data-xp-boot')},2000);
-var hex=function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')};
-window.__xpBoot=caches.open(C).then(async function(c){
- var u=function(p){return new URL('xp/'+s.inst+'/'+p,document.baseURI).href};
- var m=await c.match(new URL('xp/'+s.inst+'/__complete',document.baseURI).href);if(!m)throw new Error('package marker missing');
- var man=await m.json(),out={man:man,t:{}};
- for(var i=0;i<man.files.length;i++){var f=man.files[i],r=await c.match(u(f.path));
-  if(!r){if(f.required)throw new Error('missing '+f.path);continue}
-  var buf=await r.arrayBuffer();if(hex(await crypto.subtle.digest('SHA-256',buf))!==f.sha256)throw new Error('integrity '+f.path);
-  out.t[f.path]=new TextDecoder().decode(buf)}
- if(!out.t['xp.css']||!out.t['xp.js'])throw new Error('required assets missing');
- var st=document.createElement('style');st.id='xpLayer';st.textContent=out.t['xp.css'];document.head.appendChild(st);
- h.setAttribute('data-xp','1');h.removeAttribute('data-xp-boot');return out});
-window.__xpBoot.catch(function(){h.removeAttribute('data-xp-boot')});
-}catch(e){h.removeAttribute('data-xp-boot')}})();
-</script>
 <style id="v142">/* v1.4.2 sharper geometry (Standard only) */
-html:not([data-xp]) .icon-btn,html:not([data-xp]) .back{border-radius:7px}
-html:not([data-xp]) .badge{border-radius:5px}
-html:not([data-xp]) .wave-wrap{border-radius:9px}
-html:not([data-xp]) .wave-wrap:before{border-radius:11px}
-html:not([data-xp]) .stat{border-radius:8px 8px 8px 4px}
-html:not([data-xp]) .create-btn{border-radius:10px}
-html:not([data-xp]) .create-btn:after{border-radius:11px}
-html:not([data-xp]) .recent-card{border-radius:9px 9px 9px 4px}
-html:not([data-xp]) .recent-card .row-tile{border-radius:6px}
-html:not([data-xp]) .search{border-radius:7px}
-html:not([data-xp]) .fchip{border-radius:6px}
-html:not([data-xp]) .notes-grid{border-radius:11px}
-html:not([data-xp]) .row-tile{border-radius:6px}
-html:not([data-xp]) .empty{border-radius:11px}
-html:not([data-xp]) .list-row{border-radius:8px}
-html:not([data-xp]) .themes{border-radius:8px}
-html:not([data-xp]) .theme-opt{border-radius:6px}
-html:not([data-xp]) .btn{border-radius:7px}
-html:not([data-xp]) .cat-seg{border-radius:7px}
-html:not([data-xp]) .cat-seg-thumb{border-radius:6px}
-html:not([data-xp]) .cat-seg button{border-radius:6px}
-html:not([data-xp]) .folder-select{border-radius:5px}
-html:not([data-xp]) .tag-chip{border-radius:5px}
-html:not([data-xp]) .format-bar button{border-radius:5px}
-html:not([data-xp]) .editor-focus-exit{border-radius:7px}
-html:not([data-xp]) .action-card{border-radius:12px}
-html:not([data-xp]) .action-icon-btn{border-radius:7px}
-html:not([data-xp]) .action-cancel{border-radius:6px}
-html:not([data-xp]) .sheet{border-radius:14px 14px 0 0}
-html:not([data-xp]) .sheet-icon{border-radius:8px 8px 8px 4px}
-html:not([data-xp]) .sort-option{border-radius:6px}
-html:not([data-xp]) .toast{border-radius:8px 8px 8px 4px}
-html:not([data-xp]) .t-ic{border-radius:5px}
-html:not([data-xp]) .editor-top .icon-btn{border-radius:6px}
-html:not([data-xp]) .format-bar button{border-radius:6px}
-html:not([data-xp]) .sheet-input{border-radius:7px}
-html:not([data-xp]) .pick-trigger{border-radius:6px}
-html:not([data-xp]) .picker-card{border-radius:12px}
-html:not([data-xp]) .pick-opt{border-radius:7px}
-html:not([data-xp]) .pick-ic{border-radius:6px}
-html:not([data-xp]) .picker.pop .picker-card{border-radius:9px}
-html:not([data-xp]) .pv-shield{border-radius:17px 17px 17px 6px}
-html:not([data-xp]) .pv-shield:before{border-radius:22px}
-html:not([data-xp]) .pv-shield:after{border-radius:27px}
-html:not([data-xp]) .pv-card{border-radius:12px 12px 12px 5px}
-html:not([data-xp]) .pv-row{border-radius:9px}
-html:not([data-xp]) .ob-skip{border-radius:6px}
-html:not([data-xp]) .ob-tile.main{border-radius:17px 17px 17px 6px}
-html:not([data-xp]) .ob-tile.sat{border-radius:9px 9px 9px 4px}
-html:not([data-xp]) .ob-foot .btn{border-radius:8px}
-html:not([data-xp]) .install-card{border-radius:11px}
-html:not([data-xp]) .install-card img{border-radius:6px}
-html:not([data-xp]) .ic-go{border-radius:7px}
-html:not([data-xp]) .guide-card{border-radius:13px}
-html:not([data-xp]) .guide-card img{border-radius:7px}
-html:not([data-xp]) .guide-card .btn{border-radius:8px}
-html:not([data-xp]) .oa-editor{border-radius:12px}
-html:not([data-xp]) .oa-fab{border-radius:10px}
-html:not([data-xp]) .oa-sb{border-radius:8px}
-html:not([data-xp]) .oa-chips span{border-radius:7px}
-html:not([data-xp]) .oa-res div{border-radius:8px}
-html:not([data-xp]) .oa-ctl .oa-core{border-radius:17px}
-html:not([data-xp]) .oa-pill{border-radius:10px}
-html:not([data-xp]) .net-pill{border-radius:8px}
-html:not([data-xp]) .qa-btn{border-radius:8px}
-html:not([data-xp]) .rem-row{border-radius:8px}
-html:not([data-xp]) .qchips button{border-radius:9px}
-html:not([data-xp]) .vm-body textarea,html:not([data-xp]) .vm-body input{border-radius:7px}
-html:not([data-xp]) .vm-body .chips button{border-radius:8px}
-html:not([data-xp]) .vm-btns .btn{border-radius:7px}
-html:not([data-xp]) .tour-hole{border-radius:8px}
-html:not([data-xp]) .tour-tip{border-radius:10px}
-html:not([data-xp]) .tour-btns .btn{border-radius:6px}
-html:not([data-xp]) .bk-card{border-radius:9px}
-html:not([data-xp]) .bk-ico{border-radius:6px}
-html:not([data-xp]) .seg-mini{border-radius:6px}
-html:not([data-xp]) .seg-mini button{border-radius:5px}
-html:not([data-xp]) #msBar{border-radius:10px}
-html:not([data-xp]) .ms-act{border-radius:6px}
-html:not([data-xp]) .wn-card{border-radius:13px}
-html:not([data-xp]) .wn-logo{border-radius:9px}
-html:not([data-xp]) .wn li .ic{border-radius:6px}
-html:not([data-xp]) .splash img{border-radius:11px}
-html:not([data-xp]) .ih img{border-radius:14px}
-html:not([data-xp]) .ih .btn{border-radius:8px}
-html:not([data-xp]) .notes-grid{border-radius:7px}
-html:not([data-xp]) .att-btn{border-radius:6px!important}
-html:not([data-xp]) .att-tile{border-radius:6px}
-html:not([data-xp]) .att-k{border-radius:5px}
-html:not([data-xp]) .att-q button{border-radius:5px}
-html:not([data-xp]) .ed-back{border-radius:6px}
-html:not([data-xp]) .org-card{border-radius:7px}
-html:not([data-xp]) .format-bar .fb-main button{border-radius:6px}
-html:not([data-xp]) .format-bar .att-btn{border-radius:6px!important}
-html:not([data-xp]) .format-bar .fb-fmt button{border-radius:5px}
-html:not([data-xp]) .wn-count{border-radius:6px}
-html:not([data-xp]) .vp-rate{border-radius:8px}
-html:not([data-xp]) .vs-card{border-radius:14px 14px 0 0}
-html:not([data-xp]) .vs-opt{border-radius:9px}
-html:not([data-xp]) .vs-ico{border-radius:7px}
-html:not([data-xp]) .vs-files{border-radius:7px}
-html:not([data-xp]) .vs-seg{border-radius:6px}
-html:not([data-xp]) .vs-seg button{border-radius:5px}
-html:not([data-xp]) .vs-prev img{border-radius:7px}
-html:not([data-xp]) .vs-warn{border-radius:8px}
-html:not([data-xp]) .vs-url{border-radius:7px}
-html:not([data-xp]) .vp-panel{border-radius:12px}
-html:not([data-xp]) .vp-bub{border-radius:5px}
-html:not([data-xp]) .vp-pop{border-radius:9px}
-html:not([data-xp]) .vp-pop button{border-radius:6px}
-html:not([data-xp]) .vp-errc{border-radius:12px}
-html:not([data-xp]) .vp-errb button{border-radius:7px}
-html:not([data-xp]) .stats{border-radius:10px}
-html:not([data-xp]) .recent-card{border-radius:9px}
-html:not([data-xp]) .recent-card.sm{border-radius:8px}
-html:not([data-xp]) .recent-card.sm .row-tile{border-radius:6px}
-html:not([data-xp]) .home-empty{border-radius:10px}
-html:not([data-xp]) .vp-panel{border-radius:10px}
-html:not([data-xp]) .vp-rate{border-radius:7px}
-html:not([data-xp]) .vp-hud{border-radius:13px}
-html:not([data-xp]) .vp-hb{border-radius:4px}
-html:not([data-xp]) .vp-hb i{border-radius:4px}
-html:not([data-xp]) .sheet{border-radius:16px 16px 0 0}
-html:not([data-xp]) .vs-card,html:not([data-xp]) .guide-card{border-radius:16px 16px 0 0}
-html:not([data-xp]) .vs-opt{border-radius:10px}
-html:not([data-xp]) .guide-card.vm{border-radius:14px}
-html:not([data-xp]) .list-row{border-radius:11px}
-html:not([data-xp]) .home-search{border-radius:13px}
-html:not([data-xp]) .home-empty{border-radius:14px}
-html:not([data-xp]) .recent-card{border-radius:12px}
-html:not([data-xp]) .pref-row,html:not([data-xp]) .bk-card,html:not([data-xp]) .theme-opt{border-radius:11px}
-html:not([data-xp]) .seg-mini{border-radius:8px}
-html:not([data-xp]) .seg-mini button{border-radius:6px}
-html:not([data-xp]) .row-tile{border-radius:7px}
-html:not([data-xp]) .wp{border-radius:11px}
-html:not([data-xp]) .wp-img{border-radius:7px}
-html:not([data-xp]) .sheet,html:not([data-xp]) .vs-card,html:not([data-xp]) .action-card,html:not([data-xp]) .guide-card{border-radius:17px!important}
-html:not([data-xp]) .sheet-actions .btn{border-radius:12px}
-html:not([data-xp]) .vs-opt{border-radius:12px}
-html:not([data-xp]) .action-icon-btn{border-radius:12px}
-html:not([data-xp]) .guide-card.vm{border-radius:17px!important}
-html:not([data-xp]) .hx-hero{border-radius:18px}
-html:not([data-xp]) .hx-hero .home-search{border-radius:14px}
-html:not([data-xp]) .home-search kbd{border-radius:6px}
-html:not([data-xp]) .hx-tile{border-radius:14px}
-html:not([data-xp]) #home #recentCard{border-radius:15px}
-html:not([data-xp]) #home .recent-card.sm{border-radius:13px}
-html:not([data-xp]) .home-empty{border-radius:17px}
-html:not([data-xp]) .set-hero{border-radius:15px}
-html:not([data-xp]) .set-hero img{border-radius:8px}
-html:not([data-xp]) .sg{border-radius:14px}
-html:not([data-xp]) .sg .row-tile{border-radius:6px}
-html:not([data-xp]) .sg .theme-opt{border-radius:10px}
-html:not([data-xp]) .picker-card{border-radius:17px!important}
-html:not([data-xp]) .pick-opt{border-radius:12px}
-html:not([data-xp]) .fl-card{border-radius:15px}
-html:not([data-xp]) .empty.fl-empty,html:not([data-xp]) .empty{border-radius:16px}
-html:not([data-xp]) .format-bar{border-radius:15px}
-html:not([data-xp]) .format-bar button{border-radius:10px}
-html:not([data-xp]) .ms-acts{border-radius:15px}
-html:not([data-xp]) .ms-act{border-radius:12px}
-html:not([data-xp]) .sheet-actions .btn{border-radius:9px}
-html:not([data-xp]) .sheet-input{border-radius:8px}
-html:not([data-xp]) .vault{border-radius:15px}
-html:not([data-xp]) .vt-strip{border-radius:5px}
-html:not([data-xp]) .vt-cap{border-radius:4px}
-html:not([data-xp]) .vt-cap i{border-radius:4px}
-html:not([data-xp]) .vt-acts .btn{border-radius:8px}
-html:not([data-xp]) .vt-row{border-radius:7px}
-html:not([data-xp]) .vp-infop{border-radius:13px}
-html:not([data-xp]) .vp-infop h4 button{border-radius:8px}
-html:not([data-xp]) .xfer{border-radius:11px}
-html:not([data-xp]) .xf-a button{border-radius:7px}
-html:not([data-xp]) #selNotesBtn,html:not([data-xp]) #selDelBtn{border-radius:8px}
-html:not([data-xp]) .sheet .sheet-input,html:not([data-xp]) input.sheet-input{border-radius:8px!important}
-html:not([data-xp]) .upd-pop{border-radius:14px}
-html:not([data-xp]) .up-ic{border-radius:7px}
-html:not([data-xp]) .up-chip{border-radius:6px}
-html:not([data-xp]) .up-act button{border-radius:8px}
-html:not([data-xp]) .up-act button:active{border-radius:10px}
-html:not([data-xp]) .uo-card{border-radius:18px}
-html:not([data-xp]) .uo-card button{border-radius:8px}
-html:not([data-xp]) .uo-card button:active{border-radius:12px}
-html:not([data-xp]) .upd-wn .wn-card{border-radius:17px 17px 0 0}
-html:not([data-xp]) .wn-acts .btn{border-radius:10px}
-html:not([data-xp]) .hs-hero{border-radius:14px}
-html:not([data-xp]) .rel{border-radius:11px}
-html:not([data-xp]) .rel-tag{border-radius:6px}
-html:not([data-xp]) .set-hero{border-radius:12px}
-html:not([data-xp]) .set-hero img{border-radius:7px}
-html:not([data-xp]) .set-page .sg{border-radius:11px}
-html:not([data-xp]) .set-page .sg .row-tile{border-radius:5px}
-html:not([data-xp]) .row-badge{border-radius:6px}
-html:not([data-xp]) .set-page .sg .theme-opt{border-radius:8px}
-html:not([data-xp]) .set-page .sg .tsw{border-radius:6px}
-html:not([data-xp]) .set-page .seg-mini{border-radius:6px}
-html:not([data-xp]) .set-page .seg-mini>button{border-radius:5px}
-html:not([data-xp]) .set-page .seg-mini>.thumb{border-radius:5px}
-html:not([data-xp]) .set-page .vault{border-radius:11px}
-html:not([data-xp]) .fab-plus:active{border-radius:12px}
-html:not([data-xp]) .ptr-pill{border-radius:10px}
-html:not([data-xp]) .up-act button{border-radius:9px}
 /* v1.4.2 refined update check */
 #updCheckBtn{position:relative;overflow:hidden}
 #updCheckBtn .row-tile{transition:background .35s,transform .5s cubic-bezier(.3,1.4,.5,1)}
@@ -2483,9 +2207,31 @@ html:not([data-xp]) .up-act button{border-radius:9px}
 @media(prefers-reduced-motion:reduce){#updCheckBtn::after,#updCheckBtn .row-tile,#updCheckBtn .row-tile svg,#updBadge{animation:none!important}}
 /* v1.4.2 tips list and crisp focus */
 .vm-body{max-height:58vh;overflow-y:auto;overscroll-behavior:contain}.vm-row span{font-weight:650;display:flex;flex-direction:column;gap:2px}.vm-row small{font-weight:500;font-size:12px;color:var(--muted)}
-html:not([data-xp]) :focus-visible{outline:2px solid var(--accent,#9a86ff);outline-offset:2px}
-html:not([data-xp]) .note-card{content-visibility:auto;contain-intrinsic-size:auto 66px}
-</style></head>
+:focus-visible{outline:2px solid var(--accent,#9a86ff);outline-offset:2px}
+.note-card{content-visibility:auto;contain-intrinsic-size:auto 66px}
+</style>
+<style id="v150">/* v1.5.0 premium: tiny floating pill, friendlier editor, update-check veil */
+:root{--cap-h:44px}
+.bottom-nav{left:0;right:0;margin-inline:auto;width:fit-content;max-width:none;justify-content:center;gap:0;padding:3px}
+.nav-btn,.nav-btn.active{flex:none;flex-direction:row;width:44px;min-width:44px;padding:0;gap:0}
+.nav-btn small,.nav-btn.active small{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav-btn .ic,.nav-btn.active .ic{width:19px;height:19px}
+:root .nav-btn.active{color:var(--accent)}
+.nav-indicator{background:color-mix(in srgb,var(--accent) 24%,transparent);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);box-shadow:0 4px 12px -6px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.22)}
+.fab-plus .ic{width:20px;height:20px}
+.editor-title{font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.15;caret-color:var(--accent)}
+.editor-body{font-size:17px;line-height:1.7;caret-color:var(--accent)}
+.format-bar{border-radius:999px;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.format-bar button{border-radius:999px}
+.chk-ov{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:rgba(10,8,20,.26);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s .28s}
+.chk-ov.on{opacity:1;visibility:visible;transition:opacity .28s ease}
+.chk-box{display:grid;justify-items:center;gap:14px;padding:26px 30px;border-radius:30px;text-align:center;max-width:260px;background:color-mix(in srgb,var(--surface,#16131f) 72%,transparent);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.chk-box b{font:700 15px var(--font,system-ui)}.chk-box small{font-size:12.5px;opacity:.7}
+.chk-spin{width:46px;height:46px;border-radius:50%;border:4px solid color-mix(in srgb,var(--accent) 22%,transparent);border-top-color:var(--accent);animation:chkSpin .9s linear infinite}
+@keyframes chkSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.chk-spin{animation-duration:2.4s}}
+</style>
+</head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.8 8.5 2.8 8.5H3.2S6 15 6 8.5M10.2 20.5a2 2 0 0 0 3.6 0"/></symbol>
@@ -2640,7 +2386,6 @@ html:not([data-xp]) .note-card{content-visibility:auto;contain-intrinsic-size:au
       <div class="sg">
         <button class="list-row" id="updCheckBtn" type="button"><span class="row-tile" style="--c:#7c6cf0"><svg class="ic" aria-hidden="true"><use href="#i-update"/></svg></span><span class="row-body"><b>Check for updates</b><small id="updSub">Checking…</small></span><span class="row-badge" id="updBadge" hidden>1</span></button>
         <button class="list-row" id="updInstallBtn" type="button" hidden><span class="row-tile" style="--c:#a78bfa"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="row-body"><b id="updInstallT">Install update</b><small>Ready. Your notes stay safe</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
-        <button class="list-row" id="updHistoryBtn" type="button"><span class="row-tile" style="--c:#8a86a6"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg></span><span class="row-body"><b>Update history</b><small>What changed in each release</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
       </div>
 
       <h3 class="group">Appearance</h3>
@@ -2686,15 +2431,6 @@ html:not([data-xp]) .note-card{content-visibility:auto;contain-intrinsic-size:au
             <button class="list-row" id="installBtn" hidden><span class="row-tile" style="--c:#4a9bff"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><span class="row-body"><b>Install VOID</b><small id="installSub">Add VOID to your home screen</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button>
             <button class="list-row" id="shareAppBtn"><span class="row-tile" style="--c:#f0a050"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span class="row-body"><b>Share VOID</b><small>Send the website link to a friend</small></span><svg class="ic row-end" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
 
-      <h3 class="group">Experimental</h3>
-      <div class="xp-card2" id="xpCard">
-        <div class="xp-c-top"><span class="xp-c-ic"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><div><b class="xp-c-title">Experimental Mode<span class="xp-new" id="xpNew">NEW</span></b><small id="xpStatus">Not installed</small></div></div>
-        <p class="xp-c-desc">A separately downloaded, fully redesigned VOID: the Obsidian look, a new Home, dock, note cards and settings. It uses the same notes, folders and settings, and you can switch back at any time.</p>
-        <div class="xp-prog" id="xpProg" hidden><div id="xpWave"></div><span id="xpPct" aria-live="polite"></span></div>
-        <div class="xp-c-acts"><button type="button" class="xp-b go" id="xpPrimary">Download Experimental Mode</button><button type="button" class="xp-b" id="xpSecondary" hidden></button></div>
-        <div class="xp-c-more"><button type="button" class="xp-link" id="xpTourBtn" hidden>Replay tour</button><button type="button" class="xp-link dg" id="xpRemove" hidden>Remove package</button></div>
-        <p class="xp-note" id="xpNote" role="status" hidden></p>
-      </div>
 
       <h3 class="group">About VOID</h3>
       <div class="sg">
@@ -2702,20 +2438,6 @@ html:not([data-xp]) .note-card{content-visibility:auto;contain-intrinsic-size:au
       <button class="list-row" id="tipsRow"><span class="row-tile" style="--c:#d68cb5"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span class="row-body"><b>Feature tips</b><small>Replay a short walkthrough</small></span></button>
       </div>
       <p class="set-foot"><b id="aboutVer"></b><br>Offline-first notepad. Notes stay on this device.</p>
-    </div>
-  </section>
-
-  <!-- ============ UPDATE HISTORY ============ -->
-  <section class="screen" id="historyScreen" aria-hidden="true">
-    <div class="screen-head">
-      <button class="back" id="historyBack" aria-label="Back to settings"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button>
-      <strong>Update history</strong>
-    </div>
-    <div class="screen-content">
-      <h1 class="page-title">Update history</h1>
-      <p class="page-sub">Every VOID release and what changed.</p>
-      <div id="historyHero" class="hs-hero"></div>
-      <div id="historyList"></div>
     </div>
   </section>
 
@@ -2952,8 +2674,8 @@ const SORTS = {
   created: { label: 'Date created', icon: 'sort' },
   alpha:   { label: 'A to Z', icon: 'sort' }
 };
-const TABS = ['notesScreen', 'foldersScreen', 'settingsScreen', 'deletedScreen', 'privacyScreen', 'historyScreen'];
-const PARENT = { deletedScreen: 'notesScreen', privacyScreen: 'settingsScreen', historyScreen: 'settingsScreen' };
+const TABS = ['notesScreen', 'foldersScreen', 'settingsScreen', 'deletedScreen', 'privacyScreen'];
+const PARENT = { deletedScreen: 'notesScreen', privacyScreen: 'settingsScreen' };
 
 /* ============ STATE ============ */
 let notes = [];
@@ -3164,7 +2886,7 @@ function syncNav() {
   const open = anyTabOpen();
   document.body.classList.toggle('tab-open', !!open);
   const cur = (open === 'notesScreen' || open === 'foldersScreen') ? 'notes'
-           : (open === 'settingsScreen' || open === 'privacyScreen' || open === 'historyScreen') ? 'settings'
+           : (open === 'settingsScreen' || open === 'privacyScreen') ? 'settings'
            : open === 'deletedScreen' ? 'settings'
            : 'home';
   $$('.nav-btn').forEach(b => {
@@ -3182,7 +2904,7 @@ function syncNav() {
     indicator.classList.add('hidden');
   }
 }
-const DEPTH = { privacyScreen: 1, historyScreen: 1, deletedScreen: 1 };
+const DEPTH = { privacyScreen: 1, deletedScreen: 1 };
 let pgTimer = 0;
 function openScreen(id) {
   if (id === 'deletedScreen') { const cur = anyTabOpen(); if (cur === 'notesScreen' || cur === 'settingsScreen') PARENT.deletedScreen = cur; }
@@ -3479,7 +3201,7 @@ function openEditor(n, originEl) {
   setOpen($('#editorScreen'), true);
 
   autoGrow();
-  if (!n) $('#noteTitle').focus({ preventScroll: true });
+  if (!n) $('#noteBody').focus({ preventScroll: true });   /* tap + and just start writing */
   requestAnimationFrame(autoGrow);
   initializing = false;
 }
@@ -4252,8 +3974,6 @@ const ONB_SLIDES = [
     art: `<div class="oa-ctl"><span class="oa-core">${ic('shield')}</span><span class="oa-pill p1">${ic('restore')}Recently deleted</span><span class="oa-pill p2">${ic('download')}Backup</span></div>` },
   { cls: 's4', title: 'Write, Attach, Share', text: 'Format as you write, add photos and videos to any note, then share a note as text, a PDF or an image from the share button in the editor.',
     art: `<div class="oa-ctl"><span class="oa-core">${ic('logo')}</span><span class="oa-pill p1">${ic('folder')}Attach</span><span class="oa-pill p2">${ic('download')}Share</span></div>` },
-  { cls: 's4', title: 'Meet Experimental Mode', text: 'A fully redesigned VOID you can try from Settings. It downloads as a separate package, uses the same notes and folders, and you can switch back to Standard at any time.',
-    art: `<div class="oa-ctl"><span class="oa-core">${ic('logo')}</span><span class="oa-pill p1">${ic('shield')}Same notes</span><span class="oa-pill p2">${ic('restore')}Switch back anytime</span></div>` },
   { cls: 's5', kick: 'V O I D', title: 'Your thoughts. Your space. <span class="g">Your VOID.</span>', text: 'Your first note is one tap away.',
     art: `<span class="oa-orbit o1"><i></i></span><span class="oa-orbit o2"><i></i></span><span class="oa-core">${ic('logo')}</span>` }
 ];
@@ -4653,7 +4373,7 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
     document.body.appendChild(d); return d; })();
   const wn = (() => { const d = document.createElement('div'); d.id = 'updWn'; d.className = 'upd-wn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'updWnT');
     d.innerHTML = '<div class="wn-card"><span class="wn-grab" aria-hidden="true"></span><div class="wn-top"><span class="wn-ok" id="updWnIc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.8 4.2 4.2L18.5 7.6"/></svg></span><div><b id="updWnT"></b><small id="updWnD"></small></div></div>'
-      + '<div class="wn-body" id="updWnL"></div><div class="wn-acts"><button type="button" class="btn primary" id="updWnGo" hidden>Update now</button><button type="button" class="btn" id="updWnDone">Done</button><button type="button" class="wn-link" id="updWnHist">Update history</button></div></div>'; document.body.appendChild(d); return d; })();
+      + '<div class="wn-body" id="updWnL"></div><div class="wn-acts"><button type="button" class="btn primary" id="updWnGo" hidden>Update now</button><button type="button" class="btn" id="updWnDone">Done</button></div></div>'; document.body.appendChild(d); return d; })();
 
   /* ---- talking to the service worker ---- */
   const ask = (w, msg, ms = 1800) => new Promise(res => {
@@ -4761,12 +4481,11 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
     $('#updWnL').innerHTML = rels.map((r, i) => '<section class="wn-rel" style="--i:' + i + '">' + (rels.length > 1 ? '<h4>VOID ' + safe(r.version) + '<span class="rel-tag k-' + safe(r.type) + '">' + (KL[r.type] || 'Update') + '</span></h4>' : '')
       + '<ul class="wn-list">' + r.notes.map((x, j) => '<li style="--j:' + (i * 4 + j) + '">' + safe(x) + '</li>').join('') + '</ul></section>').join('');
     $('#updWnGo').hidden = !ready; $('#updWnDone').textContent = done ? 'Done' : ready ? 'Not now' : 'Close';
-    $('#updWnHist').hidden = false; $('#updWnL').scrollTop = 0;
+    $('#updWnL').scrollTop = 0;
     wn._back = document.activeElement; wn.classList.add('show'); const card = wn.firstElementChild; card.tabIndex = -1; card.focus({ preventScroll: true });   /* dialog title is announced via aria-labelledby */
   }
   $('#updWnDone').onclick = wnClose;
   $('#updWnGo').onclick = () => { wnClose(); installNow(); };
-  $('#updWnHist').onclick = () => { wnClose(); openScreen('historyScreen'); renderHistory(); };
   wn.addEventListener('click', e => { if (e.target === wn) wnClose(); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -4857,28 +4576,6 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
     U.manual = true; if (U.phase === 'failed') U.phase = 'idle'; check({ manual: true });
   };
 
-  /* ---- history ---- */
-  async function renderHistory() {
-    const box = $('#historyList'), hero = $('#historyHero'); box.innerHTML = '';
-    const m = (await fetchInstalledManifest()) || U.latest;
-    const inst = U.installed, n = newer(), v = U.latest && U.latest.version;
-    if (hero) {
-      hero.className = 'hs-hero' + (n ? ' has-new' : '');
-      hero.innerHTML = '<span class="hs-k">Installed</span><b>' + safe(inst || '') + '</b><small>' + (U.swapped ? 'VOID ' + safe(U.swapped) + ' is installed. Reload to use it' : n ? 'VOID ' + safe(v) + ' ' + (U.phase === 'ready' ? 'is ready to install' : 'is available') : 'You’re on the latest version') + '</small>'
-        + (n && U.phase === 'ready' ? '<button type="button" class="btn primary" id="hsGo">Install VOID ' + safe(v) + '</button>' : '');
-      const go = $('#hsGo'); if (go) go.onclick = () => $('#updInstallBtn').click();
-    }
-    if (!m) { box.innerHTML = '<p class="page-sub">History isn’t available yet. Open VOID once while online.</p>'; return; }
-    const list = relsOf(m);
-    if (n && !list.some(r => r.version === v)) list.unshift(relsOf(U.latest)[0]);
-    box.innerHTML = '<div class="rel-list">' + list.map((r, i) => {
-      const cur = r.version === inst, avail = n && r.version === v;
-      return `<article class="rel${cur ? ' cur' : ''}${avail ? ' new' : ''}" style="--i:${i}"><div class="rel-h"><b>VOID ${safe(r.version)}</b><span class="rel-tag k-${safe(r.type)}">${KL[r.type] || 'Update'}</span>${cur ? '<span class="rel-tag on">Installed</span>' : ''}${avail ? '<span class="rel-tag av">Available</span>' : ''}</div>`
-        + `<small class="rel-d">${fmtDate(r.date)}</small><ul class="rel-n">${(r.notes || []).map(x => '<li>' + safe(x) + '</li>').join('')}</ul></article>`;
-    }).join('') + '</div>';
-  }
-  $('#updHistoryBtn').onclick = () => { openScreen('historyScreen'); renderHistory(); };
-  $('#historyBack').onclick = () => openScreen('settingsScreen');
 
   /* ---- start up ---- */
   async function afterInstall() {
@@ -4993,7 +4690,6 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
     share: { label: 'Share a note', d: 'Text, PDF or image', sel: '.ed-share', t: 'Share from the editor', x: 'Tap the share button to send a note as text, a PDF or an image, or save it to your device.', enter() { openEditor(null, null); } },
     trash: { label: 'Recently Deleted', d: 'Restore notes you removed', sel: '#deletedBtn', t: 'Deleted notes wait here', x: 'Notes you delete are kept in Recently Deleted so you can restore them or remove them for good.', enter() { openLibrary(); } },
     updates: { label: 'Updates', d: 'Check and install new versions', sel: '#updCheckBtn', t: 'Stay up to date', x: 'Check for updates here. A new version downloads and verifies first, and your current version keeps working until you choose to install it.', enter() { openScreen('settingsScreen'); } },
-    experimental: { label: 'Experimental Mode', d: 'Try a redesigned VOID', sel: '#xpCard', t: 'Experimental Mode', x: 'Download a fully redesigned VOID as a separate package. It uses the same notes and settings, and you can switch back to Standard at any time.', enter() { openScreen('settingsScreen'); } },
   };
   const tour = $('#tour'); let tOpen = false, tCleanup = null;
   const blocked = () => ['#onboard', '#wn', '#vModal'].some(q => { const e = $(q); return e && e.classList.contains('open'); }) || !!document.querySelector('.sheet.open,.action-menu.open,.picker.open,.scrim.open');
@@ -6181,7 +5877,7 @@ syncNav();
       if (r.s === 'notesScreen') { renderNotes(); openScreen('notesScreen'); requestAnimationFrame(() => { $('#notesScroll').scrollTop = +r.y || 0; }); }
       else if (r.s === 'foldersScreen') { renderFolders(); openScreen('foldersScreen'); }
       else if (r.s === 'deletedScreen') { renderDeleted(); openScreen('deletedScreen'); }
-      else if (r.s === 'settingsScreen' || r.s === 'privacyScreen' || r.s === 'historyScreen') openScreen(r.s);
+      else if (r.s === 'settingsScreen' || r.s === 'privacyScreen') openScreen(r.s);
       if (r.id) { const n = notes.find(x => x.id === r.id); if (n) openEditor(n, null); }
     } catch {}
     setTimeout(() => { restoring = false; document.documentElement.classList.remove('restoring'); save(); sync(); }, 450);
@@ -6192,7 +5888,7 @@ syncNav();
     || document.body.classList.contains('ms-on') || document.body.classList.contains('searching');
   const depth = () => {
     const t = anyTabOpen();
-    return (t ? 1 : 0) + ((t === 'deletedScreen' || t === 'privacyScreen' || t === 'historyScreen') ? 1 : 0) + (ed.classList.contains('open') ? 1 : 0) + (overlayOpen() ? 1 : 0);
+    return (t ? 1 : 0) + ((t === 'deletedScreen' || t === 'privacyScreen') ? 1 : 0) + (ed.classList.contains('open') ? 1 : 0) + (overlayOpen() ? 1 : 0);
   };
 
   function back() {
@@ -6212,7 +5908,7 @@ syncNav();
     if (ed.classList.contains('open')) { requestCloseEditor(); return true; }
     const t = anyTabOpen();
     if (t === 'deletedScreen') { openScreen(PARENT.deletedScreen || 'notesScreen'); return true; }
-    if (t === 'privacyScreen' || t === 'historyScreen') { openScreen('settingsScreen'); return true; }
+    if (t === 'privacyScreen') { openScreen('settingsScreen'); return true; }
     if (t) { closeAllScreens(); paintHome(); return true; }
     return false;
   }
@@ -6246,180 +5942,6 @@ syncNav();
   restore();
 })();
 
-/* ============ Experimental Experience: installer, verifier and activation ============
-   The package (xp/) is downloaded, SHA-256 verified and stored in its own cache "void-xp-pkg", separate from the app shell.
-   It is a presentation layer only: notes, folders, attachments, storage and the update system are never touched.
-   State lives in its own key "void.xp.v2": { inst, on, seen, onboarded, fails, booting, paused }. */
-(function () {
-'use strict';
-const KEY = 'void.xp.v2', CACHE = 'void-xp-pkg', root = document.documentElement;
-const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
-const write = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
-const patch = o => { const s = Object.assign(read(), o); write(s); return s; };
-const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wait = ms => new Promise(r => setTimeout(r, ms));
-const abs = p => new URL(p, document.baseURI).href;
-const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-const $x = id => document.getElementById(id);
-let busy = false, ctl = null, lastTrigger = null, latest = null;
-
-/* ---------- progress wave (real values only) ---------- */
-const wv = $x('xpWave'); let wf = null;
-wv.innerHTML = '<svg class="xpw" viewBox="0 0 240 14" preserveAspectRatio="none" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100"><path class="tr" d="M0 7Q10 0 20 7T40 7T60 7T80 7T100 7T120 7T140 7T160 7T180 7T200 7T220 7T240 7"/><path class="fl" pathLength="240" stroke-dasharray="240 240" stroke-dashoffset="240" d="M0 7Q10 0 20 7T40 7T60 7T80 7T100 7T120 7T140 7T160 7T180 7T200 7T220 7T240 7"/></svg>';
-const svg = wv.firstChild; wf = svg.querySelector('.fl');
-function setProg(p) { svg.classList.remove('ind'); wf.setAttribute('stroke-dasharray', '240 240'); wf.setAttribute('stroke-dashoffset', String(240 - 240 * p)); const n = Math.round(p * 100); svg.setAttribute('aria-valuenow', String(n)); $x('xpPct').textContent = n + '%'; }
-function indet() { svg.classList.add('ind'); svg.removeAttribute('aria-valuenow'); wf.setAttribute('stroke-dasharray', '48 192'); wf.setAttribute('stroke-dashoffset', '0'); $x('xpPct').textContent = ''; }
-
-/* ---------- package store ---------- */
-const mk = (v, p) => abs('xp/' + v + '/' + p);
-async function fetchManifest() {
-  const r = await fetch(abs('xp/xp-manifest.json'), { cache: 'no-store' });
-  if (!r.ok) throw new Error('The Experimental package isn’t available right now (HTTP ' + r.status + ').');
-  const m = await r.json();
-  if (m.id !== 'void-experimental' || !/^\d+\.\d+\.\d+$/.test(m.version) || !Array.isArray(m.files)) throw new Error('The package manifest is invalid.');
-  const ok = m.files.every(f => /^[\w.-]+$/.test(f.path) && /^[0-9a-f]{64}$/.test(f.sha256) && f.size > 0);
-  if (!ok || !['xp.css', 'xp.js'].every(n => m.files.some(f => f.path === n))) throw new Error('The package manifest is incomplete.');
-  return m;
-}
-async function isComplete(v) { try { const c = await caches.open(CACHE); return !!(await c.match(mk(v, '__complete'))); } catch { return false; } }
-async function fetchFile(f, v, signal, onBytes) {
-  let last;
-  for (let i = 0; i < 3; i++) {
-    let got = 0;
-    try {
-      const r = await fetch(abs('xp/' + f.path), { cache: 'no-store', signal });
-      if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + f.path);
-      const chunks = []; let total = 0;
-      if (r.body && r.body.getReader) { const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); total += value.length; onBytes(value.length); got += value.length; } }
-      else { const b = new Uint8Array(await r.arrayBuffer()); chunks.push(b); total = b.length; onBytes(total); got = total; }
-      const buf = new Uint8Array(total); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
-      if (total !== f.size) throw new Error('Size mismatch for ' + f.path);
-      if (hex(await crypto.subtle.digest('SHA-256', buf)) !== f.sha256) throw new Error('Verification failed for ' + f.path);
-      return buf;
-    } catch (e) { onBytes(-got); last = e; if (e.name === 'AbortError') throw e; await wait(400 * (i + 1)); }
-  }
-  throw last;
-}
-/* download + verify each file, keep verified files so a retry resumes; the package only counts once sealed with a marker */
-async function install(man, onP, signal) {
-  if (!window.caches || !crypto.subtle) throw new Error('This browser can’t store the package safely.');
-  const c = await caches.open(CACHE), v = man.version, total = man.files.reduce((a, f) => a + f.size, 0); let done = 0;
-  const tick = n => { done += n; onP(Math.max(0, Math.min(1, done / total))); };
-  onP(0);
-  for (const f of man.files) {
-    const key = mk(v, f.path), have = await c.match(key);
-    if (have) { const b = await have.arrayBuffer(); if (b.byteLength === f.size && hex(await crypto.subtle.digest('SHA-256', b)) === f.sha256) { tick(f.size); continue; } await c.delete(key); }
-    try { const buf = await fetchFile(f, v, signal, tick); await c.put(key, new Response(buf, { headers: { 'Content-Type': f.path.endsWith('.css') ? 'text/css' : 'text/javascript' } })); }
-    catch (e) { if (f.required === false && e.name !== 'AbortError') continue; throw e; }
-  }
-  for (const f of man.files) if (f.required !== false && !(await c.match(mk(v, f.path)))) throw new Error('Incomplete download');
-  await c.put(mk(v, '__complete'), new Response(JSON.stringify(man), { headers: { 'Content-Type': 'application/json' } }));
-  for (const k of await c.keys()) if (!k.url.startsWith(abs('xp/' + v + '/'))) await c.delete(k);   /* drop older package versions only after the new one is sealed */
-  onP(1);
-}
-async function removePackage() { try { await caches.delete(CACHE); } catch {} }
-const errText = e => (e && e.name === 'QuotaExceededError') ? 'Not enough storage space for the package. Free some space and try again.' : (!navigator.onLine ? 'You’re offline. Connect to download Experimental Mode.' : (e && e.message) || 'The download didn’t finish.');
-
-/* ---------- UI ---------- */
-const P = $x('xpPrimary'), S = $x('xpSecondary'), T = $x('xpTourBtn'), R = $x('xpRemove'), N = $x('xpNote'), ST = $x('xpStatus'), PR = $x('xpProg');
-const dlg = document.createElement('div'); dlg.className = 'xp-dlg'; dlg.setAttribute('role', 'alertdialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'xpT');
-dlg.innerHTML = '<div class="xp-dc"><h3 id="xpT"></h3><p id="xpP"></p><div class="xp-acts"><button type="button" class="go" id="xpGo"></button><button type="button" id="xpNo"></button></div></div>';
-document.body.appendChild(dlg);
-const veil = document.createElement('div'); veil.className = 'xp-veil'; veil.setAttribute('aria-hidden', 'true');
-veil.innerHTML = '<div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"/></svg><b id="xpVT"></b><small>Your notes stay exactly as they are</small></div>';
-document.body.appendChild(veil);
-const ask = o => new Promise(res => {
-  $x('xpT').textContent = o.title; $x('xpP').textContent = o.text;
-  const go = $x('xpGo'), no = $x('xpNo'); go.textContent = o.go; go.className = o.danger ? 'dg' : 'go'; no.textContent = o.no || 'Cancel';
-  const done = v => { dlg.classList.remove('show'); removeEventListener('keydown', key); res(v); if (lastTrigger) lastTrigger.focus(); };
-  const key = e => { if (e.key === 'Escape') done(false); };
-  go.onclick = () => done(true); no.onclick = () => done(false); dlg.onclick = e => { if (e.target === dlg) done(false); };
-  addEventListener('keydown', key); dlg.classList.add('show'); go.focus();
-});
-function paint(mode, extra) {
-  const s = read(), live = root.hasAttribute('data-xp'), has = !!s.inst;
-  $x('xpNew').hidden = !!s.seen;
-  PR.hidden = mode !== 'downloading'; N.hidden = true; N.className = 'xp-note';
-  P.disabled = false; S.hidden = true; T.hidden = !live; R.hidden = !has || mode === 'downloading';
-  if (mode === 'downloading') { ST.textContent = 'Downloading…'; P.textContent = 'Downloading…'; P.disabled = true; S.hidden = false; S.textContent = 'Cancel'; S.dataset.a = 'cancel'; R.hidden = true; return; }
-  if (live) { ST.textContent = 'Active · package v' + s.inst; P.textContent = 'Switch to Standard Mode'; P.dataset.a = 'standard'; P.classList.remove('go'); }
-  else if (has) { ST.textContent = 'Installed · v' + s.inst + ' · ready'; P.textContent = 'Restart to activate'; P.dataset.a = 'activate'; P.classList.add('go'); }
-  else { ST.textContent = 'Not installed'; P.textContent = mode === 'error' ? 'Try again' : 'Download Experimental Mode'; P.dataset.a = 'download'; P.classList.add('go'); }
-  if (live && latest && latest.version !== s.inst) { N.hidden = false; N.textContent = 'A newer Experimental package (v' + latest.version + ') is available.'; S.hidden = false; S.textContent = 'Update package'; S.dataset.a = 'update'; }
-  if (!live && has && latest && latest.version !== s.inst) { S.hidden = false; S.textContent = 'Update package'; S.dataset.a = 'update'; }
-  if (s.paused && !live) { N.hidden = false; N.className = 'xp-note warn'; N.textContent = 'Experimental Mode couldn’t start and was paused. Standard VOID is unaffected. Reinstall the package to try again.'; }
-  if (mode === 'error') { N.hidden = false; N.className = 'xp-note warn'; N.textContent = extra; }
-  if (live) { N.hidden = false; if (!latest || latest.version === s.inst) N.textContent = 'Experimental Mode is active. Your notes, folders and settings are shared with Standard Mode.'; }
-}
-async function doInstall(update) {
-  if (busy) return; busy = true; ctl = new AbortController(); setProg(0); indet(); paint('downloading');
-  try {
-    const man = await fetchManifest(); setProg(0);
-    if (!update && (await isComplete(man.version))) { patch({ inst: man.version, paused: 0, fails: 0 }); setProg(1); }
-    else await install(man, setProg, ctl.signal);
-    patch({ inst: man.version, paused: 0, fails: 0 }); latest = man; busy = false; ctl = null;
-    toast('Experimental Mode is ready', 'ok'); paint();
-    if (!root.hasAttribute('data-xp')) activate();
-  } catch (e) {
-    busy = false; ctl = null;
-    if (e && e.name === 'AbortError') { toast('Download cancelled. Progress is kept.', 'warn'); paint(); }
-    else paint('error', errText(e));
-  }
-}
-async function activate() {
-  if (await ask({ title: 'Restart to activate', text: 'VOID needs to restart once to switch to Experimental Mode. Your notes, folders and settings are not touched.', go: 'Restart now', no: 'Later' })) {
-    patch({ on: 1, booting: 0, fails: 0, paused: 0, tourPending: read().onboarded ? 0 : 1 }); location.reload();
-  }
-}
-async function toStandard(x, y) {
-  if (busy) return; busy = true;
-  veil.style.setProperty('--x', x + 'px'); veil.style.setProperty('--y', y + 'px'); $x('xpVT').textContent = 'Returning to Standard';
-  veil.className = 'xp-veil'; void veil.offsetWidth; veil.classList.add('in'); await wait(reduce() ? 170 : 620);
-  patch({ on: 0, booting: 0, fails: 0 });
-  try { if (window.VOID_XP) window.VOID_XP.unmount(); } catch {}
-  const st = $x('xpLayer'); if (st) st.remove(); root.removeAttribute('data-xp');
-  paint(); await wait(reduce() ? 80 : 380);
-  veil.classList.remove('in'); veil.classList.add('out'); await wait(reduce() ? 170 : 460); veil.className = 'xp-veil'; busy = false;
-  toast('Standard Mode restored', 'ok');
-}
-function tour() { if (!window.__xpBoot) return; window.__xpBoot.then(o => { const t = o.t['onboarding.js']; if (!t) return; const u = URL.createObjectURL(new Blob([t], { type: 'text/javascript' })), sc = document.createElement('script'); sc.src = u; sc.onload = () => { URL.revokeObjectURL(u); sc.remove(); window.VOID_XP_TOUR && window.VOID_XP_TOUR(() => patch({ onboarded: 1, tourPending: 0 })); }; document.head.appendChild(sc); }).catch(() => {}); }
-
-P.addEventListener('click', async e => {
-  lastTrigger = P; patch({ seen: 1 }); const a = P.dataset.a;
-  if (a === 'download') doInstall(false);
-  else if (a === 'activate') activate();
-  else if (a === 'standard') { if (await ask({ title: 'Return to Standard Mode?', text: 'You’ll go back to the familiar VOID. Your notes, folders and settings stay exactly as they are, and the package stays installed.', go: 'Return to Standard' })) { const r = P.getBoundingClientRect(); toStandard(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2); } }
-});
-S.addEventListener('click', () => { lastTrigger = S; const a = S.dataset.a; if (a === 'cancel' && ctl) ctl.abort(); else if (a === 'update') doInstall(true); });
-T.addEventListener('click', () => { lastTrigger = T; tour(); });
-R.addEventListener('click', async e => {
-  lastTrigger = R; if (busy) return;
-  if (!(await ask({ title: 'Remove Experimental package?', text: 'This deletes the downloaded package from this device. Your notes and settings are not affected. You can download it again later.', go: 'Remove package', danger: true }))) return;
-  const live = root.hasAttribute('data-xp'); if (live) await toStandard(innerWidth / 2, innerHeight / 2);
-  await removePackage(); patch({ inst: '', on: 0, booting: 0, paused: 0 }); latest = null; paint(); toast('Experimental package removed', 'ok');
-});
-
-/* ---------- startup: confirm the saved preference really took, otherwise fall back safely ---------- */
-(async function boot() {
-  const s = read();
-  if (window.__xpBoot) {
-    try {
-      const o = await window.__xpBoot;
-      const u = URL.createObjectURL(new Blob([o.t['xp.js']], { type: 'text/javascript' })), sc = document.createElement('script'); sc.src = u;
-      await new Promise((ok, no) => { sc.onload = ok; sc.onerror = () => no(new Error('runtime failed')); document.head.appendChild(sc); }); URL.revokeObjectURL(u); sc.remove();
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      if (getComputedStyle(root).getPropertyValue('--xp-ok').trim() !== '1' || !window.VOID_XP) throw new Error('layer did not apply');
-      patch({ booting: 0, fails: 0 }); paint();
-      if (read().tourPending) { await wait(600); tour(); }
-    } catch (e) {
-      const st = $x('xpLayer'); if (st) st.remove(); root.removeAttribute('data-xp'); root.removeAttribute('data-xp-boot');
-      const n = patch({ booting: 0, fails: (read().fails || 0) + 1, on: 0, paused: 1 }); paint(); toast('Experimental Mode couldn’t start. Standard VOID is unchanged.', 'warn');
-    }
-  } else { const s2 = read(); if (s2.inst && !(await isComplete(s2.inst))) patch({ inst: '', on: 0 }); paint(); }   /* the browser may have evicted the package: never claim it is installed when it isn’t */
-  /* quiet check for a newer package; never downloads or activates anything by itself */
-  if (read().inst && navigator.onLine) fetchManifest().then(m => { latest = m; if (!busy) paint(); }).catch(() => {});
-})();
-})();
 
 })();
 
@@ -6459,5 +5981,14 @@ function paint(){var u=firstUrl(body.value);cur=u;if(!u){card.hidden=true;return
 var t;body.addEventListener('input',function(){clearTimeout(t);t=setTimeout(paint,500)});
 new MutationObserver(function(){if(scr.classList.contains('open'))setTimeout(paint,120)}).observe(scr,{attributes:true,attributeFilter:['class']});
 })()</script>
+<script>(function(){var btn=document.getElementById('updCheckBtn');if(!btn)return;
+var ov=document.createElement('div');ov.className='chk-ov';ov.setAttribute('role','status');ov.setAttribute('aria-live','polite');
+ov.innerHTML='<div class="chk-box"><span class="chk-spin" aria-hidden="true"></span><b>Checking for updates</b><small hidden>Still checking. This can take a moment on a slow connection.</small></div>';document.body.appendChild(ov);
+var want=false,wt=0,on=false,st=0,mt=0,sm=ov.querySelector('small');
+function show(){if(on)return;on=true;ov.classList.add('on');st=setTimeout(function(){sm.hidden=false},6000);mt=setTimeout(hide,20000)}
+function hide(){on=false;want=false;clearTimeout(st);clearTimeout(mt);ov.classList.remove('on');sm.hidden=true}
+btn.addEventListener('click',function(){want=true;clearTimeout(wt);wt=setTimeout(function(){want=false},1500)},true);
+function sync(){if(btn.dataset.s==='checking'){if(want)show()}else if(on)hide()}
+new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:['data-s']});sync()})()</script>
 </body>
 </html>
