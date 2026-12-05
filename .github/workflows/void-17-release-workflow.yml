@@ -1,0 +1,165 @@
+name: Prepare VOID 1.7.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prepare-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out VOID
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Prepare VOID 1.7.0 source files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import datetime
+          import hashlib
+          import json
+          import re
+          import sys
+
+          root = Path(".")
+          index_path = root / "index.html"
+          sw_path = root / "sw.js"
+          manifest_path = root / "version.json"
+
+          for path in (index_path, sw_path, manifest_path, root / "manifest.webmanifest"):
+              if not path.is_file():
+                  sys.exit(f"STOP: required file is missing: {path}")
+
+          html = index_path.read_text(encoding="utf-8")
+          sw = sw_path.read_text(encoding="utf-8")
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+          if manifest.get("version") == "1.7.0":
+              sys.exit("VOID 1.7.0 is already prepared. No changes made.")
+          if manifest.get("version") != "1.6.0":
+              sys.exit(f"STOP: expected version 1.6.0, found {manifest.get('version')!r}. No changes made.")
+          if '<meta name="void-version" content="1.6.0">' not in html:
+              sys.exit("STOP: the expected 1.6.0 version tag was not found in index.html.")
+          if "const VERSION = '1.6.0';" not in sw:
+              sys.exit("STOP: the expected 1.6.0 version constant was not found in sw.js.")
+          if "id=\"navIndicator\"" not in html or ".bottom-nav .nav-indicator{display:none!important}" not in html:
+              sys.exit("STOP: the expected navigation markup/hidden-indicator rule was not found. No changes made.")
+          if 'id="void-17-expressive-motion"' in html:
+              sys.exit("STOP: the VOID 1.7.0 motion layer already exists. No changes made.")
+
+          motion_css = r"""
+          <style id="void-17-expressive-motion">
+          /* VOID 1.7.0 — restore the moving navigation selection and refine expressive feedback. */
+          .bottom-nav .nav-indicator{
+            display:block!important;position:absolute!important;z-index:0!important;
+            top:7px!important;left:7px!important;height:calc(100% - 14px)!important;
+            width:0;border-radius:21px!important;pointer-events:none!important;
+            background:var(--grad)!important;
+            border:1px solid color-mix(in srgb,var(--accent) 44%,transparent)!important;
+            box-shadow:0 8px 22px -8px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -4px 9px rgba(0,0,0,.12)!important;
+            opacity:1;will-change:transform,width;
+            transition:transform .58s var(--spring-soft),width .58s var(--spring-soft),opacity .2s ease!important;
+          }
+          .bottom-nav .nav-indicator.hidden{opacity:0!important}
+          .bottom-nav .nav-btn.active{
+            color:var(--accent-ink)!important;background:transparent!important;
+            box-shadow:none!important;
+          }
+          .bottom-nav .nav-btn{
+            -webkit-tap-highlight-color:transparent;
+            transition:color .24s var(--ease),transform .42s var(--spring-soft),background .24s ease!important;
+          }
+          .bottom-nav .nav-btn:active{transform:scale(.94)!important}
+          .bottom-nav .nav-btn.active .ic{filter:drop-shadow(0 1px 2px rgba(0,0,0,.12))}
+          .mode-switch{touch-action:manipulation;outline-offset:4px}
+          .mode-switch span{will-change:transform}
+          .mode-switch[aria-checked=true] span{box-shadow:0 2px 8px rgba(0,0,0,.24),0 0 0 3px color-mix(in srgb,var(--accent-ink) 12%,transparent)}
+          :where(.bottom-nav .nav-btn,.mode-switch):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+          @media(hover:hover){
+            .bottom-nav .nav-btn:not(.active):hover{background:var(--hl)!important;color:var(--text)!important}
+            .mode-switch:hover{filter:brightness(1.06)}
+          }
+          @media(prefers-reduced-motion:reduce){
+            .bottom-nav .nav-indicator,.bottom-nav .nav-btn,.mode-switch,.mode-switch span{
+              transition:none!important;animation:none!important;will-change:auto!important
+            }
+          }
+          </style>
+          """
+
+          html = html.replace(
+              '<meta name="void-version" content="1.6.0">',
+              '<meta name="void-version" content="1.7.0">',
+              1
+          )
+          html = html.replace("</head>", motion_css + "\n</head>", 1)
+          sw = sw.replace("const VERSION = '1.6.0';", "const VERSION = '1.7.0';", 1)
+
+          old_release = {
+              "version": manifest["version"],
+              "type": manifest.get("type", "major"),
+              "date": manifest.get("date", "2026-12-04"),
+              "notes": manifest.get("notes", [])
+          }
+          manifest["version"] = "1.7.0"
+          manifest["type"] = "minor"
+          manifest["date"] = "2026-12-05"
+          manifest["notes"] = [
+              "Restored the animated selection capsule in the main navigation dock",
+              "Refined expressive spring motion, active navigation states and touch feedback",
+              "Improved switch interaction and keyboard focus visibility",
+              "Navigation and switch motion now respect the device reduced-motion setting"
+          ]
+          manifest["history"] = [old_release] + manifest.get("history", [])
+
+          previous = {item["path"]: item for item in manifest.get("files", []) if "path" in item}
+          shipped = [
+              ("index.html", False),
+              ("manifest.webmanifest", False),
+              ("icon-192.png", True),
+              ("icon-512.png", True),
+              ("icon-maskable-512.png", True),
+              ("apple-touch-icon.png", True)
+          ]
+          file_entries = []
+          for filename, optional in shipped:
+              path = root / filename
+              entry = {"path": filename}
+              if path.is_file():
+                  entry["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+              elif not optional:
+                  sys.exit(f"STOP: required release file is missing: {filename}")
+              elif previous.get(filename, {}).get("sha256"):
+                  entry["sha256"] = previous[filename]["sha256"]
+              if optional:
+                  entry["optional"] = True
+              file_entries.append(entry)
+
+          manifest["files"] = file_entries
+          index_path.write_text(html, encoding="utf-8")
+          sw_path.write_text(sw, encoding="utf-8")
+          manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+          # Parse again so malformed JSON cannot be committed.
+          json.loads(manifest_path.read_text(encoding="utf-8"))
+          assert '<meta name="void-version" content="1.7.0">' in html
+          assert "const VERSION = '1.7.0';" in sw
+          assert 'id="void-17-expressive-motion"' in html
+          print("Prepared VOID 1.7.0: index.html, sw.js and version.json.")
+          PY
+
+      - name: Commit the prepared release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js version.json
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git commit -m "Prepare VOID 1.7.0 expressive motion release"
+          git push origin main
