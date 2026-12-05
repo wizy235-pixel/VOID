@@ -1,13 +1,12 @@
 {
-  "version": "1.6.0",
-  "type": "major",
-  "date": "2026-12-04",
+  "version": "1.7.0",
+  "type": "minor",
+  "date": "2026-12-05",
   "notes": [
-    "A larger, bolder floating navigation dock with readable labels and generous touch targets",
-    "A rebuilt, card-based Settings layout with clearer sections and roomier controls",
-    "A simple animated Dark mode on/off switch",
-    "The in-app updater, service worker and release manifest are synchronized to the same installed version",
-    "Existing notes, storage, backup and offline update behavior are preserved"
+    "Restored the animated selection capsule in the main navigation dock",
+    "Refined expressive spring motion, active navigation states and touch feedback",
+    "Improved switch interaction and keyboard focus visibility",
+    "Navigation and switch motion now respect the device reduced-motion setting"
   ],
   "files": [
     {
@@ -30,7 +29,7 @@
     },
     {
       "path": "icon-maskable-512.png",
-      "sha256": "2d82edca5a0124f475697ccf4aecf67528782d104e5fec58bdbd39f52a19d515",
+      "sha256": "66e81068835472d9371a4383df1bce1eb64f593d3e8e8c73e1164c1c8a8f6fc1",
       "optional": true
     },
     {
@@ -40,6 +39,18 @@
     }
   ],
   "history": [
+    {
+      "version": "1.6.0",
+      "type": "major",
+      "date": "2026-12-04",
+      "notes": [
+        "A larger, bolder floating navigation dock with readable labels and generous touch targets",
+        "A rebuilt, card-based Settings layout with clearer sections and roomier controls",
+        "A simple animated Dark mode on/off switch",
+        "The in-app updater, service worker and release manifest are synchronized to the same installed version",
+        "Existing notes, storage, backup and offline update behavior are preserved"
+      ]
+    },
     {
       "version": "1.5.0",
       "type": "minor",
