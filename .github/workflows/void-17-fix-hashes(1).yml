@@ -1,0 +1,66 @@
+name: Fix VOID 1.7.0 file verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix-hashes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out VOID
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Recalculate release file hashes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import json
+          import sys
+
+          root = Path(".")
+          vp = root / "version.json"
+          ip = root / "index.html"
+          mp = root / "manifest.webmanifest"
+
+          if not vp.is_file() or not ip.is_file() or not mp.is_file():
+              sys.exit("Required VOID release files are missing.")
+
+          manifest = json.loads(vp.read_text(encoding="utf-8"))
+          if manifest.get("version") != "1.7.0":
+              sys.exit(f"Expected VOID 1.7.0, found {manifest.get('version')!r}.")
+
+          entries = {item["path"]: item for item in manifest.get("files", [])}
+          for name in ("index.html", "manifest.webmanifest"):
+              if name not in entries:
+                  entries[name] = {"path": name}
+              entries[name]["sha256"] = hashlib.sha256((root / name).read_bytes()).hexdigest()
+
+          manifest["files"] = list(entries.values())
+          vp.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+          # Verify the stored hashes against the exact bytes that will be published.
+          saved = json.loads(vp.read_text(encoding="utf-8"))
+          for name in ("index.html", "manifest.webmanifest"):
+              actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
+              if saved["files"][[x["path"] for x in saved["files"]].index(name)]["sha256"] != actual:
+                  sys.exit(f"Hash verification failed for {name}.")
+          print("VOID 1.7.0 hashes corrected and verified.")
+          PY
+
+      - name: Commit corrected hashes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          if git diff --cached --quiet; then
+            echo "Hashes are already correct."
+            exit 0
+          fi
+          git commit -m "Fix VOID 1.7.0 release file hashes"
+          git push origin main
