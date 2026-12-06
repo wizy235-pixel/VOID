@@ -9,18 +9,22 @@
 
 A release bumps the version (fix = 1.1.0 -> 1.1.1, minor -> 1.2.0, major -> 2.0.0), sets today's date and moves the
 old release into the history. The version is then stamped into sw.js and into index.html (<meta name="void-version">),
-and the SHA-256 of every shipped file is written to version.json. Upload ALL files (including the assets/ folder) to GitHub together."""
+and the SHA-256 of every shipped file is written to version.json.
+
+VOID is self-contained: wallpapers, textures and effects are generated in index.html (CSS + inline SVG), so there is no
+assets/ folder. version.json lists only files that genuinely exist beside this script. index.html and
+manifest.webmanifest are required. The icons are optional: they are listed (and hashed) only when the PNG is present
+here, and an optional file can never block an update. Upload every file listed in version.json, plus sw.js, together."""
 import hashlib, json, re, sys, pathlib, datetime
 root = pathlib.Path(__file__).parent
 vp, sp, hp = root / 'version.json', root / 'sw.js', root / 'index.html'
 SEMVER = re.compile(r'^\d+\.\d+\.\d+$')
 SW_RE = re.compile(r"(const VERSION = ')([^']*)(')")
 META_RE = re.compile(r'(<meta name="void-version" content=")([^"]*)(">)')
+# (path, optional). Nothing else is ever shipped, and nothing is listed unless the file is really here.
 SHIP = [('index.html', False), ('manifest.webmanifest', False), ('icon-192.png', True), ('icon-512.png', True), ('icon-maskable-512.png', True), ('apple-touch-icon.png', True)]
-# every wallpaper, texture and effect under assets/ is a mandatory file: downloaded and SHA-256 verified before an update can be installed
-SHIP += [(q.relative_to(root).as_posix(), False) for q in sorted((root / 'assets').rglob('*')) if q.is_file()]
 man = json.loads(vp.read_text(encoding='utf-8'))
-prev = {f['path']: f for f in man.get('files', [])}   # remembered hashes for files not present beside this script
+prev = {f['path']: f for f in man.get('files', [])}   # hashes recorded by an earlier release, used only for optional icons not present beside this script
 args = sys.argv[1:]
 check = args == ['--check']
 if check: args = []
@@ -39,16 +43,18 @@ if args:
 sw, html = sp.read_text(encoding='utf-8'), hp.read_text(encoding='utf-8')
 if not SW_RE.search(sw): fail('sw.js has no "const VERSION = \'x\'" line')
 if not META_RE.search(html): fail('index.html has no <meta name="void-version" content="..."> tag')
+# the app must not point at image files it does not ship
+missing_refs = sorted(set(re.findall(r"assets/[\w./-]+", html)))
+if missing_refs: fail('index.html still references files under assets/: ' + ', '.join(missing_refs[:5]))
 sw2, html2 = SW_RE.sub(lambda m: m.group(1) + cur + m.group(3), sw, 1), META_RE.sub(lambda m: m.group(1) + cur + m.group(3), html, 1)
 files = []
 for path, optional in SHIP:
     p = root / path
-    data = html2.encode('utf-8') if path == 'index.html' else (p.read_bytes() if p.exists() else None)
-    e = None
+    data = html2.encode('utf-8') if path == 'index.html' else (p.read_bytes() if p.is_file() else None)
     if data is not None: e = {'path': path, 'sha256': hashlib.sha256(data).hexdigest()}
     elif not optional: fail(f'missing required file {path}')
-    elif path in prev and prev[path].get('sha256'): e = {'path': path, 'sha256': prev[path]['sha256']}
-    else: e = {'path': path}
+    elif path in prev and prev[path].get('sha256'): e = {'path': path, 'sha256': prev[path]['sha256']}   # icon not beside this script: keep its recorded hash
+    else: continue   # not here and never recorded: do not list it
     if optional: e['optional'] = True   # a missing icon must never block an update
     files.append(e)
 man['files'] = files
@@ -56,6 +62,6 @@ out = json.dumps(man, indent=2, ensure_ascii=False) + '\n'
 if check:
     bad = [n for n, ok in (('sw.js VERSION', sw == sw2), ('index.html void-version', html == html2), ('version.json hashes', vp.read_text(encoding='utf-8') == out)) if not ok]
     if bad: sys.exit('Out of sync: ' + ', '.join(bad) + '. Run: python3 release.py')
-    print(f'OK. VOID {cur} is consistent across version.json, sw.js, index.html and file hashes.'); sys.exit(0)
+    print(f'OK. VOID {cur} is consistent across version.json, sw.js, index.html and file hashes ({len(files)} files listed).'); sys.exit(0)
 sp.write_text(sw2, encoding='utf-8'); hp.write_text(html2, encoding='utf-8'); vp.write_text(out, encoding='utf-8')
-print(f'Release {cur} ready ({man["type"]}, {man["date"]}). Upload every file to GitHub together.')
+print(f'Release {cur} ready ({man["type"]}, {man["date"]}). Upload every file listed in version.json, plus sw.js, to GitHub together.')
