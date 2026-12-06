@@ -1,17 +1,18 @@
 {
-  "version": "1.7.0",
-  "type": "minor",
-  "date": "2026-12-05",
+  "version": "1.7.1",
+  "type": "fix",
+  "date": "2026-12-06",
   "notes": [
-    "Restored the animated selection capsule in the main navigation dock",
-    "Refined expressive spring motion, active navigation states and touch feedback",
-    "Improved switch interaction and keyboard focus visibility",
-    "Navigation and switch motion now respect the device reduced-motion setting"
+    "More reliable photo, video and audio uploads on Android, including files with a missing or generic type",
+    "Audio attachments with a built-in player",
+    "Wallpaper gallery with six original wallpapers, textures and effects under Appearance",
+    "Pull to refresh now refreshes in place without reloading the page",
+    "Smoother spring motion when the video player opens and closes, and drag-to-dismiss on sheets"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "fc33b408ce24d62bdab464a34342518d9c9eb09f3cf5a108034b3df84d56936d"
+      "sha256": "ca4131c5dbe60d65761f3295ab76e439d71d863836e45a338ca9fc7e93f11467"
     },
     {
       "path": "manifest.webmanifest",
@@ -36,9 +37,88 @@
       "path": "apple-touch-icon.png",
       "sha256": "2361cf4567cfbe1fa369390b7791dfd7a4c3e5f21e240078a30ff692f53a5213",
       "optional": true
+    },
+    {
+      "path": "assets/effects/lightleak.webp",
+      "sha256": "c3eba82ae620ca1492388509eb6a85eea658aabfcb98314a8fd1343a1803edc0"
+    },
+    {
+      "path": "assets/effects/stars.webp",
+      "sha256": "b35f5a5a456a524c67726360548147697a424928aced014b7b14f82f99246bc0"
+    },
+    {
+      "path": "assets/textures/grain.webp",
+      "sha256": "d78b193dc6a9343b638b159589b7f4abdbdc41a80855962b377ccdd06bda96b0"
+    },
+    {
+      "path": "assets/textures/grid.webp",
+      "sha256": "fb0912c448f5fb09387ea15eb6e7004ff21533f6cf4d33760432ec7dd56b18a5"
+    },
+    {
+      "path": "assets/textures/paper.webp",
+      "sha256": "c310e347d3b98672367606a91aa555ce6054cd961b87cbe8d40fdd107962e4a9"
+    },
+    {
+      "path": "assets/wallpapers/aurora.webp",
+      "sha256": "a1919e3549c7bfc796f679784bd74c6a66887124d151aca30f3472b74f0ac37f"
+    },
+    {
+      "path": "assets/wallpapers/dusk.webp",
+      "sha256": "0f5234f7761d572a1693fda297b3f9f670b53f54e85236caffad3bcc859a94ab"
+    },
+    {
+      "path": "assets/wallpapers/ember.webp",
+      "sha256": "6dcd0450c816257127e9808fafde5bf829416a037d42445dc46de086ea6d650c"
+    },
+    {
+      "path": "assets/wallpapers/forest.webp",
+      "sha256": "fbfc44f962c3b5b05f0313da20741c04a1de3cdc31c47624f48312dc661529b1"
+    },
+    {
+      "path": "assets/wallpapers/mono.webp",
+      "sha256": "6149bfcebacba7b245bc0692164b4981fc83065bfc5ac1e72e3d8e415e0e456b"
+    },
+    {
+      "path": "assets/wallpapers/ocean.webp",
+      "sha256": "b5b1a2d8f1e181d0b0afadb0c9b7f229ca0ff531659e7f186739733e39f90a2e"
+    },
+    {
+      "path": "assets/wallpapers/thumbs/aurora.webp",
+      "sha256": "297e71bca48d7e8a982cf1bfae001a456e3b3e2cf52e5696658d51a8fece982b"
+    },
+    {
+      "path": "assets/wallpapers/thumbs/dusk.webp",
+      "sha256": "62a97c7b6805a1307de36f2cb645fc286d3184e0910b61ac1eb6d3c2382eb484"
+    },
+    {
+      "path": "assets/wallpapers/thumbs/ember.webp",
+      "sha256": "35cbe84e5fdb92b24a920327628644d37727a1860171cb482a31aad5f9d3ae75"
+    },
+    {
+      "path": "assets/wallpapers/thumbs/forest.webp",
+      "sha256": "7e1fe39c9aaa2a9ac59e8f0961ef57aadf24f81ac64c4dee021d416ecaa550f7"
+    },
+    {
+      "path": "assets/wallpapers/thumbs/mono.webp",
+      "sha256": "3b4cfbb628f1632e153f35d611932ec0b24deaa643acf086718ef875d3104e1d"
+    },
+    {
+      "path": "assets/wallpapers/thumbs/ocean.webp",
+      "sha256": "f33f69a11492ad83b7c49c148373fe6a238b3adff38e8a0a0c3b79f759549d9a"
     }
   ],
   "history": [
+    {
+      "version": "1.7.0",
+      "type": "minor",
+      "date": "2026-12-05",
+      "notes": [
+        "Restored the animated selection capsule in the main navigation dock",
+        "Refined expressive spring motion, active navigation states and touch feedback",
+        "Improved switch interaction and keyboard focus visibility",
+        "Navigation and switch motion now respect the device reduced-motion setting"
+      ]
+    },
     {
       "version": "1.6.0",
       "type": "major",

@@ -9,7 +9,7 @@
 
 A release bumps the version (fix = 1.1.0 -> 1.1.1, minor -> 1.2.0, major -> 2.0.0), sets today's date and moves the
 old release into the history. The version is then stamped into sw.js and into index.html (<meta name="void-version">),
-and the SHA-256 of every shipped file is written to version.json. Upload ALL files to GitHub together."""
+and the SHA-256 of every shipped file is written to version.json. Upload ALL files (including the assets/ folder) to GitHub together."""
 import hashlib, json, re, sys, pathlib, datetime
 root = pathlib.Path(__file__).parent
 vp, sp, hp = root / 'version.json', root / 'sw.js', root / 'index.html'
@@ -17,6 +17,8 @@ SEMVER = re.compile(r'^\d+\.\d+\.\d+$')
 SW_RE = re.compile(r"(const VERSION = ')([^']*)(')")
 META_RE = re.compile(r'(<meta name="void-version" content=")([^"]*)(">)')
 SHIP = [('index.html', False), ('manifest.webmanifest', False), ('icon-192.png', True), ('icon-512.png', True), ('icon-maskable-512.png', True), ('apple-touch-icon.png', True)]
+# every wallpaper, texture and effect under assets/ is a mandatory file: downloaded and SHA-256 verified before an update can be installed
+SHIP += [(q.relative_to(root).as_posix(), False) for q in sorted((root / 'assets').rglob('*')) if q.is_file()]
 man = json.loads(vp.read_text(encoding='utf-8'))
 prev = {f['path']: f for f in man.get('files', [])}   # remembered hashes for files not present beside this script
 args = sys.argv[1:]

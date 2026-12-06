@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#040406">
-<meta name="void-version" content="1.7.0">
+<meta name="void-version" content="1.7.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -2334,6 +2334,64 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
 @media(max-width:380px){.appearance-foot-mark{display:none}.appearance-card{padding:12px!important}.appearance-intro small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.set-hero,.appearance-card{animation:none!important}.appearance-card .theme-track,.screen,.bottom-nav,.nav-indicator{transition:none!important}}
 
+
+/* v1.5.0 round 2: quiet overscroll, liquid refresh, note cards */
+*{overscroll-behavior:none}
+.ptr-pill{width:48px;height:48px;padding:0;gap:0;justify-content:center;overflow:visible;border-radius:50%;visibility:hidden;transform-origin:50% 0;
+  transform:translate3d(-50%,var(--y),0) scale(calc(.82 + var(--p)*.18)) scale(calc(1 - (1 - var(--p))*.14),calc(1 + (1 - var(--p))*.38));
+  background:color-mix(in srgb,var(--sheet) 84%,transparent);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.ptr.on .ptr-pill{visibility:visible}
+.ptr-liq{border-radius:50%;overflow:hidden}
+.ptr-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ptr-pill:before{content:"";position:absolute;left:50%;top:-24px;width:10px;height:26px;margin-left:-5px;border-radius:0 0 10px 10px;transform-origin:50% 100%;transform:scaleY(calc(1 - var(--p)));background:var(--accent);opacity:calc(.55*(1 - var(--p)))}
+.ptr[data-state=loading] .ptr-pill:after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid transparent;border-top-color:var(--accent);animation:chkSpin .9s linear infinite}
+.ptr[data-state=done] .ptr-pill{animation:ptrPop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ptrPop{0%{scale:1}40%{scale:1.2}100%{scale:1}}
+.notes-grid{display:grid;gap:10px;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.notes-grid.is-empty{display:block}
+.note-card{position:relative;display:flex;align-items:center;gap:12px;padding:15px 18px 15px 20px;border-radius:24px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1),inset 0 1px 0 var(--hl);transition:transform .3s var(--spring),background-color .2s}
+.note-card+.note-card:before{display:none}
+.note-card:after{content:"";position:absolute;left:0;top:20px;bottom:20px;width:4px;border-radius:0 4px 4px 0;background:var(--c,var(--accent));opacity:.85}
+.note-card.pinned{background:linear-gradient(135deg,var(--accent-soft),transparent 70%),var(--surface)}
+.note-card:active{transform:scale(.98)}
+.note-title{font-size:16.5px;font-weight:750;letter-spacing:-.025em}
+.note-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;margin-top:6px;font-size:13.5px;line-height:1.5}
+.nc-date{display:inline-block;margin:0 8px 0 0;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft)}
+.nc-meta{margin-top:8px}
+.sheet,.action-card,.pick-head{touch-action:none}
+html,body{overscroll-behavior:none}
+.sheet,.action-card,.pick-head{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.vp{animation:none}.vp.out{opacity:1}
+
+/* v1.7.1: wallpapers, textures, effects, audio attachments */
+#wpLayer{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;overflow:hidden}
+html[data-wp] #wpLayer{display:block}
+html[data-wp]{background:var(--bg,#040406)}
+html[data-wp] body{background:transparent}
+html[data-wp] :is(#notesScreen,#foldersScreen,#settingsScreen){background-color:var(--bg,#040406);background-image:var(--wp-bg);background-size:var(--wp-size);background-repeat:var(--wp-rep);background-position:center}
+#wpLayer>i{position:absolute;left:0;top:0;width:100%;height:100%;inset:0;display:block;margin:0;padding:0;border:0}
+#wpLayer .wp-img{background-size:cover;background-position:center;background-repeat:no-repeat;transition:opacity .4s ease}
+#wpLayer .wp-tex{background-repeat:repeat;background-size:192px 192px;opacity:.55}
+#wpLayer .wp-fx{background-repeat:no-repeat;background-size:cover;background-position:center;opacity:.6;mix-blend-mode:screen}
+#wpLayer .wp-fx.tile{background-repeat:repeat;background-size:384px 384px}
+#wpLayer .wp-shade{background:var(--bg,#040406)}
+.wp-row{display:flex;gap:10px;overflow-x:auto;padding:14px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wp-row::-webkit-scrollbar{display:none}
+.wp-th{flex:none;position:relative;width:70px;height:120px;border-radius:20px;border:2px solid transparent;background:var(--surface-2,#1b1b22) center/cover no-repeat;overflow:hidden;color:#fff;font:700 11px/1 var(--font,system-ui);cursor:pointer;touch-action:pan-x;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
+.wp-th span{position:absolute;left:0;right:0;bottom:7px;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.wp-th:active{transform:scale(.95)}
+.wp-th.on{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+.wp-th.none{display:grid;place-items:center;background:var(--surface-2,#1b1b22);color:var(--text,#fff);border-color:var(--line,rgba(255,255,255,.12))}
+.wp-seg button{flex:1}
+.wp-seg button.on{background:var(--accent);color:var(--accent-ink,#14072e)}
+.wp-dimrow input{flex:1;min-width:0;margin-left:14px;accent-color:var(--accent)}
+.att-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;padding:6px;text-align:center;background:linear-gradient(145deg,var(--accent-soft,rgba(139,108,246,.22)),var(--surface-2,#1b1b22))}
+.att-ph b{font-size:26px;line-height:1;color:var(--accent)}
+.att-ph small{font-size:10px;opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-view.aud .stage{display:grid;place-items:center;padding:24px}
+.aud-card{display:grid;justify-items:center;gap:14px;width:min(340px,100%);padding:28px 22px;border-radius:32px;background:linear-gradient(160deg,rgba(139,108,246,.28),rgba(20,18,30,.82));border:1px solid rgba(255,255,255,.12);color:#fff;text-align:center}
+.aud-art{width:112px;height:112px;border-radius:34px;display:grid;place-items:center;font-size:52px;background:linear-gradient(145deg,#c4adff,#7c5cf0);color:#1a1033;box-shadow:0 18px 40px -16px rgba(124,92,240,.8)}
+.aud-card b{font-size:16px;word-break:break-word}.aud-card audio{width:100%}.aud-card small{opacity:.75;font-size:12.5px;line-height:1.4}
 </style>
 <style id="void-16-final-ui">
 /* Final override layer intentionally comes AFTER the legacy v1.5 compact-nav rules. */
@@ -2588,6 +2646,14 @@ body.pg-enter .screen.open .set-page>*,body.pg-enter .screen.open #notesGrid>:nt
           <div class="appearance-mode"><span class="appearance-mode-icon" id="appearanceModeIcon">☾</span><span><b id="appearanceModeTitle">Dark mode</b><small id="themeHint">Deep focus, low-glare surfaces</small></span></div>
           <button class="mode-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Dark mode"><span></span></button>
         </div>
+      </div>
+
+      <h3 class="group">Wallpaper &amp; effects</h3>
+      <div class="sg wp-card" id="wpCard">
+        <div class="wp-row" id="wpGallery" role="radiogroup" aria-label="Wallpaper"></div>
+        <div class="pref-row"><span>Texture</span><div class="seg-mini wp-seg" id="wpTex"></div></div>
+        <div class="pref-row"><span>Effect</span><div class="seg-mini wp-seg" id="wpFx"></div></div>
+        <div class="pref-row wp-dimrow"><span>Dimming</span><input type="range" id="wpDim" min="0" max="85" step="1" value="35" aria-label="Wallpaper dimming"></div>
       </div>
 
       <h3 class="group">Notes preferences</h3>
@@ -3236,11 +3302,13 @@ function shortDate(t) {
 }
 function card(n, i) {
   const c = catOf(n), t = n.updated || n.created, na = (n.att || []).length;
-  const preview = String(n.body || '').slice(0, 400).replace(/\s+/g, ' ').slice(0, 140);
+  const _raw = String(n.body || '').trim(); let _ttl = n.title, _pv = _raw;
+  if (!_ttl && _raw) { const _i = _raw.indexOf('\n'); _ttl = (_i < 0 ? _raw : _raw.slice(0, _i)).trim().slice(0, 60); _pv = _i < 0 ? '' : _raw.slice(_i + 1); }
+  const preview = _pv.slice(0, 400).replace(/\s+/g, ' ').slice(0, 140);
   const meta = []; if (n.folder) meta.push(n.folder); n.tags.slice(0, 2).forEach(x => meta.push('#' + x));
   return `<button class="note-card${n.pinned ? ' pinned' : ''}${n.id === freshId ? ' fresh' : ''}" data-note="${safe(n.id)}" data-cat="${c}" style="--i:${Math.min(i, 8)}"><span class="nc-chk" aria-hidden="true"></span><span class="nc-main">
-    <span class="note-head"><span class="note-title">${safe(n.title || 'Untitled')}</span>${n.pinned ? ic('pin', 'pin-mark') : ''}${na ? CLIP : ''}</span>
-    <span class="note-preview"><b class="nc-date">${safe(shortDate(t))}</b>${safe(preview || 'No text yet')}</span>${meta.length ? `<span class="nc-meta"><i class="dot-c"></i>${safe(meta.join(' · '))}</span>` : ''}</span></button>`;
+    <span class="note-head"><span class="note-title">${safe(_ttl || 'Untitled')}</span>${n.pinned ? ic('pin', 'pin-mark') : ''}${na ? CLIP : ''}</span>
+    <span class="note-preview"><b class="nc-date">${safe(shortDate(t))}</b>${safe(preview || (_ttl ? '' : 'No text yet'))}</span>${meta.length ? `<span class="nc-meta"><i class="dot-c"></i>${safe(meta.join(' · '))}</span>` : ''}</span></button>`;
 }
 
 function updateNotesMeta(count) {
@@ -4378,12 +4446,12 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
     let r = { online: true };
     try { r = await hardRefresh(); } catch {}
     await wait(Math.max(0, 1000 - (performance.now() - t0)));
-    setState('done', r.online ? 'Reloading' : 'Offline · reloading');
-    try { sessionStorage.setItem('void.ptr', r.online ? '1' : 'off'); } catch {}
-    await wait(600);
+    window.dispatchEvent(new Event('void:refresh'));          /* re-read and repaint in place. No page reload */
+    setState('done', r.online ? 'Refreshed' : 'Offline · showing saved notes');
+    await wait(650);
     el.classList.add('leave'); place(-64, 1, 0);
     await wait(260);
-    location.reload();
+    busy = false; hide();
   }
 
   document.addEventListener('touchstart', e => {
@@ -4963,6 +5031,7 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
   navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'open-note') openById(e.data.id); });
 
   /* ---- open text files with VOID (manifest file_handlers; desktop installs): each file becomes a new note ---- */
+  window.addEventListener('void:refresh', () => { try { refresh(); } catch {} try { window.__stPaint && window.__stPaint(); } catch {} });
   if ('launchQueue' in window) window.launchQueue.setConsumer(async (lp) => {
     const hs = (lp && lp.files) || []; if (!hs.length) return;
     let made = 0, last = null;
@@ -5295,17 +5364,28 @@ syncNav();
     v.onloadeddata = () => { v.currentTime = Math.min(.1, (v.duration || 1) / 2); };
     v.onseeked = async () => { try { const t = await thumbOf(v, v.videoWidth, v.videoHeight); fin({ thumb: t, w: v.videoWidth, h: v.videoHeight, dur: v.duration }); } catch { fin({ thumb: null }); } };
     v.onerror = () => fin({ err: true }); setTimeout(() => fin({ thumb: null }), 7000); v.src = u; });
-  async function addFiles(list, kind) {
+  const EXT = { image: /\.(jpe?g|jfif|png|gif|webp|avif|bmp|heic|heif|svg|tiff?)$/i, video: /\.(mp4|m4v|mov|3gp|3gpp|3g2|webm|mkv|avi|ts|mts|m2ts|mpe?g|wmv|flv|ogv)$/i, audio: /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|amr|awb|3ga|mka|weba)$/i };
+  const MIME = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', '3gp': 'video/3gpp', '3gpp': 'video/3gpp', '3g2': 'video/3gpp2', webm: 'video/webm', mkv: 'video/x-matroska', avi: 'video/x-msvideo', ts: 'video/mp2t', mpg: 'video/mpeg', mpeg: 'video/mpeg', ogv: 'video/ogg', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', amr: 'audio/amr', weba: 'audio/webm', jpg: 'image/jpeg', jpeg: 'image/jpeg', jfif: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp', heic: 'image/heic', heif: 'image/heif' };
+  /* Android pickers often hand over files with an empty or generic type: decide from the type first, then the extension */
+  const kindOf = f => { const t = (f.type || '').toLowerCase(); for (const k of ['image', 'video', 'audio']) if (t.startsWith(k + '/')) return k; for (const k in EXT) if (EXT[k].test(f.name || '')) return k; return null; };
+  const fixBlob = (f, k) => { const t = (f.type || '').toLowerCase(); if (t && t !== 'application/octet-stream' && t.startsWith(k + '/')) return f; const m = MIME[((f.name || '').split('.').pop() || '').toLowerCase()]; return m ? new Blob([f], { type: m }) : f; };   /* same bytes, honest type */
+  const ainfo = file => new Promise(res => { const a = document.createElement('audio'), u = URL.createObjectURL(file); let done = false; a.preload = 'metadata';
+    const fin = o => { if (done) return; done = true; URL.revokeObjectURL(u); res(o); };
+    a.onloadedmetadata = () => fin({ dur: isFinite(a.duration) ? a.duration : 0 }); a.onerror = () => fin({ dur: 0 }); setTimeout(() => fin({ dur: 0 }), 4000); a.src = u; });
+  async function addFiles(list, pick) {
     try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
     for (const f of list) {
-      if (!f.type.startsWith(kind + '/')) { toast('“' + f.name + '” isn’t a supported ' + kind, 'warn'); continue; }
+      const kind = kindOf(f) || pick;
       try {
         const e = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
         if (e && e.quota && f.size > (e.quota - (e.usage || 0)) * .9) { toast('“' + f.name + '” is too large. About ' + fmt(Math.max(0, e.quota - (e.usage || 0))) + ' is free in this browser.', 'warn'); continue; }
       } catch {}
       busy++; render();
       try {
-        let r; if (kind === 'image') r = await addImage(f, q); else { r = await vinfo(f); if (r.err) { toast('This browser can’t play “' + f.name + '”', 'warn'); busy--; render(); continue; } r.blob = f; }
+        const fb = fixBlob(f, kind); let r;
+        if (kind === 'image') { try { r = await addImage(fb, q); } catch { r = { blob: fb, thumb: null, w: 0, h: 0 }; toast('Saved “' + f.name + '”. This browser can’t preview that format, but the original is kept.', 'warn'); } }
+        else if (kind === 'video') { r = await vinfo(fb); if (r.err) { r = { thumb: null, w: 0, h: 0, dur: 0 }; toast('Saved “' + f.name + '”. This phone may not play that video format, but the original is kept and can be shared.', 'warn'); } r.blob = fb; }
+        else { r = await ainfo(fb); r.blob = fb; }
         const id = uid(); await put({ id, blob: r.blob, thumb: r.thumb || null, type: r.blob.type || f.type, name: f.name });
         cur.push({ id, kind, name: f.name, size: r.blob.size, orig: f.size, type: r.blob.type || f.type, w: r.w || 0, h: r.h || 0, dur: r.dur || 0, mode: kind === 'image' ? q : 'original' });
         $('#noteBody').dispatchEvent(new Event('input', { bubbles: true }));
@@ -5318,8 +5398,8 @@ syncNav();
   const urlOf = b => { const u = URL.createObjectURL(b); urls.push(u); return u; };
   function render() {
     area.hidden = !cur.length && !busy;
-    area.innerHTML = cur.map((a, i) => `<div class="att-tile" data-i="${i}"><img alt="" data-id="${a.id}">${a.kind === 'video' ? `<span class="att-k">▶ ${durT(a.dur)}</span>` : ''}<button type="button" class="att-x" data-x="${i}" aria-label="Remove attachment">${ic('x')}</button></div>`).join('') + (busy ? '<div class="att-tile busy"><i class="att-spin"></i></div>' : '');
-    area.querySelectorAll('img').forEach(async im => { try { const r = await get(im.dataset.id); if (r) im.src = urlOf(r.thumb || r.blob); } catch {} });
+    area.innerHTML = cur.map((a, i) => `<div class="att-tile" data-i="${i}">${a.kind === 'audio' ? `<span class="att-ph"><b>♪</b><small>${safe(a.name || 'Audio')}</small></span>` : `<img alt="" data-id="${a.id}">`}${a.kind !== 'image' ? `<span class="att-k">${a.kind === 'audio' ? '♪' : '▶'} ${durT(a.dur)}</span>` : ''}<button type="button" class="att-x" data-x="${i}" aria-label="Remove attachment">${ic('x')}</button></div>`).join('') + (busy ? '<div class="att-tile busy"><i class="att-spin"></i></div>' : '');
+    area.querySelectorAll('img').forEach(async im => { try { const r = await get(im.dataset.id), a = cur.find(x => x.id === im.dataset.id); if (r) { if (r.thumb || !a || a.kind === 'image') { im.onerror = () => { const ph = document.createElement('span'); ph.className = 'att-ph'; ph.innerHTML = '<b>▣</b><small>' + safe((a && a.name) || 'Photo') + '</small>'; im.replaceWith(ph); }; im.src = urlOf(r.thumb || r.blob); } else { const ph = document.createElement('span'); ph.className = 'att-ph'; ph.innerHTML = '<b>▶</b>'; im.replaceWith(ph); } } } catch {} });
   }
   area.addEventListener('click', e => {
     const x = e.target.closest('[data-x]'); if (x) { cur.splice(+x.dataset.x, 1); render(); $('#noteBody').dispatchEvent(new Event('input', { bubbles: true })); return; }
@@ -5328,6 +5408,15 @@ syncNav();
   async function view(a) {
     const r = await get(a.id).catch(() => null); if (!r) { toast('This attachment file is missing', 'warn'); return; }
     if (a.kind === 'video' && window.__vplayer) { window.__vplayer.open(r.blob, { title: a.name, onShare: () => share(a, r.blob) }); return; }
+    if (a.kind === 'audio') {
+      const u = URL.createObjectURL(r.blob), v = document.createElement('div'); v.className = 'att-view aud';
+      v.innerHTML = '<div class="bar"><button type="button" data-c>Close</button><button type="button" data-s>Share</button></div><div class="stage"><div class="aud-card"><div class="aud-art">♪</div><b></b><audio controls preload="metadata"></audio><small></small></div></div>';
+      v.querySelector('b').textContent = a.name || 'Audio'; const au = v.querySelector('audio'); au.src = u;
+      au.onerror = () => { v.querySelector('small').textContent = 'This phone can’t play this audio format. The original file is kept. Use Share to open it in another app.'; };
+      document.body.appendChild(v);
+      const close = () => { try { au.pause(); } catch {} URL.revokeObjectURL(u); v.remove(); };
+      v.querySelector('[data-c]').onclick = close; v.querySelector('[data-s]').onclick = () => share(a, r.blob); return;
+    }
     const u = URL.createObjectURL(r.blob), v = document.createElement('div'); v.className = 'att-view';
     v.innerHTML = '<div class="bar"><button type="button" data-c>Close</button><button type="button" data-s>Share</button></div><div class="stage"></div>';
     const m = document.createElement(a.kind === 'video' ? 'video' : 'img'); m.src = u; if (a.kind === 'video') { m.controls = true; m.playsInline = true; }
@@ -5337,15 +5426,16 @@ syncNav();
   }
   /* one path for photos and videos: the native Android share sheet, straight from the tap */
   function share(a, blob) {
-    const f = new File([blob], a.name || (a.kind === 'video' ? 'video.mp4' : 'photo.jpg'), { type: blob.type || a.type || '' });
-    window.VoidShare.files([f], { title: a.name, note: (a.kind === 'video' ? 'The original file (' + fmt(blob.size) + ') is sent untouched.' : 'Sent at the quality you saved it in (' + fmt(blob.size) + ').') + ' The app you share to may compress it.' });
+    const f = new File([blob], a.name || (a.kind === 'video' ? 'video.mp4' : a.kind === 'audio' ? 'audio.m4a' : 'photo.jpg'), { type: blob.type || a.type || '' });
+    window.VoidShare.files([f], { title: a.name, note: (a.kind !== 'image' ? 'The original file (' + fmt(blob.size) + ') is sent untouched.' : 'Sent at the quality you saved it in (' + fmt(blob.size) + ').') + ' The app you share to may compress it.' });
   }
   const mk = acc => { const i = document.createElement('input'); i.type = 'file'; i.accept = acc; i.multiple = true; i.hidden = true; document.body.appendChild(i); return i; };
-  const pi = mk('image/*'), vi = mk('video/*');
+  const pi = mk('image/*,.heic,.heif,.avif,.jfif,.bmp,.tif,.tiff'), vi = mk('video/*,.mp4,.m4v,.mov,.3gp,.3gpp,.3g2,.webm,.mkv,.avi,.ts,.mts,.m2ts,.mpg,.mpeg,.wmv,.flv'), au = mk('audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.amr,.awb,.3ga,.mka,.weba');
   pi.onchange = () => { const l = [...pi.files]; pi.value = ''; addFiles(l, 'image'); };
   vi.onchange = () => { const l = [...vi.files]; vi.value = ''; addFiles(l, 'video'); };
+  au.onchange = () => { const l = [...au.files]; au.value = ''; addFiles(l, 'audio'); };
   function menu() {
-    window.__vmodal({ title: 'Add to note', html: '<div class="att-q" id="attQ"><button type="button" data-q="original">Original</button><button type="button" data-q="hd">HD</button><button type="button" data-q="standard">Standard</button></div><small>Photos — Original keeps the full file. HD limits very large photos to 2560 px at high quality. Standard (1280 px) saves the most space. Videos are always kept as the original file. Everything stays on this device.</small>', buttons: [{ label: 'Photos', primary: true, fn: () => { pi.click(); } }, { label: 'Videos', fn: () => { vi.click(); } }, { label: 'Cancel' }],
+    window.__vmodal({ title: 'Add to note', html: '<div class="att-q" id="attQ"><button type="button" data-q="original">Original</button><button type="button" data-q="hd">HD</button><button type="button" data-q="standard">Standard</button></div><small>Photos — Original keeps the full file. HD limits very large photos to 2560 px at high quality. Standard (1280 px) saves the most space. Videos and audio are always kept as the original file. Everything stays on this device.</small>', buttons: [{ label: 'Photos', primary: true, fn: () => { pi.click(); } }, { label: 'Videos', fn: () => { vi.click(); } }, { label: 'Audio', fn: () => { au.click(); } }, { label: 'Cancel' }],
       onOpen: () => { const b = [...document.querySelectorAll('#attQ button')], paint = () => b.forEach(x => x.classList.toggle('on', x.dataset.q === q)); paint(); b.forEach(x => x.onclick = () => { q = x.dataset.q; try { localStorage.setItem(QK, q); } catch {} paint(); }); } });
   }
   window.__att = { list: () => cur.map(a => ({ ...a })), attach: menu };
@@ -6193,5 +6283,62 @@ function hide(){on=false;want=false;clearTimeout(st);clearTimeout(mt);ov.classLi
 btn.addEventListener('click',function(){want=true;clearTimeout(wt);wt=setTimeout(function(){want=false},1500)},true);
 function sync(){if(btn.dataset.s==='checking'){if(want)show()}else if(on)hide()}
 new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:['data-s']});sync()})()</script>
+<script>(function(){
+var SPRING=(window.CSS&&CSS.supports&&CSS.supports('animation-timing-function','linear(0,1)'))?'linear(0,0.176,0.505,0.797,0.984,1.068,1.083,1.063,1.036,1.013,0.999,0.994,0.993,0.995,0.997,0.999,1,1.001,1.001,1,1)':'cubic-bezier(.2,.9,.25,1.04)';
+function drag(card,isOpen,close,zoneOnly){var y0=0,dy=0,t0=0,on=false,id=null,drg=false;
+card.addEventListener('pointerdown',function(e){if(!isOpen()||e.target.closest('input,textarea,select'))return;var r=card.getBoundingClientRect();if(zoneOnly&&e.clientY-r.top>72)return;on=true;drg=false;id=e.pointerId;y0=e.clientY;dy=0;t0=performance.now()},{passive:true});
+card.addEventListener('pointermove',function(e){if(!on||e.pointerId!==id)return;dy=e.clientY-y0;if(dy<0)dy*=.15;if(!drg){if(Math.abs(dy)<6)return;drg=true;card.style.transition='none';try{card.setPointerCapture(id)}catch(_){}}card.style.transform='translate3d(0,'+dy+'px,0)'});
+function end(e){if(!on||(e&&e.pointerId!==id))return;on=false;if(!drg)return;drg=false;var v=dy/Math.max(1,performance.now()-t0),h=card.offsetHeight;
+if(dy>110||(v>.7&&dy>30)){card.style.transition='transform .26s cubic-bezier(.4,0,1,1)';card.style.transform='translate3d(0,'+(h+40)+'px,0)';setTimeout(function(){card.style.transition='';card.style.transform='';close()},240)}
+else{card.style.transition='transform .5s cubic-bezier(.2,1.4,.4,1)';card.style.transform='translate3d(0,0,0)';setTimeout(function(){card.style.transition='';card.style.transform=''},520)}}
+card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end)}
+var sh=document.getElementById('sheet'),ac=document.querySelector('#actionMenu .action-card'),pc=document.getElementById('pickerCard'),am=document.getElementById('actionMenu'),pk=document.getElementById('picker');
+if(sh)drag(sh,function(){return sh.classList.contains('open')},function(){var c=document.getElementById('sheetCancel');c&&c.click()},false);
+if(ac&&am)drag(ac,function(){return am.classList.contains('open')},function(){am.click()},false);
+if(pc&&pk)drag(pc,function(){return pk.classList.contains('open')},function(){pk.click()},true);
+var last=null;document.addEventListener('pointerdown',function(e){var n=e.target;for(var i=0;n&&n!==document.body&&i<7;i++,n=n.parentElement){if(n.nodeType!==1)continue;var r=n.getBoundingClientRect();if(r.width>=40&&r.width<=innerWidth*.85&&r.height>=40&&r.height<=innerHeight*.5){last={r:r,t:Date.now()};return}}last=null},true);
+function clipOf(){var r=last&&Date.now()-last.t<5000?last.r:{left:innerWidth/2-48,right:innerWidth/2+48,top:innerHeight/2-48,bottom:innerHeight/2+48};return'inset('+Math.max(0,r.top)+'px '+Math.max(0,innerWidth-r.right)+'px '+Math.max(0,innerHeight-r.bottom)+'px '+Math.max(0,r.left)+'px round 22px)'}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&Element.prototype.animate)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1||!n.classList.contains('vp'))return;var from=clipOf();n._clip=from;n.animate([{clipPath:from},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:560,easing:SPRING});
+new MutationObserver(function(){if(n.classList.contains('out')&&!n._closing){n._closing=true;n.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:n._clip}],{duration:200,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'})}}).observe(n,{attributes:true,attributeFilter:['class']})})})}).observe(document.body,{childList:true});
+})()</script>
+<script>(function(){
+var KEY='void.wp.v1',D={w:'',t:'',e:'',d:35},S;
+try{S=Object.assign({},D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},D)}
+var WP=[['aurora','Aurora'],['dusk','Dusk'],['ocean','Ocean'],['ember','Ember'],['forest','Forest'],['mono','Mono']],
+TX=[['','None'],['grain','Grain'],['grid','Grid'],['paper','Paper']],FX=[['','None'],['lightleak','Light leak'],['stars','Stars']],
+root=document.documentElement,L=document.createElement('div');
+L.id='wpLayer';L.setAttribute('aria-hidden','true');L.innerHTML='<i class="wp-img"></i><i class="wp-tex"></i><i class="wp-fx"></i><i class="wp-shade"></i>';document.body.prepend(L);
+var gal=document.getElementById('wpGallery'),tx=document.getElementById('wpTex'),fx=document.getElementById('wpFx'),dim=document.getElementById('wpDim');
+function ok(list,v){return list.some(function(x){return x[0]===v})}
+if(S.w&&!ok(WP,S.w))S.w='';if(!ok(TX,S.t))S.t='';if(!ok(FX,S.e))S.e='';S.d=Math.max(0,Math.min(85,+S.d||0));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function light(){return root.getAttribute('data-theme')==='light'}
+function apply(){
+ var any=!!(S.w||S.t||S.e);if(any)root.setAttribute('data-wp','1');else root.removeAttribute('data-wp');
+ L.querySelector('.wp-img').style.backgroundImage=S.w?'url(assets/wallpapers/'+S.w+'.webp)':'none';
+ L.querySelector('.wp-tex').style.backgroundImage=S.t?'url(assets/textures/'+S.t+'.webp)':'none';
+ var f=L.querySelector('.wp-fx');f.style.backgroundImage=S.e?'url(assets/effects/'+S.e+'.webp)':'none';f.classList.toggle('tile',S.e==='stars');
+ var dm=S.w?(light()?Math.max(S.d,60):S.d):0;L.querySelector('.wp-shade').style.opacity=dm/100;
+ var lay=['radial-gradient(60% 38% at 100% 0%,rgba(139,108,246,.12),transparent 60%)'],sz=['auto'],rp=['no-repeat'],sh='color-mix(in srgb,var(--bg,#040406) '+dm+'%,transparent)';
+ if(S.w){lay.push('linear-gradient('+sh+','+sh+')');sz.push('cover');rp.push('no-repeat')}
+ if(S.e){lay.push('url(assets/effects/'+S.e+'.webp)');sz.push(S.e==='stars'?'384px 384px':'cover');rp.push(S.e==='stars'?'repeat':'no-repeat')}
+ if(S.t){lay.push('url(assets/textures/'+S.t+'.webp)');sz.push('192px 192px');rp.push('repeat')}
+ if(S.w){lay.push('url(assets/wallpapers/'+S.w+'.webp)');sz.push('cover');rp.push('no-repeat')}
+ root.style.setProperty('--wp-bg',lay.join(','));root.style.setProperty('--wp-size',sz.join(','));root.style.setProperty('--wp-rep',rp.join(','));
+ paint()}
+function paint(){
+ if(gal)gal.querySelectorAll('.wp-th').forEach(function(b){var on=b.dataset.w===S.w;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+ [[tx,'t'],[fx,'e']].forEach(function(p){if(p[0])p[0].querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===S[p[1]])})});
+ if(dim)dim.value=S.d}
+function build(){
+ if(gal){gal.innerHTML='<button type="button" class="wp-th none" role="radio" data-w="" aria-label="No wallpaper"><span style="position:static;text-shadow:none">None</span></button>'+WP.map(function(x){return'<button type="button" class="wp-th" role="radio" data-w="'+x[0]+'" aria-label="'+x[1]+' wallpaper" style="background-image:url(assets/wallpapers/thumbs/'+x[0]+'.webp)"><span>'+x[1]+'</span></button>'}).join('');
+  gal.addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;S.w=b.dataset.w;save();apply()})}
+ if(tx){tx.innerHTML=TX.map(function(x){return'<button type="button" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('');tx.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;S.t=b.dataset.v;save();apply()})}
+ if(fx){fx.innerHTML=FX.map(function(x){return'<button type="button" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('');fx.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;S.e=b.dataset.v;save();apply()})}
+ if(dim)dim.addEventListener('input',function(){S.d=+dim.value;save();apply()})}
+build();apply();
+new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['data-theme']});
+window.__wallpaper={get:function(){return Object.assign({},S)},set:function(o){Object.assign(S,o);save();apply()}};
+})()</script>
 </body>
 </html>
