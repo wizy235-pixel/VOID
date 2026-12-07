@@ -1,45 +1,54 @@
 {
-  "version": "1.7.1",
+  "version": "1.7.2",
   "type": "fix",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "notes": [
-    "More reliable photo, video and audio uploads on Android, including files with a missing or generic type",
-    "Audio attachments with a built-in player",
-    "Wallpaper gallery with six original wallpapers, textures and effects under Appearance, generated on your device so they work fully offline",
-    "Pull to refresh now refreshes in place without reloading the page",
-    "Smoother spring motion when the video player opens and closes, and drag-to-dismiss on sheets"
+    "Faster Storage settings for large note libraries, with lighter byte counting and efficient top-note ranking",
+    "More reliable Android media imports when file pickers return generic or missing MIME types, including additional video, audio and image extensions",
+    "Safer asynchronous Storage refreshes so older device-quota results cannot overwrite newer screen state",
+    "Preserved original video and audio file bytes during attachment import",
+    "Restored the real VOID launcher artwork as the web and PWA icons, and removed manifest references to screenshot and monochrome files that were not included",
+    "Release validation now checks every referenced app icon and requires the icon files needed by the app and updater"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "321a19de9dd06f7b4471f7a77148432b8d00b4b4af4f014a72d4e7f7cb354748"
+      "sha256": "d421511f30a5c05e71de875f984fd75439966d9b83c6ed3b6af6c4d197787952"
     },
     {
       "path": "manifest.webmanifest",
-      "sha256": "8b99550bea51e5b0df92d32a9e306ac75fee9466b98d9cc92eb05d1a4f672bc1"
+      "sha256": "b8c817933815f2b95c1400901f425fea481d2449ebb5286064b8fef4f2785965"
     },
     {
       "path": "icon-192.png",
-      "sha256": "ad9200e74d876fcedcce1dd16d81f4dc78b34cceb338b124a7645bba63d86262",
-      "optional": true
+      "sha256": "80baf8cbf38508d4d719591670d708f7c868402deb22b796143f0540f23126bb"
     },
     {
       "path": "icon-512.png",
-      "sha256": "d7f90542394f7188b4e85dd1a490060f6f67adf6a522bfafb7bb88282a3f3150",
-      "optional": true
+      "sha256": "7c8880db4d758679a4fed6b7785c1edc1f5419a49334ee6f96a39b09399f8aa9"
     },
     {
       "path": "icon-maskable-512.png",
-      "sha256": "66e81068835472d9371a4383df1bce1eb64f593d3e8e8c73e1164c1c8a8f6fc1",
-      "optional": true
+      "sha256": "d210abb313d9fc655988f13630fedc47783382a83d8e02beaa0324f4cee4bcd3"
     },
     {
       "path": "apple-touch-icon.png",
-      "sha256": "2361cf4567cfbe1fa369390b7791dfd7a4c3e5f21e240078a30ff692f53a5213",
-      "optional": true
+      "sha256": "4874f56b052d6ab3e52efcf5bf77e7d25006d313b1432391d26066b951665b55"
     }
   ],
   "history": [
+    {
+      "version": "1.7.1",
+      "type": "fix",
+      "date": "2026-12-06",
+      "notes": [
+        "More reliable photo, video and audio uploads on Android, including files with a missing or generic type",
+        "Audio attachments with a built-in player",
+        "Wallpaper gallery with six original wallpapers, textures and effects under Appearance, generated on your device so they work fully offline",
+        "Pull to refresh now refreshes in place without reloading the page",
+        "Smoother spring motion when the video player opens and closes, and drag-to-dismiss on sheets"
+      ]
+    },
     {
       "version": "1.7.0",
       "type": "minor",

@@ -12,19 +12,19 @@ old release into the history. The version is then stamped into sw.js and into in
 and the SHA-256 of every shipped file is written to version.json.
 
 VOID is self-contained: wallpapers, textures and effects are generated in index.html (CSS + inline SVG), so there is no
-assets/ folder. version.json lists only files that genuinely exist beside this script. index.html and
-manifest.webmanifest are required. The icons are optional: they are listed (and hashed) only when the PNG is present
-here, and an optional file can never block an update. Upload every file listed in version.json, plus sw.js, together."""
+assets/ folder. version.json lists only files that genuinely exist beside this script. index.html,
+manifest.webmanifest and every referenced app icon are required. A release cannot pass its checks if the
+HTML or manifest points to a missing icon. Upload every file listed in version.json, plus sw.js, together."""
 import hashlib, json, re, sys, pathlib, datetime
 root = pathlib.Path(__file__).parent
 vp, sp, hp = root / 'version.json', root / 'sw.js', root / 'index.html'
 SEMVER = re.compile(r'^\d+\.\d+\.\d+$')
 SW_RE = re.compile(r"(const VERSION = ')([^']*)(')")
 META_RE = re.compile(r'(<meta name="void-version" content=")([^"]*)(">)')
-# (path, optional). Nothing else is ever shipped, and nothing is listed unless the file is really here.
-SHIP = [('index.html', False), ('manifest.webmanifest', False), ('icon-192.png', True), ('icon-512.png', True), ('icon-maskable-512.png', True), ('apple-touch-icon.png', True)]
+# (path, optional). Every file in this release is required; referenced icons are part of the app UI.
+SHIP = [('index.html', False), ('manifest.webmanifest', False), ('icon-192.png', False), ('icon-512.png', False), ('icon-maskable-512.png', False), ('apple-touch-icon.png', False)]
 man = json.loads(vp.read_text(encoding='utf-8'))
-prev = {f['path']: f for f in man.get('files', [])}   # hashes recorded by an earlier release, used only for optional icons not present beside this script
+prev = {f['path']: f for f in man.get('files', [])}   # retain hashes if a future optional asset is temporarily absent
 args = sys.argv[1:]
 check = args == ['--check']
 if check: args = []
@@ -43,9 +43,16 @@ if args:
 sw, html = sp.read_text(encoding='utf-8'), hp.read_text(encoding='utf-8')
 if not SW_RE.search(sw): fail('sw.js has no "const VERSION = \'x\'" line')
 if not META_RE.search(html): fail('index.html has no <meta name="void-version" content="..."> tag')
-# the app must not point at image files it does not ship
+# Do not publish a shell that points at missing local app artwork.
 missing_refs = sorted(set(re.findall(r"assets/[\w./-]+", html)))
 if missing_refs: fail('index.html still references files under assets/: ' + ', '.join(missing_refs[:5]))
+manifest_path = root / 'manifest.webmanifest'
+try: webmanifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+except Exception as exc: fail('manifest.webmanifest is not valid JSON: ' + str(exc))
+icon_refs = {x.get('src') for x in webmanifest.get('icons', []) if isinstance(x, dict) and x.get('src')}
+icon_refs.update(re.findall(r'(?:src|href)="((?:icon-|apple-touch-icon)[^"]+\\.png)"', html))
+missing_icons = sorted(x for x in icon_refs if not (root / x).is_file())
+if missing_icons: fail('missing app icon files: ' + ', '.join(missing_icons))
 sw2, html2 = SW_RE.sub(lambda m: m.group(1) + cur + m.group(3), sw, 1), META_RE.sub(lambda m: m.group(1) + cur + m.group(3), html, 1)
 files = []
 for path, optional in SHIP:

@@ -3052,7 +3052,7 @@ const VDB = (() => {
         KEYS.forEach(kk => { const l = ls(kk), v = got[kk];
           if (l !== null) { if (l !== v && !(kk in pend)) pend[kk] = l; }
           else if (typeof v === 'string' && !(kk in cache) && !(kk in pend)) { cache[kk] = v; changed = true; } });
-        flush(); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
+        flush(); try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch {}
         if (changed && api.onHydrate) api.onHydrate(); }; });
     };
   } catch { state = 'fail'; }
@@ -5084,16 +5084,49 @@ window.__xfer = (o) => {
 /* ============ Storage center (v1.1) ============ */
 (() => {
   const fmt = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(b < 10240 ? 1 : 0) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(b < 10485760 ? 2 : 1) + ' MB' : (b / 1073741824).toFixed(2) + ' GB';
-  const bytes = s => { try { return new Blob([s || '']).size; } catch { return (s || '').length * 2; } };
+  /* Count UTF-8 bytes without allocating a Blob for every note. This keeps Storage responsive
+     when a library contains many or very large notes. */
+  const bytes = value => {
+    const s = String(value || ''); let n = 0;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c < 0x80) n++;
+      else if (c < 0x800) n += 2;
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length && s.charCodeAt(i + 1) >= 0xDC00 && s.charCodeAt(i + 1) <= 0xDFFF) { n += 4; i++; }
+      else n += 3;
+    }
+    return n;
+  };
   const sum = a => a.reduce((t, x) => t + (x.size || 0), 0);
   const COL = { notes: 'var(--accent)', photos: 'var(--c-personal)', videos: 'var(--c-work)', trash: 'var(--warn)', other: 'var(--faint)' };
+  let paintRun = 0;
   async function paint() {
-    const att = [...notes, ...deleted].flatMap(n => n.att || []), ph = att.filter(a => a.kind === 'image'), vd = att.filter(a => a.kind === 'video');
-    const delAtt = sum(deleted.flatMap(n => n.att || [])), text = bytes(VDB.read(KEY)) + bytes(VDB.read(FOLDERS_KEY)), trashText = bytes(VDB.read(DELETED_KEY));
-    const parts = [['notes', 'Notes', text], ['photos', 'Photos', sum(ph)], ['videos', 'Videos', sum(vd)], ['trash', 'Deleted', trashText]];
+    const run = ++paintRun;
+    let photoBytes = 0, videoBytes = 0, delAtt = 0;
+    const biggest = [];
+    const measure = n => {
+      const b = bytes((n.title || '') + (n.body || '')) + sum(n.att || []);
+      if (b <= 51200) return;
+      let at = biggest.findIndex(x => b > x.b);
+      if (at < 0) at = biggest.length;
+      if (at < 4) { biggest.splice(at, 0, { n, b }); if (biggest.length > 4) biggest.pop(); }
+    };
+    for (const n of notes) {
+      for (const a of n.att || []) {
+        if (a.kind === 'image') photoBytes += a.size || 0;
+        else if (a.kind === 'video') videoBytes += a.size || 0;
+      }
+      measure(n);
+    }
+    for (const n of deleted) {
+      for (const a of n.att || []) delAtt += a.size || 0;
+    }
+    const text = bytes(VDB.read(KEY)) + bytes(VDB.read(FOLDERS_KEY)), trashText = bytes(VDB.read(DELETED_KEY));
+    const parts = [['notes', 'Notes', text], ['photos', 'Photos', photoBytes], ['videos', 'Videos', videoBytes], ['trash', 'Deleted', trashText]];
     const used = parts.reduce((t, p) => t + p[2], 0); let quota = 0, browserUsed = 0, persisted = null;
     try { const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; if (est) { quota = est.quota || 0; browserUsed = est.usage || 0; } } catch {}
     try { persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch {}
+    if (run !== paintRun) return; // Ignore stale results if Storage was refreshed again while estimates were pending.
     const other = Math.max(0, browserUsed - used); if (other > 0) parts.push(['other', 'App & thumbnails', other]);
     $('#vtUsed').textContent = fmt(Math.max(used, browserUsed));
     $('#vtOf').textContent = quota ? 'of ' + fmt(quota) + ' available' : (VDB.state === 'ok' ? 'on-device database' : 'limited browser storage');
@@ -5109,10 +5142,9 @@ window.__xfer = (o) => {
     $('#clearDeletedBtn').disabled = !deleted.length;
     const warn = pct > 80 ? 'Storage is almost full. Clear deleted notes or remove large attachments.' : (VDB.state === 'fail' ? 'Large storage is unavailable in this browser, so notes use the smaller 5 MB store.' : '');
     const st = $('#bkStatus'); st.textContent = warn; st.classList.toggle('err', !!warn);
-    const items = notes.map(n => ({ n, b: bytes((n.title || '') + (n.body || '')) + sum(n.att || []) })).filter(x => x.b > 51200).sort((a, b) => b.b - a.b).slice(0, 4);
-    $('#vtBigH').hidden = !items.length;
-    $('#vtBig').innerHTML = items.map((x, i) => `<button type="button" class="vt-row" data-i="${i}"><b>${safe(x.n.title || 'Untitled')}</b><span>${fmt(x.b)}</span></button>`).join('');
-    $('#vtBig').querySelectorAll('.vt-row').forEach(r => r.onclick = () => { const n = items[+r.dataset.i].n; closeAllScreens(); openEditor(n, null); });
+    $('#vtBigH').hidden = !biggest.length;
+    $('#vtBig').innerHTML = biggest.map((x, i) => `<button type="button" class="vt-row" data-i="${i}"><b>${safe(x.n.title || 'Untitled')}</b><span>${fmt(x.b)}</span></button>`).join('');
+    $('#vtBig').querySelectorAll('.vt-row').forEach(r => r.onclick = () => { const n = biggest[+r.dataset.i].n; closeAllScreens(); openEditor(n, null); });
   }
   window.__stPaint = paint;
   $('#clearDeletedBtn').onclick = () => { if (!deleted.length) return; const c = deleted.length;
@@ -5372,10 +5404,10 @@ syncNav();
     v.onseeked = async () => { try { const t = await thumbOf(v, v.videoWidth, v.videoHeight); fin({ thumb: t, w: v.videoWidth, h: v.videoHeight, dur: v.duration }); } catch { fin({ thumb: null }); } };
     v.onerror = () => fin({ err: true }); setTimeout(() => fin({ thumb: null }), 7000); v.src = u; });
   const EXT = { image: /\.(jpe?g|jfif|png|gif|webp|avif|bmp|heic|heif|svg|tiff?)$/i, video: /\.(mp4|m4v|mov|3gp|3gpp|3g2|webm|mkv|avi|ts|mts|m2ts|mpe?g|wmv|flv|ogv)$/i, audio: /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|amr|awb|3ga|mka|weba)$/i };
-  const MIME = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', '3gp': 'video/3gpp', '3gpp': 'video/3gpp', '3g2': 'video/3gpp2', webm: 'video/webm', mkv: 'video/x-matroska', avi: 'video/x-msvideo', ts: 'video/mp2t', mpg: 'video/mpeg', mpeg: 'video/mpeg', ogv: 'video/ogg', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', amr: 'audio/amr', weba: 'audio/webm', jpg: 'image/jpeg', jpeg: 'image/jpeg', jfif: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp', heic: 'image/heic', heif: 'image/heif' };
+  const MIME = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', '3gp': 'video/3gpp', '3gpp': 'video/3gpp', '3g2': 'video/3gpp2', webm: 'video/webm', mkv: 'video/x-matroska', avi: 'video/x-msvideo', ts: 'video/mp2t', mts: 'video/mp2t', m2ts: 'video/mp2t', mpg: 'video/mpeg', mpeg: 'video/mpeg', mpe: 'video/mpeg', wmv: 'video/x-ms-wmv', flv: 'video/x-flv', ogv: 'video/ogg', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', amr: 'audio/amr', awb: 'audio/amr-wb', '3ga': 'audio/3gpp', mka: 'audio/x-matroska', weba: 'audio/webm', jpg: 'image/jpeg', jpeg: 'image/jpeg', jfif: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp', heic: 'image/heic', heif: 'image/heif', tif: 'image/tiff', tiff: 'image/tiff', svg: 'image/svg+xml' };
   /* Android pickers often hand over files with an empty or generic type: decide from the type first, then the extension */
-  const kindOf = f => { const t = (f.type || '').toLowerCase(); for (const k of ['image', 'video', 'audio']) if (t.startsWith(k + '/')) return k; for (const k in EXT) if (EXT[k].test(f.name || '')) return k; return null; };
-  const fixBlob = (f, k) => { const t = (f.type || '').toLowerCase(); if (t && t !== 'application/octet-stream' && t.startsWith(k + '/')) return f; const m = MIME[((f.name || '').split('.').pop() || '').toLowerCase()]; return m ? new Blob([f], { type: m }) : f; };   /* same bytes, honest type */
+  const kindOf = f => { if (!f) return null; const t = (f.type || '').toLowerCase(); for (const k of ['image', 'video', 'audio']) if (t.startsWith(k + '/')) return k; for (const k in EXT) if (EXT[k].test(f.name || '')) return k; return null; };
+  const fixBlob = (f, k) => { const t = (f.type || '').toLowerCase(); if (t.startsWith(k + '/')) return f; const m = MIME[((f.name || '').split('.').pop() || '').toLowerCase()]; return m ? new Blob([f], { type: m }) : f; };   /* same bytes, honest type */
   const ainfo = file => new Promise(res => { const a = document.createElement('audio'), u = URL.createObjectURL(file); let done = false; a.preload = 'metadata';
     const fin = o => { if (done) return; done = true; URL.revokeObjectURL(u); res(o); };
     a.onloadedmetadata = () => fin({ dur: isFinite(a.duration) ? a.duration : 0 }); a.onerror = () => fin({ dur: 0 }); setTimeout(() => fin({ dur: 0 }), 4000); a.src = u; });
