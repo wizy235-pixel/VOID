@@ -5153,8 +5153,16 @@ window.__xfer = (o) => {
       notesHtml = ''; renderNotes(); renderFolders(); paintHome(); paint(); toast('Restored ' + add.length + (add.length === 1 ? ' note' : ' notes'));
     } catch { toast('That file isn’t a VOID backup', 'warn'); }
   };
-  const el = $('#settingsScreen'); let was = false;
-  new MutationObserver(() => { const on = el.classList.contains('open'); if (on && !was) paint(); was = on; }).observe(el, { attributes: true, attributeFilter: ['class'] });
+  const el = $('#settingsScreen'); let was = false, paintQueued = false;
+  new MutationObserver(() => {
+    const on = el.classList.contains('open');
+    if (on && !was && !paintQueued) {
+      paintQueued = true;
+      const run = () => { paintQueued = false; if (el.classList.contains('open')) paint(); };
+      if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 1400 }); else setTimeout(run, 180);
+    }
+    was = on;
+  }).observe(el, { attributes: true, attributeFilter: ['class'] });
 })();
 
 /* ============ v0.6 essential: select, What's New, prefs, mascot ============ */
@@ -5375,20 +5383,36 @@ syncNav();
     try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
     for (const f of list) {
       const kind = kindOf(f) || pick;
+      if (!f || !f.size) { toast('Couldn’t read “' + ((f && f.name) || 'that file') + '”. Try selecting it again from your device.', 'warn'); continue; }
       try {
         const e = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
-        if (e && e.quota && f.size > (e.quota - (e.usage || 0)) * .9) { toast('“' + f.name + '” is too large. About ' + fmt(Math.max(0, e.quota - (e.usage || 0))) + ' is free in this browser.', 'warn'); continue; }
+        const free = e && e.quota ? Math.max(0, e.quota - (e.usage || 0)) : null;
+        if (free !== null && f.size > free * .9) { toast('“' + f.name + '” may not fit. About ' + fmt(free) + ' is free in this browser; free space and try again.', 'warn'); continue; }
       } catch {}
       busy++; render();
       try {
         const fb = fixBlob(f, kind); let r;
         if (kind === 'image') { try { r = await addImage(fb, q); } catch { r = { blob: fb, thumb: null, w: 0, h: 0 }; toast('Saved “' + f.name + '”. This browser can’t preview that format, but the original is kept.', 'warn'); } }
-        else if (kind === 'video') { r = await vinfo(fb); if (r.err) { r = { thumb: null, w: 0, h: 0, dur: 0 }; toast('Saved “' + f.name + '”. This phone may not play that video format, but the original is kept and can be shared.', 'warn'); } r.blob = fb; }
+        else if (kind === 'video') { /* Save the untouched video first. Metadata and poster generation must never block the upload. */ r = { blob: fb, thumb: null, w: 0, h: 0, dur: 0 }; }
         else { r = await ainfo(fb); r.blob = fb; }
-        const id = uid(); await put({ id, blob: r.blob, thumb: r.thumb || null, type: r.blob.type || f.type, name: f.name });
-        cur.push({ id, kind, name: f.name, size: r.blob.size, orig: f.size, type: r.blob.type || f.type, w: r.w || 0, h: r.h || 0, dur: r.dur || 0, mode: kind === 'image' ? q : 'original' });
+        const id = uid();
+        await put({ id, blob: r.blob, thumb: r.thumb || null, type: r.blob.type || f.type, name: f.name });
+        const item = { id, kind, name: f.name, size: r.blob.size, orig: f.size, type: r.blob.type || f.type, w: r.w || 0, h: r.h || 0, dur: r.dur || 0, mode: kind === 'image' ? q : 'original' };
+        cur.push(item);
         $('#noteBody').dispatchEvent(new Event('input', { bubbles: true }));
-      } catch (err) { toast(err && err.name === 'QuotaExceededError' ? 'Browser storage is full. Free space in Storage and try again.' : 'Couldn’t add “' + f.name + '”', 'warn'); }
+        if (kind === 'video') {
+          /* Build the thumbnail in the background; the saved original is already safe in IndexedDB. */
+          vinfo(fb).then(async meta => {
+            if (meta.err || !cur.some(a => a.id === id)) return;
+            const saved = await get(id); if (!saved) return;
+            saved.thumb = meta.thumb || null; await put(saved);
+            Object.assign(item, { w: meta.w || 0, h: meta.h || 0, dur: meta.dur || 0 });
+            render();
+          }).catch(() => {});
+        }
+      } catch (err) {
+        toast(err && err.name === 'QuotaExceededError' ? 'Browser storage is full. Free space in Settings → Storage, then try the video again.' : 'Couldn’t save “' + f.name + '”. Check available device storage and try again.', 'warn');
+      }
       busy--; render();
     }
   }
@@ -5409,12 +5433,30 @@ syncNav();
     if (a.kind === 'video' && window.__vplayer) { window.__vplayer.open(r.blob, { title: a.name, onShare: () => share(a, r.blob) }); return; }
     if (a.kind === 'audio') {
       const u = URL.createObjectURL(r.blob), v = document.createElement('div'); v.className = 'att-view aud';
-      v.innerHTML = '<div class="bar"><button type="button" data-c>Close</button><button type="button" data-s>Share</button></div><div class="stage"><div class="aud-card"><div class="aud-art">♪</div><b></b><audio controls preload="metadata"></audio><small></small></div></div>';
-      v.querySelector('b').textContent = a.name || 'Audio'; const au = v.querySelector('audio'); au.src = u;
-      au.onerror = () => { v.querySelector('small').textContent = 'This phone can’t play this audio format. The original file is kept. Use Share to open it in another app.'; };
-      document.body.appendChild(v);
+      v.innerHTML = `<div class="aud-top"><button type="button" data-c aria-label="Close player">${ic('chevron-down')}</button><span>NOW PLAYING</span><button type="button" data-s aria-label="Share audio">${ic('share')}</button></div>
+        <div class="aud-stage"><div class="aud-art-wrap"><div class="aud-art"><span>♫</span><i></i><i></i><i></i></div></div>
+        <div class="aud-title"><b></b><small>VOID AUDIO EXPERIENCE</small></div>
+        <div class="aud-wave" aria-hidden="true">${Array.from({length:34},(_,i)=>`<i style="--n:${(i*7)%13+5};--d:${(i%7)*.11}s"></i>`).join('')}</div>
+        <div class="aud-progress"><input data-seek type="range" min="0" max="1000" value="0" aria-label="Seek audio"><div><span data-now>0:00</span><span data-end>--:--</span></div></div>
+        <div class="aud-controls"><button type="button" data-back aria-label="Back 10 seconds">↶10</button><button type="button" class="aud-play" data-play aria-label="Play">▶</button><button type="button" data-next aria-label="Forward 10 seconds">10↷</button></div>
+        <small class="aud-error" aria-live="polite"></small></div><audio preload="metadata"></audio>
+        <button type="button" class="aud-minimize" data-min><span>⌄</span> Mini player</button>`;
+      const au = v.querySelector('audio'), seek = v.querySelector('[data-seek]'), play = v.querySelector('[data-play]'), now = v.querySelector('[data-now]'), end = v.querySelector('[data-end]'), wave = v.querySelector('.aud-wave');
+      v.querySelector('.aud-title b').textContent = a.name || 'Audio'; au.src = u;
+      const tm = n => { n = Number.isFinite(n) ? Math.floor(n) : 0; return Math.floor(n/60)+':'+String(n%60).padStart(2,'0'); };
+      const paint = () => { const d=au.duration||0, t=au.currentTime||0; if (!seek.matches(':active')) seek.value=d?Math.round(t/d*1000):0; now.textContent=tm(t); end.textContent=d?tm(d):'--:--'; play.textContent=au.paused?'▶':'Ⅱ'; play.setAttribute('aria-label',au.paused?'Play':'Pause'); v.classList.toggle('playing',!au.paused); };
       const close = () => { try { au.pause(); } catch {} URL.revokeObjectURL(u); v.remove(); };
-      v.querySelector('[data-c]').onclick = close; v.querySelector('[data-s]').onclick = () => share(a, r.blob); return;
+      const mini = () => { v.classList.add('minimized'); v.querySelector('.aud-minimize').setAttribute('aria-label','Expand player'); v.querySelector('.aud-minimize').innerHTML='<span>↗</span> Expand player'; };
+      const expand = () => { v.classList.remove('minimized'); v.querySelector('.aud-minimize').setAttribute('aria-label','Minimize player'); v.querySelector('.aud-minimize').innerHTML='<span>⌄</span> Mini player'; };
+      v.querySelector('[data-c]').onclick = close; v.querySelector('[data-s]').onclick = () => share(a, r.blob);
+      v.querySelector('[data-min]').onclick = () => v.classList.contains('minimized') ? expand() : mini();
+      v.querySelector('[data-play]').onclick = () => { if (au.paused) au.play().catch(()=>v.querySelector('.aud-error').textContent='This audio format could not be played on this device.'); else au.pause(); };
+      v.querySelector('[data-back]').onclick = () => au.currentTime=Math.max(0,au.currentTime-10);
+      v.querySelector('[data-next]').onclick = () => au.currentTime=Math.min(au.duration||1e9,au.currentTime+10);
+      seek.oninput = () => { if(au.duration) au.currentTime=seek.value/1000*au.duration; };
+      ['timeupdate','durationchange','play','pause','ended','loadedmetadata'].forEach(ev=>au.addEventListener(ev,paint));
+      au.onerror = () => { v.querySelector('.aud-error').textContent='This phone can’t play this audio format. Your original is safe — use Share to open it in another app.'; };
+      document.body.appendChild(v); paint(); return;
     }
     const u = URL.createObjectURL(r.blob), v = document.createElement('div'); v.className = 'att-view';
     v.innerHTML = '<div class="bar"><button type="button" data-c>Close</button><button type="button" data-s>Share</button></div><div class="stage"></div>';
@@ -6369,5 +6411,37 @@ build();apply();
 new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['data-theme']});
 window.__wallpaper={get:function(){return Object.assign({},S)},set:function(o){Object.assign(S,o);save();apply()}};
 })()</script>
+
+<style id="void-premium-audio-settings">
+/* Keep the settings transition responsive; storage diagnostics can hydrate after the page is visible. */
+#settingsScreen .screen-content{content-visibility:auto;contain-intrinsic-size:1px 1450px}
+#settingsScreen .set-hero,#settingsScreen .appearance-card{animation:none!important}
+#settingsScreen .sg{contain:layout paint}
+/* Premium audio player + morphing compact state */
+.att-view.aud{z-index:75;background:radial-gradient(100% 65% at 50% 0%,rgba(137,104,255,.25),transparent 70%),linear-gradient(160deg,#171426,#08080e 72%);color:#fff;overflow:hidden;transition:background .35s}
+.aud-top{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--safe-t,0px) + 8px) 18px 0;color:rgba(255,255,255,.66);font:800 10px var(--mono);letter-spacing:.2em}
+.aud-top button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.aud-top .ic{width:19px;height:19px}
+.aud-stage{width:min(440px,100%);margin:auto;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 28px calc(30px + var(--safe-b,0px));gap:24px;transition:opacity .25s,transform .45s cubic-bezier(.2,.9,.2,1)}
+.aud-art-wrap{width:min(62vw,260px);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.aud-art-wrap:before,.aud-art-wrap:after{content:"";position:absolute;inset:-12%;border-radius:38%;border:1px solid rgba(177,151,255,.18);animation:audOrbit 13s linear infinite}
+.aud-art-wrap:after{inset:-22%;border-color:rgba(177,151,255,.09);animation-duration:19s;animation-direction:reverse}
+.aud-art{position:relative;width:100%;height:100%;border-radius:34%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 28% 20%,#e0d4ff 0,#a68aff 20%,#6c4bd1 54%,#25194b 100%);box-shadow:0 28px 80px -24px rgba(135,99,255,.8),inset 0 2px 2px rgba(255,255,255,.65),inset 0 -18px 34px rgba(14,5,43,.5);transform:rotate(-7deg);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.aud-art:before{content:"";position:absolute;width:140%;height:45%;transform:rotate(-35deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);animation:audShine 5s ease-in-out infinite}
+.aud-art span{font-size:clamp(76px,20vw,112px);font-weight:800;color:#241448;text-shadow:0 5px 20px rgba(255,255,255,.25);z-index:1}
+.aud-art i{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;opacity:.6;filter:blur(1px)}.aud-art i:nth-of-type(1){top:20%;left:23%}.aud-art i:nth-of-type(2){right:20%;top:35%;width:5px;height:5px}.aud-art i:nth-of-type(3){bottom:18%;left:32%;width:6px;height:6px}
+.aud-title{text-align:center;width:100%;display:grid;gap:7px}.aud-title b{font:800 clamp(18px,5vw,23px)/1.25 var(--font);letter-spacing:-.04em;overflow-wrap:anywhere}.aud-title small{font:700 9px var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.43)}
+.aud-wave{height:42px;width:100%;display:flex;align-items:center;justify-content:center;gap:4px;opacity:.62}.aud-wave i{width:3px;height:calc(var(--n)*1px);border-radius:4px;background:linear-gradient(#d7caff,#8064e9);transform:scaleY(.35);transition:transform .25s}
+.aud.playing .aud-wave i{animation:audBars .7s ease-in-out var(--d) infinite alternate}.aud.playing .aud-art{transform:rotate(0) scale(1.035)}
+.aud-progress{width:100%;display:grid;gap:8px}.aud-progress input{width:100%;accent-color:#b9a2ff;height:5px}.aud-progress>div{display:flex;justify-content:space-between;color:rgba(255,255,255,.52);font:11px var(--mono)}
+.aud-controls{display:flex;align-items:center;justify-content:center;gap:32px}.aud-controls button{color:#eee;font-weight:800;font-size:15px}.aud-controls .aud-play{width:66px;height:66px;border-radius:50%;font-size:23px;color:#20143e;background:linear-gradient(145deg,#eee7ff,#a98cff);box-shadow:0 12px 32px -10px #8060e8,inset 0 1px 0 #fff;transition:transform .25s}.aud-controls .aud-play:active{transform:scale(.91)}
+.aud-error{min-height:16px;color:#ffb4bd;text-align:center;font-size:11px;line-height:1.4}.aud-minimize{height:42px;padding:0 18px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.8);font-size:12px;font-weight:800}.aud-minimize span{font-size:17px;margin-right:6px}
+.att-view.aud audio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.att-view.aud.minimized{inset:auto 12px calc(var(--safe-b,0px) + 12px);height:76px;width:auto;border-radius:28px;background:linear-gradient(120deg,#33245d,#151321 72%);border:1px solid rgba(190,169,255,.32);box-shadow:0 18px 55px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);z-index:80;animation:audMorph .52s cubic-bezier(.2,1.2,.3,1) both;display:flex;flex-direction:row;align-items:center;overflow:hidden}
+.aud.minimized .aud-top,.aud.minimized .aud-stage{display:none}.aud.minimized .aud-minimize{height:54px;width:100%;border:0;border-radius:0;background:transparent;text-align:left;padding-left:22px;color:#fff;font-size:13px}.aud.minimized .aud-minimize span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#e4d8ff,#9e7cf7);color:#26164a;font-size:20px;margin-right:12px}.aud.minimized:after{content:"♫";position:absolute;right:22px;font-size:25px;color:#c7b6ff;opacity:.9;pointer-events:none;animation:audMiniPulse 2s ease-in-out infinite}
+@keyframes audBars{from{transform:scaleY(.25)}to{transform:scaleY(1)}}@keyframes audOrbit{to{transform:rotate(360deg)}}@keyframes audShine{0%,35%{left:-100%}70%,100%{left:100%}}@keyframes audMorph{from{opacity:.65;transform:translateY(35px) scale(.82);border-radius:42px}to{opacity:1;transform:none;border-radius:28px}}@keyframes audMiniPulse{50%{transform:scale(1.18);opacity:.55}}
+@media(prefers-reduced-motion:reduce){.aud-art-wrap:before,.aud-art-wrap:after,.aud-art:before,.aud-wave i,.aud.minimized:after{animation:none!important}.att-view.aud,.aud-stage,.aud-art{transition:none!important}}
+</style>
+
 </body>
 </html>
