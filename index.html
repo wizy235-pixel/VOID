@@ -4618,7 +4618,7 @@ VDB.onHydrate = () => { try { refreshFromStorage(); } catch {} };
   const relsOf = m => m ? [{ version: m.version, type: m.type, date: m.date, notes: m.notes || [] }, ...(m.history || [])] : [];
   const between = (m, from, to) => relsOf(m).filter(r => cmp(r.version, from) > 0 && cmp(r.version, to) <= 0);
   /* technical reasons from the worker become plain language; nothing here ever implies data was touched */
-  const why = r => /Verification|Incomplete|Empty|different release|manifest/i.test(r || '') ? 'The new files didn’t verify, so nothing was changed. Your current version keeps working.' : /HTTP|fetch|network|Failed/i.test(r || '') ? 'Couldn’t download the update. Your current version keeps working.' : (r || 'Your current version keeps working.');
+  const why = r => { const detail = String(r || '').trim(); if (!detail) return 'The update could not be prepared. Your current version is unchanged.'; if (/Verification|SHA-256|Incomplete|Empty|different release|manifest|Invalid release file/i.test(detail)) return 'File verification failed: ' + detail + '. Your current version is unchanged.'; if (/HTTP|fetch|network|Failed/i.test(detail)) return 'Download failed: ' + detail + '. Your current version is unchanged.'; return detail + '. Your current version is unchanged.'; };
   const U = { reg: null, installed: STAMP || null, latest: null, phase: 'idle', reason: '', done: 0, total: 0, manual: false, installing: false, checking: false, last: 0, offline: false, supported: false, swapped: '' };
 
   /* version labels everywhere are written from the one stamp: nothing in the markup carries a number */

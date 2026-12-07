@@ -31,14 +31,18 @@ async function cleanup(keep) {
 }
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 async function getVerified(f) {
+  if (!f || typeof f.path !== 'string' || !f.path || f.path.startsWith('/') || f.path.split('/').includes('..')) throw new Error('Invalid release file path');
+  if (typeof f.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(f.sha256)) throw new Error('Missing or invalid SHA-256 for ' + f.path);
   let last;
   for (let i = 0; i < 2; i++) {
     try {
-      const r = await fetch(new Request(u(f.path), { cache: 'reload' }));
+      const x = new URL(u(f.path)); x.searchParams.set('__void_update', VERSION);
+      const r = await fetch(new Request(x.href, { cache: 'no-store' }));
       if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + f.path);
       const buf = await r.arrayBuffer();
       if (!buf.byteLength) throw new Error('Empty file ' + f.path);
-      if (f.sha256 && hex(await crypto.subtle.digest('SHA-256', buf)) !== f.sha256) throw new Error('Verification failed for ' + f.path);
+      const actual = hex(await crypto.subtle.digest('SHA-256', buf));
+      if (actual !== f.sha256.toLowerCase()) throw new Error('SHA-256 mismatch: ' + f.path + ' (expected ' + f.sha256.slice(0, 12) + ', received ' + actual.slice(0, 12) + ')');
       return new Response(buf, { headers: { 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream' } });
     } catch (e) { last = e; }
   }
@@ -47,12 +51,20 @@ async function getVerified(f) {
 /* download + verify every file, then seal the cache with a completion marker. Anything less is thrown away. */
 async function stage() {
   if (await complete(VERSION)) return;
-  const res = await fetch(new Request(u('version.json'), { cache: 'no-store' }));
+  /* Bypass the currently active worker's old release cache while staging a new one.
+     A plain fetch here is intercepted by the old worker and can return its cached
+     version.json/assets, making every SHA-256 check fail during an upgrade. */
+  const freshUrl = path => { const x = new URL(u(path)); x.searchParams.set('__void_update', VERSION); return x.href; };
+  const res = await fetch(new Request(freshUrl('version.json'), { cache: 'no-store' }));
   if (!res.ok) throw new Error('Could not read the version manifest');
   const man = await res.json();
   if (man.version !== VERSION) throw new Error('The published files are from a different release');
   const files = Array.isArray(man.files) ? man.files : [];
   if (!files.some(f => f.path === 'index.html')) throw new Error('Manifest has no index.html');
+  if (!files.some(f => f.path === 'manifest.webmanifest')) throw new Error('Manifest has no manifest.webmanifest');
+  const paths = files.map(f => f && f.path);
+  if (new Set(paths).size !== paths.length) throw new Error('Manifest contains duplicate file paths');
+  if (files.some(f => !f || typeof f.path !== 'string' || typeof f.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(f.sha256))) throw new Error('Manifest contains a file without a valid SHA-256 hash');
   const name = cname(VERSION);
   await caches.delete(name);
   const c = await caches.open(name);
@@ -125,7 +137,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   if (FONT_HOSTS.includes(url.hostname)) return fonts(e, req);
   if (url.origin !== location.origin) return;
-  /* update checks always hit the network, never a cache */
-  if (url.pathname.endsWith('/version.json') && url.searchParams.has('cb')) return e.respondWith(fetch(req, { cache: 'no-store' }).catch(() => Response.error()));
+  /* Update checks and staging downloads must bypass this worker's active-release
+     cache. Otherwise an old worker can feed old cached files to the new worker,
+     causing SHA-256 verification to fail even when the server has the right files. */
+  if (url.searchParams.has('cb') || url.searchParams.has('__void_update'))
+    return e.respondWith(fetch(new Request(req, { cache: 'no-store' })).catch(() => Response.error()));
   e.respondWith(serve(req));
 });
