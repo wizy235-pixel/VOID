@@ -50,7 +50,7 @@ manifest_path = root / 'manifest.webmanifest'
 try: webmanifest = json.loads(manifest_path.read_text(encoding='utf-8'))
 except Exception as exc: fail('manifest.webmanifest is not valid JSON: ' + str(exc))
 icon_refs = {x.get('src') for x in webmanifest.get('icons', []) if isinstance(x, dict) and x.get('src')}
-icon_refs.update(re.findall(r'(?:src|href)="((?:icon-|apple-touch-icon)[^"]+\\.png)"', html))
+icon_refs.update(re.findall(r'(?:src|href)="((?:icon-|apple-touch-icon)[^"]+\.png)"', html))
 missing_icons = sorted(x for x in icon_refs if not (root / x).is_file())
 if missing_icons: fail('missing app icon files: ' + ', '.join(missing_icons))
 sw2, html2 = SW_RE.sub(lambda m: m.group(1) + cur + m.group(3), sw, 1), META_RE.sub(lambda m: m.group(1) + cur + m.group(3), html, 1)

@@ -1,19 +1,18 @@
 {
-  "version": "1.7.2",
+  "version": "1.7.3",
   "type": "fix",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "notes": [
-    "Faster Storage settings for large note libraries, with lighter byte counting and efficient top-note ranking",
-    "More reliable Android media imports when file pickers return generic or missing MIME types, including additional video, audio and image extensions",
-    "Safer asynchronous Storage refreshes so older device-quota results cannot overwrite newer screen state",
-    "Preserved original video and audio file bytes during attachment import",
-    "Restored the real VOID launcher artwork as the web and PWA icons, and removed manifest references to screenshot and monochrome files that were not included",
-    "Release validation now checks every referenced app icon and requires the icon files needed by the app and updater"
+    "Minimize any video or audio player into a floating mini player that morphs back to full screen when tapped. Music keeps playing while you use VOID",
+    "Redesigned audio player with a colour palette per track, a live spectrum ring, a beat-reactive cover and Android lock-screen controls",
+    "Much smoother Settings: removed the live blur on large cards and paused animations that were running while hidden",
+    "A new Files option adds anything from your phone. Files with no name, type or extension are now recognised, and failed imports say why",
+    "Storage now shows Audio and Files"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "1398ec832096f6431108c69b5593eb8f3f10e7b2d5810b437196335aa52e0797"
+      "sha256": "f118877556cdcaec684218552d440ff40f4c03fe4a754a6a87acc7f3bae5a3e7"
     },
     {
       "path": "manifest.webmanifest",
@@ -37,6 +36,19 @@
     }
   ],
   "history": [
+    {
+      "version": "1.7.2",
+      "type": "fix",
+      "date": "2026-12-07",
+      "notes": [
+        "Faster Storage settings for large note libraries, with lighter byte counting and efficient top-note ranking",
+        "More reliable Android media imports when file pickers return generic or missing MIME types, including additional video, audio and image extensions",
+        "Safer asynchronous Storage refreshes so older device-quota results cannot overwrite newer screen state",
+        "Preserved original video and audio file bytes during attachment import",
+        "Restored the real VOID launcher artwork as the web and PWA icons, and removed manifest references to screenshot and monochrome files that were not included",
+        "Release validation now checks every referenced app icon and requires the icon files needed by the app and updater"
+      ]
+    },
     {
       "version": "1.7.1",
       "type": "fix",
@@ -139,7 +151,7 @@
         "A calmer, springier motion language across pages, sheets, buttons and lists",
         "A new minimal pull-to-refresh with a liquid wave",
         "Optional updates: VOID downloads new versions quietly and you choose when to install. Later keeps your current version",
-        "Refined update screens: wavy download progress, a clear install step, What’s New and Update History",
+        "Refined update screens: wavy download progress, a clear install step, What\u2019s New and Update History",
         "Layout fixes for overlapping buttons, popups and small or split-screen windows",
         "Faster, smoother scrolling and navigation",
         "Notes tab, System/Light/Dark themes, a larger on-device Storage center with backup and restore, and safer saving"
