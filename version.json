@@ -1,18 +1,17 @@
 {
-  "version": "1.7.3",
+  "version": "1.7.4",
   "type": "fix",
   "date": "2026-12-08",
   "notes": [
-    "Minimize any video or audio player into a floating mini player that morphs back to full screen when tapped. Music keeps playing while you use VOID",
-    "Redesigned audio player with a colour palette per track, a live spectrum ring, a beat-reactive cover and Android lock-screen controls",
-    "Much smoother Settings: removed the live blur on large cards and paused animations that were running while hidden",
-    "A new Files option adds anything from your phone. Files with no name, type or extension are now recognised, and failed imports say why",
-    "Storage now shows Audio and Files"
+    "Settings no longer freezes after you scroll: the wallpaper gallery blocked vertical swipes, so it was removed from Settings",
+    "New Background button in the note editor: pick a gradient and a grid, dots or lines pattern for your notes",
+    "Frostier, faster interface: lighter blur and no per-card layers, so lists and menus stay smooth",
+    "Redesigned offline indicator with a clear no-signal icon"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "f118877556cdcaec684218552d440ff40f4c03fe4a754a6a87acc7f3bae5a3e7"
+      "sha256": "8f5213f08100120fff983b69a79625b2c734ef78b71511ca7b0495d14109bc85"
     },
     {
       "path": "manifest.webmanifest",
@@ -36,6 +35,18 @@
     }
   ],
   "history": [
+    {
+      "version": "1.7.3",
+      "type": "fix",
+      "date": "2026-12-08",
+      "notes": [
+        "Minimize any video or audio player into a floating mini player that morphs back to full screen when tapped. Music keeps playing while you use VOID",
+        "Redesigned audio player with a colour palette per track, a live spectrum ring, a beat-reactive cover and Android lock-screen controls",
+        "Much smoother Settings: removed the live blur on large cards and paused animations that were running while hidden",
+        "A new Files option adds anything from your phone. Files with no name, type or extension are now recognised, and failed imports say why",
+        "Storage now shows Audio and Files"
+      ]
+    },
     {
       "version": "1.7.2",
       "type": "fix",
