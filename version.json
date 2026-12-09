@@ -1,18 +1,18 @@
 {
-  "version": "1.7.5",
+  "version": "1.7.6",
   "type": "fix",
   "date": "2026-12-09",
   "notes": [
-    "Compact sheets and an info bubble instead of long text",
-    "Imports queue in the background with a live counter and category chips",
-    "New storage page with a donut ring and category sheets",
-    "Mini player drops anywhere, bubble mode, close only with X or the bin",
-    "Redrawn icons, liquid-pop animations, sharing fix"
+    "New Glass setting under Appearance: Auto or Full",
+    "8 new note backgrounds: Sunset, Lavender, Mint, Slate, Sand, Cherry, Neon and Sky",
+    "Sheets, menus and the bottom bar are now solid and easy to read",
+    "Tapping a file or video closes the picker so Open / share and the player show alone",
+    "Storage buttons no longer overlap"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "918c7fb3d8e97b8925e9a1c2ea63013fb514b63da63b4fe8a77108c2ca72581f"
+      "sha256": "691bf499ae2af30865205deb3e418ae7746ea68d24f57b065fb9694579fde723"
     },
     {
       "path": "manifest.webmanifest",
@@ -36,6 +36,18 @@
     }
   ],
   "history": [
+    {
+      "version": "1.7.5",
+      "type": "fix",
+      "date": "2026-12-09",
+      "notes": [
+        "Compact sheets and an info bubble instead of long text",
+        "Imports queue in the background with a live counter and category chips",
+        "New storage page with a donut ring and category sheets",
+        "Mini player drops anywhere, bubble mode, close only with X or the bin",
+        "Redrawn icons, liquid-pop animations, sharing fix"
+      ]
+    },
     {
       "version": "1.7.4",
       "type": "fix",
