@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#040406">
-<meta name="void-version" content="1.7.4">
+<meta name="void-version" content="1.7.5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -24,6 +24,11 @@ try{
   document.documentElement.setAttribute('data-theme', t);
   var m = document.querySelector('meta[name=theme-color]');
   if(m) m.setAttribute('content', t === 'light' ? '#f4f1ec' : '#040406');
+}catch(e){}
+try{
+  var g = localStorage.getItem('void.glass') === 'lite' ? 'lite' : 'auto';
+  var low = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || matchMedia('(prefers-reduced-transparency: reduce)').matches;
+  document.documentElement.setAttribute('data-glass', g === 'lite' || (g === 'auto' && low) ? 'lite' : 'full');
 }catch(e){}
 </script>
 <script>
@@ -2463,47 +2468,47 @@ html,body{overscroll-behavior:none}
 </head>
 <body><div class="splash" id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="84" height="84"></div><script>if(document.documentElement.classList.contains("pwa")){var _s=document.getElementById("splash");if(_s)_s.remove()}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.8 8.5 2.8 8.5H3.2S6 15 6 8.5M10.2 20.5a2 2 0 0 0 3.6 0"/></symbol>
-<symbol id="i-update" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12A8 8 0 0 1 17.7 6.4M17.7 3v3.4h-3.4M6.3 21v-3.4h3.4"/></symbol>
-<symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4 13.5h7.5L10.5 21.5 20 10h-7.5z"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><path d="M3.5 10h17M8 2.8v3.4M16 2.8v3.4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.7H5z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.7H5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
+<symbol id="i-update" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 11.5A7.5 7.5 0 0 0 6.2 7.2L4.5 9M4.5 4.5V9H9M4.5 12.5a7.5 7.5 0 0 0 13.3 4.3l1.7-1.8M19.5 19.5V15H15"/></g></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9M4.5 4.8V9H8.7M12 8v4.2l3 1.8"/></g></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 3.5 5.5 13.2h5.6l-.8 7.3 7.9-10.1h-5.6z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 3.5 5.5 13.2h5.6l-.8 7.3 7.9-10.1h-5.6z"/></g></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M6.5 5h11A2.5 2.5 0 0 1 20 7.5V10H4V7.5A2.5 2.5 0 0 1 6.5 5z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5h11A2.5 2.5 0 0 1 20 7.5v10a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-10A2.5 2.5 0 0 1 6.5 5zM4 10h16M8.5 3.5v3M15.5 3.5v3"/></g></symbol>
 <symbol id="i-logo" viewBox="0 0 24 24"><path d="M6.5 3h7.6L19 7.9v11.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3zM14 3.3V8h4.7M8.5 12.5h7M8.5 16h4.5"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.6 12 3.4l8.5 7.2V19a2 2 0 0 1-2 2H15v-5.6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1V21H5.5a2 2 0 0 1-2-2z"/></symbol>
-<symbol id="i-library" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="3.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
-<symbol id="i-note" viewBox="0 0 24 24"><path d="M6.5 3h7.6L19 7.9v11.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3zM14 3.3V8h4.7M8.5 12.5h7M8.5 16h4.5"/></symbol>
-<symbol id="i-notes" viewBox="0 0 24 24"><path d="M9.2 3h6.3l4.5 4.4V17a3 3 0 0 1-3 3H9.2a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M15.3 3.3v3.4a1 1 0 0 0 1 1H20M9.8 12.2h6.6M9.8 15.8h4M3.6 8.2v9.3a3.4 3.4 0 0 0 2.4 3.2"/></symbol>
-<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.2A2.7 2.7 0 0 1 6.2 4.5h3.2c.5 0 .9.2 1.2.5l1.4 1.5h5.8a2.7 2.7 0 0 1 2.7 2.7v8.1a2.7 2.7 0 0 1-2.7 2.7H6.2a2.7 2.7 0 0 1-2.7-2.7z"/></symbol>
-<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.9 4.9"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.5)"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-back" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.6)"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
-<symbol id="i-chev" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.6)"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
-<symbol id="i-chevd" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.6)"><path d="m5.5 9.5 6.5 6.5 6.5-6.5"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2v.8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.7l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
-<symbol id="i-pin-o" viewBox="0 0 24 24"><path d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2v.8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.7l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.8)"><path d="m5 12.6 4.5 4.5L19 7.6"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24" style="stroke-width:var(--sw,2.6)"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6.5v-2A1.5 1.5 0 0 1 11 3h2a1.5 1.5 0 0 1 1.5 1.5v2M6.5 6.5l.8 12.2A2 2 0 0 0 9.3 20.5h5.4a2 2 0 0 0 2-1.8l.8-12.2M10 11v5M14 11v5"/></symbol>
-<symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 1-4.2L16.6 4.2a2.2 2.2 0 0 1 3.2 3.2L8.2 19zM14.5 6.3l3.2 3.2"/></symbol>
-<symbol id="i-sort" viewBox="0 0 24 24"><path d="M4.5 6.5h15M7.5 12h9M10.5 17.5h3"/></symbol>
-<symbol id="i-focus" viewBox="0 0 24 24"><path d="M3.5 9V6A2.5 2.5 0 0 1 6 3.5h3M20.5 9V6A2.5 2.5 0 0 0 18 3.5h-3M3.5 15v3A2.5 2.5 0 0 0 6 20.5h3M20.5 15v3a2.5 2.5 0 0 1-2.5 2.5h-3"/></symbol>
-<symbol id="i-restore" viewBox="0 0 24 24"><path d="M8.5 6 4 10.5 8.5 15M4.5 10.5h9a4.5 4.5 0 0 1 0 9H10"/></symbol>
-<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></symbol>
-<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M5 20h14"/></symbol>
-<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.8M7.6 8.2 12 3.8l4.4 4.4M5 12.5V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-5.5"/></symbol>
-<symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5v-2h14v2M12 4.5v15M9 19.5h6"/></symbol>
-<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6.5 3h7.6L19 7.9v11.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3zM14 3.3V8h4.7M12 11.5v5M9.7 14.4l2.3 2.3 2.3-2.3"/></symbol>
-<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4M12 7.7v.1"/></symbol>
-<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-3.6 3.7-5.5 7.5-5.5s6.9 1.9 7.5 5.5"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.8 5.6 3.4 8.2 9 9-5.6.8-8.2 3.4-9 9-.8-5.6-3.4-8.2-9-9 5.6-.8 8.2-3.4 9-9z"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><path d="M10.2 13.8a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M13.8 10.2a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></symbol>
-<symbol id="i-checklist" viewBox="0 0 24 24"><path d="m3.8 7 1.7 1.7L9 5.2M3.8 16.6l1.7 1.7L9 14.8M12.5 7h8M12.5 16.6h8"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6zM8.8 12l2.4 2.4 4-4.4"/></symbol>
-<symbol id="i-device" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="3"/><path d="M11 18h2"/></symbol>
-<symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m6.2 6.2 11.6 11.6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6V19a2 2 0 0 1-2 2h-3.2v-4.6a1.6 1.6 0 0 0-1.6-1.6h-2.4a1.6 1.6 0 0 0-1.6 1.6V21H6a2 2 0 0 1-2-2z"/></g></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="M5 8.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18v-8A1.5 1.5 0 0 1 5 8.5z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18v-8A1.5 1.5 0 0 1 5 8.5z"/><path d="M7 5.5h10M9 3h6"/></g></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M6 4h12a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 4z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 4z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></g></symbol>
+<symbol id="i-notes" viewBox="0 0 24 24"><path d="M7.5 3.5h6.7L19 8.3V18a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18V6a2.5 2.5 0 0 1 2.5-2.5z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7.2L19 8.3V18a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18V6a2.5 2.5 0 0 1 2-2.5z"/><path d="M14 3.8V8.5h4.8"/><path d="M8.5 12.5h7M8.5 16h4.5"/></g></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.8 7.5h16.4v10.3a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 7.2A2 2 0 0 1 5.8 5.2h3.4l2 2.3h7A2 2 0 0 1 20.2 9.5v8.3a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2z"/></g></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h8.2M17.2 8H20M4 16h2.8M11.8 16H20"/><circle cx="14.7" cy="8" r="2.5" /><circle cx="9.3" cy="16" r="2.5" /></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M10.8 4.5a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.3" /><path d="m15.6 15.6 4.4 4.4"/></g></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" style="stroke-width:var(--sw,2.4)" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" style="stroke-width:var(--sw,2.4)" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 5.5 8.3 12l6.5 6.5"/></g></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" style="stroke-width:var(--sw,2.4)" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 5.5 15.7 12l-6.5 6.5"/></g></symbol>
+<symbol id="i-chevd" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" style="stroke-width:var(--sw,2.4)" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.2 12 15.7l6.5-6.5"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3.8h6l-.9 5.1 3 3.2v1.4H6.9v-1.4l3-3.2z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.8h6l-.9 5.1 3 3.2v1.4h-4.7V20L12 21.4 11.6 20v-6.5H6.9v-1.4l3-3.2z"/></g></symbol>
+<symbol id="i-pin-o" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.8h6l-.9 5.1 3 3.2v1.4h-4.7V20L12 21.4 11.6 20v-6.5H6.9v-1.4l3-3.2z"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" style="stroke-width:var(--sw,2.5)" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 12.6 10 17.4 18.8 7.6"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" style="stroke-width:var(--sw,2.4)" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M6.5 6.5h11l-.8 11.7a2 2 0 0 1-2 1.8H9.3a2 2 0 0 1-2-1.8z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M9.5 6.5V4.8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.7M6.5 6.5l.8 11.7a2 2 0 0 0 2 1.8h5.4a2 2 0 0 0 2-1.8l.8-11.7M10 10.5v6M14 10.5v6"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4.5 19.5l.9-4 9.9-9.9a1.9 1.9 0 0 1 2.7 0l.4.4a1.9 1.9 0 0 1 0 2.7l-9.9 9.9z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l.9-4 9.9-9.9a1.9 1.9 0 0 1 2.7 0l.4.4a1.9 1.9 0 0 1 0 2.7l-9.9 9.9z"/><path d="m13.8 7 3.2 3.2"/></g></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M7 12h10M10 17h4"/></g></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9V6.5a2 2 0 0 1 2-2H9M15 4.5h2.5a2 2 0 0 1 2 2V9M19.5 15v2.5a2 2 0 0 1-2 2H15M9 19.5H6.5a2 2 0 0 1-2-2V15"/><circle cx="12" cy="12" r="2.4" /></g></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.2 4.6v4h4"/><path d="M12 8.5V12l2.4 1.6"/></g></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.8 11l4.2 4.2 4.2-4.2M5 16.5v1a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5v-1"/></g></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4.5M7.8 8.7 12 4.5l4.2 4.2M5 16.5v1a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5v-1"/></g></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="6.2" r="2.5" /><circle cx="6.5" cy="12" r="2.5" /><circle cx="17.5" cy="17.8" r="2.5" /><path d="m8.7 10.8 6.6-3.4M8.7 13.2l6.6 3.4"/></g></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7V5.5h13V7M12 5.5v13M9 18.5h6"/></g></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7.5 3.5h6.7L19 8.3V18a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18V6a2.5 2.5 0 0 1 2.5-2.5z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7.2L19 8.3V18a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18V6a2.5 2.5 0 0 1 2-2.5z"/><path d="M14 3.8V8.5h4.8"/><path d="M8.5 15.5c1.8-.2 3.3-2.2 3.5-4.2.2 2 1.7 4 3.5 4.2"/></g></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5"/></g><circle cx="12" cy="7.9" r="1.15" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M12 4.6a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.3" r="3.7" /><path d="M5 19.5a7 5.5 0 0 1 14 0"/></g></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/><path d="M18.5 16.5v3M17 18h3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z"/></g></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.8" /><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/></g></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-.9.9M13.5 10.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l.9-.9"/></g></symbol>
+<symbol id="i-checklist" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5 6 8l2.5-2.8M4.5 12.5 6 14l2.5-2.8M4.5 18.5 6 20l2.5-2.8M12 7h7.5M12 13h7.5M12 19h7.5"/></g></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6.2v5.2c0 4.3 2.8 7.5 7 9.1 4.2-1.6 7-4.8 7-9.1V6.2z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6.2v5.2c0 4.3 2.8 7.5 7 9.1 4.2-1.6 7-4.8 7-9.1V6.2z"/><path d="m9 12 2.2 2.2L15.2 10"/></g></symbol>
+<symbol id="i-device" viewBox="0 0 24 24"><path d="M8 3.5h8a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h8a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M10.5 17.5h3"/></g></symbol>
+<symbol id="i-block" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="m6 6 12 12"/></g></symbol>
 <linearGradient id="og-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--rose)"/><stop offset="1" style="stop-color:var(--accent)"/></linearGradient>
 </defs></svg>
 
@@ -2624,27 +2629,29 @@ html,body{overscroll-behavior:none}
           <div class="appearance-mode"><span class="appearance-mode-icon" id="appearanceModeIcon">☾</span><span><b id="appearanceModeTitle">Dark mode</b><small id="themeHint">Deep focus, low-glare surfaces</small></span></div>
           <button class="mode-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Dark mode"><span></span></button>
         </div>
+        <div class="pref-row"><span>Glass</span><div class="seg-mini" id="prefGlass"><button type="button" data-g="auto">Auto</button><button type="button" data-g="lite">Lite</button></div></div>
       </div>
 
       <h3 class="group">Notes preferences</h3>
       <div class="sg">
       <div class="pref-row"><span>Sort notes by</span><div class="seg-mini" id="prefSort"><button type="button" data-sort="updated">Edited</button><button type="button" data-sort="created">Created</button><button type="button" data-sort="alpha">A–Z</button></div></div>
+      <div class="pref-row"><span>Mini player</span><div class="seg-mini" id="prefMini"><button type="button" data-m="free">Free</button><button type="button" data-m="edge">Edges</button></div></div>
       <div class="pref-row"><span>New note category</span><div class="seg-mini" id="prefCat"><button type="button" data-dc="">None</button><button type="button" data-dc="personal">Personal</button><button type="button" data-dc="ideas">Ideas</button><button type="button" data-dc="work">Projects</button></div></div>
       </div>
 
       <h3 class="group">Storage &amp; Backup</h3>
       <div class="vault" id="vault">
         <div class="vt-top"><span>On this device</span><span class="vt-badge" id="vtBadge">Checking…</span></div>
-        <div class="vt-fig"><b id="vtUsed">0 KB</b><span id="vtOf">Measuring…</span></div>
-        <div class="vt-strip" id="vtStrip" role="img" aria-label="Storage breakdown"></div>
-        <ul class="vt-leg" id="vtLeg"></ul>
+        <div class="vt-hero"><div class="vt-ring" id="vtRing"></div><div class="vt-fig"><b id="vtUsed">0 KB</b><span id="vtOf">Measuring…</span><span class="vt-q" id="vtQ"></span></div></div>
+        <ul class="vt-cats" id="vtLeg"></ul>
+        <div class="vt-sug" id="vtSug"></div>
         <div class="vt-cap" aria-hidden="true"><i id="bkFill"></i></div>
         <p class="vt-note" id="vtCap"></p>
         <div class="vt-acts">
-          <button class="btn primary" id="vtOptimize" type="button"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>Optimize storage</button>
+          <button class="btn primary" id="vtOptimize" type="button"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>Optimize</button>
           <button class="btn" id="clearDeletedBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Clear deleted</button>
           <button class="btn" id="vtExport" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Back up</button>
-          <button class="btn" id="vtImport" type="button" style="grid-column:1/-1"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Restore from backup</button>
+          <button class="btn" id="vtImport" type="button"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Restore</button>
         </div>
         <input type="file" id="vtFile" accept="application/json,.json" hidden>
         <p class="bk-status" id="bkStatus" role="status"></p>
@@ -2867,7 +2874,7 @@ html,body{overscroll-behavior:none}
   <div class="guide" id="vModal" role="dialog" aria-modal="true" aria-labelledby="vmTitle" aria-hidden="true"><div class="guide-card vm"><h3 id="vmTitle"></h3><div class="vm-body" id="vmBody"></div><div class="vm-btns" id="vmBtns"></div></div></div>
   <div class="ih" id="installHero" role="dialog" aria-modal="true" aria-labelledby="ihT"><img src="icon-512.png" alt="" width="112" height="112"><h2 id="ihT">Welcome to VOID</h2><p>A calm notepad that lives on your home screen.</p><ul><li>Opens full screen, like an app</li><li>Works with no connection</li><li>Notes stay on this device</li></ul><div class="ih-state" id="ihState" role="status"></div><button class="btn primary" id="ihGo" type="button">Install VOID</button><button class="text-btn" id="ihNo" type="button">Not now</button></div>
   <div class="tour" id="tour" aria-hidden="true"><div class="tour-hole" id="tHole"></div><svg class="tour-arrow" id="tArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 14h5v7h6v-7h5z" fill="currentColor"/></svg><div class="tour-tip" id="tTip" role="dialog" aria-live="polite"><b id="tTitle"></b><p id="tText"></p><div class="tour-btns"><button type="button" class="text-btn" id="tSkip">Skip</button><button type="button" class="btn primary" id="tNext">Next</button></div></div></div>
-  <i class="net-dot" aria-hidden="true"></i><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-wifioff" viewBox="0 0 24 24"><mask id="wfm"><rect width="24" height="24" fill="#fff"/><path d="M3.6 2.6 21.4 20.4" stroke="#000" stroke-width="6" stroke-linecap="round"/></mask><g mask="url(#wfm)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8.6 15.4a5 5 0 0 1 6.8 0"/><path d="M5.2 12a9.8 9.8 0 0 1 13.6 0"/><path d="M1.9 8.6a14.4 14.4 0 0 1 20.2 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></g><path d="M4.4 3.8 20 19.6" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></symbol></defs></svg><i class="net-badge" aria-hidden="true"><svg width="15" height="15"><use href="#i-wifioff"/></svg></i>
+  <i class="net-dot" aria-hidden="true"></i><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-wifioff" viewBox="0 0 24 24"><mask id="wfm"><rect width="24" height="24" fill="#fff"/><path d="M3.6 2.6 21.4 20.4" stroke="#000" stroke-width="6" stroke-linecap="round"/></mask><g mask="url(#wfm)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8.6 15.4a5 5 0 0 1 6.8 0"/><path d="M5.2 12a9.8 9.8 0 0 1 13.6 0"/><path d="M1.9 8.6a14.4 14.4 0 0 1 20.2 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></g><path d="M4.4 3.8 20 19.6" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M6 4.5h12A2.5 2.5 0 0 1 20.5 7v10a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17V7A2.5 2.5 0 0 1 6 4.5z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h12A2.5 2.5 0 0 1 20.5 7v10a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17V7A2.5 2.5 0 0 1 6 4.5z"/><path d="m4 16.5 4.2-4.3a1.5 1.5 0 0 1 2.1 0l3.4 3.4M13.5 14.5l1.2-1.2a1.5 1.5 0 0 1 2.1 0L20 16.5"/><circle cx="15.8" cy="9" r="1.5" /></g></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="M5.5 5.5h8A2.5 2.5 0 0 1 16 8v8a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 3 16V8a2.5 2.5 0 0 1 2.5-2.5z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5h8A2.5 2.5 0 0 1 16 8v8a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 3 16V8a2.5 2.5 0 0 1 2.5-2.5z"/><path d="m16 10.8 3.9-2.4a.8.8 0 0 1 1.1.7v5.8a.8.8 0 0 1-1.1.7L16 13.2"/></g></symbol><symbol id="i-audio" viewBox="0 0 24 24"><path d="M6.4 15a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6.2l10-2.2v11.3"/><circle cx="6.4" cy="17.6" r="2.6" /><circle cx="16.4" cy="15.4" r="2.6" /></g></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M7.5 3.5h6.7L19 8.3V18a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18V6a2.5 2.5 0 0 1 2.5-2.5z" fill="currentColor" fill-opacity=".16" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7.2L19 8.3V18a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18V6a2.5 2.5 0 0 1 2-2.5z"/><path d="M14 3.8V8.5h4.8M9 14.5h6M9 17.5h3.5"/></g></symbol></defs></svg><i class="net-badge" aria-hidden="true"><svg width="15" height="15"><use href="#i-wifioff"/></svg></i>
 </div>
 
 <!-- bottom notifications stack here (install card, update popup, transfers) so they can never overlap each other -->
@@ -5102,9 +5109,16 @@ window.__xfer = (o) => {
     if (run !== paintRun) return; // Ignore stale results if Storage was refreshed again while estimates were pending.
     const other = Math.max(0, browserUsed - used); if (other > 0) parts.push(['other', 'App & thumbnails', other]);
     $('#vtUsed').textContent = fmt(Math.max(used, browserUsed));
-    $('#vtOf').textContent = quota ? 'of ' + fmt(quota) + ' available' : (VDB.state === 'ok' ? 'on-device database' : 'limited browser storage');
-    $('#vtStrip').innerHTML = parts.filter(p => p[2] > 0).map(p => `<i style="flex:${p[2]};background:${COL[p[0]]}"></i>`).join('') || '<i style="flex:1"></i>';
-    $('#vtLeg').innerHTML = parts.map(p => `<li><i style="background:${COL[p[0]]}"></i>${safe(p[1])}<span>${fmt(p[2])}</span></li>`).join('');
+    $('#vtOf').textContent = quota ? 'used by VOID on this phone' : (VDB.state === 'ok' ? 'on-device database' : 'limited browser storage');
+    $('#vtQ').innerHTML = quota ? 'Your phone currently allows up to about ' + fmt(quota) + '.' + window.__info('This allowance is set by Chrome from your free space, so it can grow or shrink as you add files or other apps use storage. It is not a fixed limit.') : '';
+    const tot = parts.reduce((t, p) => t + p[2], 0) || 1; let off = 0;
+    $('#vtRing').innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true"><circle class="rb" cx="18" cy="18" r="15.2"/>' + parts.filter(p => p[2] > 0).map(p => { const l = p[2] / tot * 100, s = `<circle class="rs" cx="18" cy="18" r="15.2" pathLength="100" stroke="${COL[p[0]]}" stroke-dasharray="${Math.max(.6, l - .8)} ${100 - Math.max(.6, l - .8)}" stroke-dashoffset="${-off}"/>`; off += l; return s; }).join('') + '</svg><b>' + (quota ? (Math.max(used, browserUsed) / quota * 100 < 1 ? '<1' : Math.round(Math.max(used, browserUsed) / quota * 100)) + '%' : '') + '</b>';
+    const cnt = { notes: notes.length, photos: 0, videos: 0, audio: 0, files: 0, trash: deleted.length, other: 0 }, KM = { image: 'photos', video: 'videos', audio: 'audio', file: 'files' };
+    notes.forEach(n => (n.att || []).forEach(a => { cnt[KM[a.kind] || 'files']++; }));
+    $('#vtLeg').innerHTML = parts.map(p => `<li><button type="button" class="${p[2] ? '' : 'zero'}" data-c="${p[0]}"><i style="background:${COL[p[0]]}"></i><span><b>${safe(p[1])}</b><small>${fmt(p[2])}${cnt[p[0]] ? ' · ' + cnt[p[0]] : ''}</small></span></button></li>`).join('');
+    const bigV = []; notes.forEach(n => (n.att || []).forEach(a => { if (a.kind === 'video' && (a.size || 0) > 104857600) bigV.push(a); }));
+    $('#vtSug').innerHTML = (bigV.length ? `<button type="button" data-s="videos">${ic('video')}${bigV.length} video${bigV.length > 1 ? 's' : ''} over 100 MB · Review</button>` : '') + (trashText + delAtt > 0 && deleted.length ? `<button type="button" data-s="trash">${ic('trash')}Deleted notes use ${fmt(trashText + delAtt)} · Review</button>` : '');
+    window.__stData = { notes: () => notes, deleted: () => deleted, KM };
     const pct = quota ? Math.min(100, Math.max(used, browserUsed) / quota * 100) : 0;
     $('#bkFill').style.width = Math.max(1, pct) + '%';
     $('#vtCap').textContent = quota ? `${pct < .1 ? 'Under 0.1' : pct.toFixed(1)}% of this device’s allowance used. ${notes.length} notes, ${folders.length} folders, ${deleted.length} deleted${delAtt ? ' (' + fmt(delAtt) + ' of attachments)' : ''}.` : `${notes.length} notes, ${folders.length} folders, ${deleted.length} deleted. This browser doesn’t report a limit.`;
@@ -5120,6 +5134,25 @@ window.__xfer = (o) => {
     $('#vtBig').querySelectorAll('.vt-row').forEach(r => r.onclick = () => { const n = biggest[+r.dataset.i].n; closeAllScreens(); openEditor(n, null); });
   }
   window.__stPaint = paint;
+  /* v1.7.5: tap a category to see what is in it, biggest first */
+  (() => {
+    const LAB = { notes: 'Notes', photos: 'Photos', videos: 'Videos', audio: 'Audio', files: 'Files', trash: 'Deleted', other: 'App & thumbnails' }, ICO = { notes: 'notes', photos: 'photo', videos: 'video', audio: 'audio', files: 'file', trash: 'trash' };
+    const KM = { image: 'photos', video: 'videos', audio: 'audio', file: 'files' };
+    const row = (ico, t, s, size, i, id) => `<button type="button" class="sl" data-i="${i}"><span class="sl-t">${id ? `<img alt="" data-id="${id}">` : ic(ico)}</span><span><b>${safe(t)}</b><small>${safe(s)}</small></span><em>${fmt(size)}</em></button>`;
+    function showCat(c) {
+      const items = [];
+      if (c === 'notes') notes.forEach(n => items.push({ n, size: bytes((n.title || '') + (n.body || '')), t: n.title || 'Untitled', s: 'Note text', ico: 'notes' }));
+      else if (c === 'trash') deleted.forEach(n => items.push({ n, size: bytes((n.title || '') + (n.body || '')) + (n.att || []).reduce((t, a) => t + (a.size || 0), 0), t: n.title || 'Untitled', s: (n.att || []).length ? (n.att.length + ' attachment' + (n.att.length > 1 ? 's' : '')) : 'Deleted note', ico: 'trash', del: 1 }));
+      else if (c !== 'other') notes.forEach(n => (n.att || []).forEach(a => { if ((KM[a.kind] || 'files') === c) items.push({ n, a, size: a.size || 0, t: a.name || LAB[c], s: 'In ' + (n.title || 'Untitled'), ico: ICO[c], id: a.kind === 'image' || a.kind === 'video' ? a.id : '' }); }));
+      items.sort((x, y) => y.size - x.size); const top = items.slice(0, 40);
+      const body = c === 'other' ? '<p class="cs-p">App files, the offline copy of VOID and small previews. This is cleaned up automatically when you tap Optimize.</p>' : !top.length ? '<p class="cs-p">Nothing here yet.</p>' : (c === 'trash' ? '<p class="cs-p">Restore or remove these from Recently deleted.</p>' : '') + top.map((x, i) => row(x.ico, x.t, x.s, x.size, i, x.id)).join('') + (items.length > top.length ? `<p class="cs-p">…and ${items.length - top.length} smaller items.</p>` : '');
+      window.__csheet.show({ title: LAB[c] + (items.length ? ' · ' + items.length : ''), html: body, tall: true, onOpen: bd => {
+        bd.querySelectorAll('img[data-id]').forEach(async im => { try { const r = await window.__attGet(im.dataset.id); if (r) { const u = URL.createObjectURL(r.thumb || r.blob); im.onload = () => URL.revokeObjectURL(u); im.onerror = () => { URL.revokeObjectURL(u); im.remove(); }; im.src = u; } } catch {} });
+        bd.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const x = top[+b.dataset.i]; if (x.del) return; window.__csheet.close(); closeAllScreens(); openEditor(x.n, null); };
+      }, onClose: () => { window.__csheet.body().onclick = null; } });
+    }
+    $('#vault').addEventListener('click', e => { const b = e.target.closest('[data-c],[data-s]'); if (b) showCat(b.dataset.c || b.dataset.s); });
+  })();
   $('#clearDeletedBtn').onclick = () => { if (!deleted.length) return; const c = deleted.length;
     window.__vmodal && window.__vmodal({ title: 'Clear deleted notes?', html: c + (c === 1 ? ' note' : ' notes') + ' will be removed for good. This cannot be undone.', buttons: [{ label: 'Remove for good', danger: true, fn: () => { const keep = deleted.slice(); deleted.length = 0; if (!persistDeleted()) { keep.forEach(x => deleted.push(x)); toast('Could not clear. Nothing was changed.', 'warn'); return; } try { renderDeleted(); } catch {} window.__mediaGC && window.__mediaGC(); paint(); toast('Deleted notes cleared'); } }, { label: 'Keep them' }] }); };
   $('#vtOptimize').onclick = async () => {
@@ -5354,7 +5387,7 @@ syncNav();
   window.__mediaGC = async () => {
     let removed = 0;
     if (window.__loadFailed || VDB.state === 'pending') return 0;   /* never delete files while the note list may be incomplete */
-    try { const ref = new Set([...notes, ...deleted].flatMap(n => (n.att || []).map(a => a.id))); cur.forEach(a => ref.add(a.id)); const ks = await keys(), dl = ks.filter(k => !ref.has(k)); await Promise.all(dl.map(del)); removed = dl.length; }
+    try { const ref = new Set([...notes, ...deleted].flatMap(n => (n.att || []).map(a => a.id))); cur.forEach(a => ref.add(a.id)); (window.__attPending ? window.__attPending() : []).forEach(i => ref.add(i)); const ks = await keys(), dl = ks.filter(k => !ref.has(k)); await Promise.all(dl.map(del)); removed = dl.length; }
     catch { removed = -1; toast('Could not remove some attachment files. Try again from Storage.', 'warn'); }
     window.__stPaint && window.__stPaint(); return removed;
   };
@@ -5371,6 +5404,7 @@ syncNav();
     bm.close && bm.close();
     return { blob, thumb, w, h };
   }
+  /* v1.7.2: video info no longer waits for a frame the phone may never decode. We take the size and length as soon as they are known, and a poster frame only if it arrives quickly. */
   /* v1.7.2: video info no longer waits for a frame the phone may never decode. We take the size and length as soon as they are known, and a poster frame only if it arrives quickly. */
   const vinfo = file => new Promise(res => {
     const v = document.createElement('video'), u = URL.createObjectURL(file); let done = false, meta = null, to = 0;
@@ -5417,49 +5451,130 @@ syncNav();
     const fin = o => { if (done) return; done = true; try { a.removeAttribute('src'); a.load(); } catch {} URL.revokeObjectURL(u); res(o); };
     a.onloadedmetadata = () => fin({ dur: isFinite(a.duration) ? a.duration : 0 }); a.onerror = () => fin({ dur: 0 }); setTimeout(() => fin({ dur: 0 }), 3000); a.src = u; });
   const why = e => { const n = (e && e.name) || ''; return n === 'QuotaExceededError' ? 'browser storage is full' : n === 'NotReadableError' || n === 'NotFoundError' ? 'the phone could not read it (it may have moved, or still be downloading)' : n === 'DataCloneError' || n === 'UnknownError' ? 'the browser refused to store it' : n || 'unknown error'; };
+  /* ---- v1.7.5: the import queue. It lives outside the editor, so leaving the editor never stops or loses an import. ---- */
+  const jobs = []; let closedRef = null, running = false, wl = null, sess = { n: 0, done: 0, bytes: 0, doneBytes: 0, ok: 0, bad: 0, t: 0 };
+  const noteIdNow = () => { try { return editingId || null; } catch { return null; } };
+  const edOpen = () => $('#editorScreen').classList.contains('open');
+  const KINDS = [['image', 'Photos', 'photo'], ['video', 'Videos', 'video'], ['audio', 'Audio', 'audio'], ['file', 'Files', 'file']];
   async function addFiles(list, pick) {
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch {}
+    let n = 0;
     for (const f of list) {
       if (!f || !f.size) { toast('Couldn’t read “' + ((f && f.name) || 'that file') + '”. Try selecting it again from your device.', 'warn'); continue; }
-      const d = await detect(f, pick), kind = d.kind, name = f.name || (kind === 'file' ? 'File' : kind[0].toUpperCase() + kind.slice(1)) + ' ' + new Date().toISOString().slice(0, 10);
-      try {
-        const e = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
-        if (e && e.quota && f.size > (e.quota - (e.usage || 0)) * .9) { toast('“' + name + '” is too large. About ' + fmt(Math.max(0, e.quota - (e.usage || 0))) + ' is free in this browser.', 'warn'); continue; }
-      } catch {}
-      busy++; render();
-      try {
-        const fb = kind === 'file' ? f : fixBlob(f, kind, d.mime); let r;
-        if (kind === 'image') { try { r = await addImage(fb, q); } catch { r = { blob: fb, thumb: null, w: 0, h: 0 }; toast('Saved “' + name + '”. This browser can’t preview that format, but the original is kept.', 'warn'); } }
-        else if (kind === 'video') r = { blob: fb, thumb: null, w: 0, h: 0, dur: 0 };   /* the untouched video is saved first; its poster is built afterwards and can never block the upload */
-        else if (kind === 'audio') { r = await ainfo(fb); r.blob = fb; }
-        else r = { blob: fb, thumb: null };
-        const id = uid(), rec = { id, blob: r.blob, thumb: r.thumb || null, type: r.blob.type || f.type || d.mime || '', name };
-        try { await put(rec); } catch (e1) { if (e1 && e1.name === 'QuotaExceededError') throw e1; await new Promise(z => setTimeout(z, 400)); await put(rec); }   /* one calm retry before giving up */
-        const item = { id, kind, name, size: r.blob.size, orig: f.size, type: rec.type, w: r.w || 0, h: r.h || 0, dur: r.dur || 0, mode: kind === 'image' ? q : 'original' };
-        cur.push(item);
+      if (!jobs.some(j => j.state === 'queued' || j.state === 'run')) sess = { n: 0, done: 0, bytes: 0, doneBytes: 0, ok: 0, bad: 0, t: Date.now() };
+      jobs.push({ id: uid(), f, pick, ref: cur, noteId: noteIdNow(), name: f.name || 'File', size: f.size, state: 'queued', kind: pick === 'image' || pick === 'video' || pick === 'audio' ? pick : 'file' });
+      sess.n++; sess.bytes += f.size; n++;
+    }
+    if (!n) return;
+    try { if (navigator.wakeLock && !wl) navigator.wakeLock.request('screen').then(l => { wl = l; l.addEventListener('release', () => { wl = null; }); }).catch(() => {}); } catch {}
+    render(); tray(); pump();
+  }
+  async function pump() {
+    if (running) return; running = true;
+    try { for (let j; (j = jobs.find(x => x.state === 'queued'));) { j.state = 'run'; tray(); await doOne(j); } }
+    finally { running = false; finish(); }
+  }
+  async function doOne(job) {
+    const f = job.f, d = await detect(f, job.pick), kind = d.kind, name = f.name || (kind === 'file' ? 'File' : kind[0].toUpperCase() + kind.slice(1)) + ' ' + new Date().toISOString().slice(0, 10);
+    job.kind = kind; job.name = name; tray();
+    try {
+      const e = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
+      if (e && e.quota && f.size > (e.quota - (e.usage || 0)) * .9) { toast('“' + name + '” is too large. About ' + fmt(Math.max(0, e.quota - (e.usage || 0))) + ' is free in this browser.', 'warn'); job.state = 'err'; job.err = 'not enough space'; sess.bad++; sess.done++; sess.doneBytes += f.size; return; }
+    } catch {}
+    try {
+      const fb = kind === 'file' ? f : fixBlob(f, kind, d.mime); let r;
+      if (kind === 'image') { try { r = await addImage(fb, q); } catch { r = { blob: fb, thumb: null, w: 0, h: 0 }; toast('Saved “' + name + '”. This browser can’t preview that format, but the original is kept.', 'warn'); } }
+      else if (kind === 'video') r = { blob: fb, thumb: null, w: 0, h: 0, dur: 0 };   /* the untouched video is saved first; its poster is built afterwards and can never block the upload */
+      else if (kind === 'audio') { r = await ainfo(fb); r.blob = fb; }
+      else r = { blob: fb, thumb: null };
+      const id = job.id, rec = { id, blob: r.blob, thumb: r.thumb || null, type: r.blob.type || f.type || d.mime || '', name };
+      try { await put(rec); } catch (e1) { if (e1 && e1.name === 'QuotaExceededError') throw e1; await new Promise(z => setTimeout(z, 400)); await put(rec); }   /* one calm retry before giving up */
+      const item = { id, kind, name, size: r.blob.size, orig: f.size, type: rec.type, w: r.w || 0, h: r.h || 0, dur: r.dur || 0, mode: kind === 'image' ? q : 'original' };
+      if (!(await land(job, item))) { await del(id).catch(() => {}); job.state = 'err'; job.err = 'its note was closed'; sess.bad++; }
+      else {
+        job.state = 'done'; sess.ok++;
         if (kind === 'video') vinfo(fb).then(async meta => {
-          if (!cur.some(a => a.id === id)) return;
           if (meta.err) { toast('Saved “' + name + '”. This phone may not play that video format, but the original is kept and can be shared.', 'warn'); return; }
           const saved = await get(id); if (!saved) return; saved.thumb = meta.thumb || null; await put(saved);
-          Object.assign(item, { w: meta.w || 0, h: meta.h || 0, dur: meta.dur || 0 }); render();
+          const hit = x => x && x.id === id && Object.assign(x, { w: meta.w || 0, h: meta.h || 0, dur: meta.dur || 0 });
+          hit(cur.find(x => x.id === id)); notes.forEach(n => (n.att || []).forEach(hit)); try { persistNotes(); } catch {} render();
         }).catch(() => {});
-        $('#noteBody').dispatchEvent(new Event('input', { bubbles: true }));
-      } catch (err) { toast('Couldn’t add “' + name + '”: ' + why(err) + '.', 'warn'); }
-      busy--; render();
-    }
+      }
+    } catch (err) { job.state = 'err'; job.err = why(err); sess.bad++; toast('Couldn’t add “' + name + '”: ' + why(err) + '.', 'warn'); }
+    finally { sess.done++; sess.doneBytes += f.size; if (job.state === 'run') job.state = 'err'; }
   }
+  /* put a finished file onto the right note, even when the editor has been closed or another note is open */
+  window.__attClosed = r => { closedRef = r; };
+  const freshNow = () => { try { return typeof freshId !== 'undefined' ? freshId : null; } catch { return null; } };
+  async function land(job, item) {
+    const live = edOpen() && ((job.noteId && noteIdNow() === job.noteId) || job.ref === cur);
+    if (live) { cur.push(item); render(); $('#noteBody').dispatchEvent(new Event('input', { bubbles: true })); return true; }
+    const pick = () => job.noteId || job.late || (job.ref === closedRef ? (noteIdNow() || freshNow()) : null);
+    let id = pick(); for (let i = 0; i < 40 && !id && !edOpen(); i++) { await new Promise(z => setTimeout(z, 150)); id = pick(); }
+    if (edOpen() && job.ref !== cur && noteIdNow() === id && id) { cur.push(item); render(); $('#noteBody').dispatchEvent(new Event('input', { bubbles: true })); return true; }
+    const n = id && notes.find(x => x.id === id);
+    if (!n) return false;
+    n.att = (n.att || []).concat([item]); n.updated = Date.now();
+    try { if (!persistNotes()) return false; } catch { return false; }
+    try { if (!edOpen()) { renderNotes(); paintHome(); } } catch {}
+    try { window.__stPaint && window.__stPaint(); } catch {}
+    return true;
+  }
+  function finish() {
+    if (wl) { try { wl.release(); } catch {} wl = null; }
+    const { ok, bad } = sess; render();
+    const msg = ok ? (ok === 1 ? '1 file added' : ok + ' files added') + (bad ? ', ' + bad + ' failed' : '') : '';
+    if (msg) { toast(msg); try { if (document.hidden && 'Notification' in window && Notification.permission === 'granted' && navigator.serviceWorker) navigator.serviceWorker.ready.then(r => r.showNotification('VOID', { body: msg + ' to your notes', tag: 'void-import', icon: 'icon-192.png', silent: false })); } catch {} }
+    tray(true);
+    setTimeout(() => { for (let i = jobs.length - 1; i >= 0; i--) if (jobs[i].state === 'done' || jobs[i].state === 'err') jobs.splice(i, 1); if (!jobs.length) tray(); }, 6000);
+    window.__stPaint && window.__stPaint();
+  }
+  window.__attPending = () => jobs.filter(j => j.state === 'queued' || j.state === 'run').map(j => j.id);
+  /* the tray: always one line, never in the way */
+  const trayEl = document.createElement('div'); trayEl.className = 'imp'; trayEl.hidden = true;
+  trayEl.innerHTML = '<button type="button" class="imp-main" aria-label="Import progress"><svg class="imp-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><circle class="imp-arc" cx="18" cy="18" r="14" pathLength="100"/></svg><span class="imp-t"><b></b><small></small></span><svg class="ic imp-ch" aria-hidden="true"><use href="#i-chev"/></svg></button>';
+  document.body.appendChild(trayEl);
+  const fmtT = x => x < 1048576 ? (x / 1024).toFixed(0) + ' KB' : x < 1073741824 ? (x / 1048576).toFixed(0) + ' MB' : (x / 1073741824).toFixed(2) + ' GB';
+  function tray(done) {
+    const act = jobs.filter(j => j.state === 'queued' || j.state === 'run').length;
+    if (!jobs.length) { trayEl.classList.remove('on'); setTimeout(() => { if (!trayEl.classList.contains('on')) trayEl.hidden = true; }, 350); return; }
+    trayEl.hidden = false; requestAnimationFrame(() => trayEl.classList.add('on'));
+    const pct = sess.bytes ? Math.min(100, Math.round(sess.doneBytes / sess.bytes * 100)) : 0, cu = jobs.find(j => j.state === 'run');
+    trayEl.classList.toggle('done', !act); trayEl.classList.toggle('bad', !act && sess.bad > 0);
+    trayEl.querySelector('.imp-arc').style.strokeDasharray = (act ? Math.max(pct, 4) : 100) + ' 100';
+    trayEl.querySelector('b').textContent = act ? 'Importing ' + Math.min(sess.n, sess.done + 1) + ' of ' + sess.n : (sess.bad ? sess.ok + ' added, ' + sess.bad + ' failed' : (sess.ok === 1 ? '1 file added' : sess.ok + ' files added'));
+    trayEl.querySelector('small').textContent = act ? (cu ? cu.name + ' · ' : '') + fmtT(sess.doneBytes) + ' of ' + fmtT(sess.bytes) : 'Tap to see details';
+    if (window.__csheet && window.__csheet.isOpen() && window.__csheet.body().dataset.imp) impList();
+  }
+  function impList() {
+    const ic2 = j => j.state === 'done' ? '<i class="ok">✓</i>' : j.state === 'err' ? '<i class="no">!</i>' : j.state === 'run' ? '<i class="att-spin"></i>' : '<i class="wt"></i>';
+    const html = '<ul class="imp-l">' + jobs.map((j, i) => `<li>${ic2(j)}<span><b>${safe(j.name)}</b><small>${fmt(j.size)}${j.err ? ' · ' + safe(j.err) : j.state === 'queued' ? ' · waiting' : ''}</small></span>${j.state === 'queued' ? `<button type="button" data-cx="${j.id}" aria-label="Skip this file">${ic('x')}</button>` : ''}</li>`).join('') + '</ul>';
+    const bd = window.__csheet.body(); if (bd.dataset.imp) bd.querySelector('.imp-l') ? bd.querySelector('.imp-l').outerHTML = html : bd.innerHTML = html;
+  }
+  trayEl.querySelector('.imp-main').addEventListener('click', () => {
+    window.__csheet.show({ title: 'Importing', html: '', tall: false, onOpen: bd => { bd.dataset.imp = '1'; bd.innerHTML = '<ul class="imp-l"></ul>'; impList(); bd.onclick = e => { const x = e.target.closest('[data-cx]'); if (!x) return; const j = jobs.find(k => k.id === x.dataset.cx); if (j && j.state === 'queued') { jobs.splice(jobs.indexOf(j), 1); sess.n--; sess.bytes -= j.size; tray(); impList(); } }; }, onClose: () => { const bd = window.__csheet.body(); delete bd.dataset.imp; bd.onclick = null; } });
+  });
+  /* ---- attachments in the note: one quiet row of counters; the files open in a grid ---- */
   const area = document.createElement('div'); area.id = 'attArea'; area.className = 'att-area'; area.hidden = true; $('#noteBody').before(area);
   const durT = d => d ? Math.floor(d / 60) + ':' + String(Math.floor(d % 60)).padStart(2, '0') : '';
   const urlOf = b => { const u = URL.createObjectURL(b); urls.push(u); return u; };
+  const kindOf = a => (a.kind === 'image' || a.kind === 'video' || a.kind === 'audio') ? a.kind : 'file';
   function render() {
-    area.hidden = !cur.length && !busy;
-    area.innerHTML = cur.map((a, i) => `<div class="att-tile" data-i="${i}">${a.kind === 'audio' ? `<span class="att-ph"><b>♪</b><small>${safe(a.name || 'Audio')}</small></span>` : a.kind === 'file' ? `<span class="att-ph"><b>▤</b><small>${safe(a.name || 'File')}</small></span>` : `<img alt="" data-id="${a.id}">`}${a.kind === 'file' ? `<span class="att-k">${safe(extOf(a.name).slice(0, 4).toUpperCase() || 'FILE')}</span>` : a.kind !== 'image' ? `<span class="att-k">${a.kind === 'audio' ? '♪' : '▶'} ${durT(a.dur)}</span>` : ''}<button type="button" class="att-x" data-x="${i}" aria-label="Remove attachment">${ic('x')}</button></div>`).join('') + (busy ? '<div class="att-tile busy"><i class="att-spin"></i></div>' : '');
-    area.querySelectorAll('img').forEach(async im => { try { const r = await get(im.dataset.id), a = cur.find(x => x.id === im.dataset.id); if (r) { if (r.thumb || !a || a.kind === 'image') { im.onerror = () => { const ph = document.createElement('span'); ph.className = 'att-ph'; ph.innerHTML = '<b>▣</b><small>' + safe((a && a.name) || 'Photo') + '</small>'; im.replaceWith(ph); }; im.src = urlOf(r.thumb || r.blob); } else { const ph = document.createElement('span'); ph.className = 'att-ph'; ph.innerHTML = '<b>▶</b>'; im.replaceWith(ph); } } } catch {} });
+    const pend = jobs.filter(j => j.ref === cur && (j.state === 'queued' || j.state === 'run')).length;
+    area.hidden = !cur.length && !pend;
+    const c = { image: 0, video: 0, audio: 0, file: 0 }; cur.forEach(a => c[kindOf(a)]++);
+    area.innerHTML = KINDS.filter(k => c[k[0]]).map(k => `<button type="button" class="att-chip" data-k="${k[0]}" aria-label="${c[k[0]]} ${k[1]}">${ic(k[2])}<b>${c[k[0]]}</b><span>${k[1]}</span></button>`).join('') + (pend ? `<span class="att-chip busy"><i class="att-spin"></i><b>${pend}</b><span>importing</span></span>` : '');
+    const gs = window.__csheet && window.__csheet.isOpen() && window.__csheet.body().dataset.grid; if (gs) grid(gs, true);
   }
-  area.addEventListener('click', e => {
-    const x = e.target.closest('[data-x]'); if (x) { cur.splice(+x.dataset.x, 1); render(); $('#noteBody').dispatchEvent(new Event('input', { bubbles: true })); return; }
-    const t = e.target.closest('[data-i]'); if (t) view(cur[+t.dataset.i]);
-  });
+  function grid(k, keep) {
+    const items = cur.map((a, i) => [a, i]).filter(x => kindOf(x[0]) === k), lab = KINDS.find(z => z[0] === k)[1];
+    if (!items.length) { window.__csheet.close(); return; }
+    const html = '<div class="ag">' + items.map(([a, i]) => `<div class="ag-t" data-i="${i}">${a.kind === 'image' || a.kind === 'video' ? `<img alt="" data-id="${a.id}">` : `<span class="ag-ph">${ic(k === 'audio' ? 'audio' : 'file')}<small>${safe(a.name || lab)}</small></span>`}${a.kind === 'video' ? `<span class="ag-k">${durT(a.dur) || '▶'}</span>` : a.kind === 'audio' ? `<span class="ag-k">${durT(a.dur)}</span>` : a.kind === 'file' ? `<span class="ag-k">${safe(extOf(a.name).slice(0, 4).toUpperCase() || 'FILE')}</span>` : ''}<button type="button" class="ag-x" data-x="${i}" aria-label="Remove">${ic('x')}</button></div>`).join('') + '</div>';
+    const open = bd => { bd.dataset.grid = k; bd.innerHTML = html; bd.querySelectorAll('img').forEach(async im => { try { const r = await get(im.dataset.id); if (r) { im.onerror = () => im.remove(); im.src = urlOf(r.thumb || r.blob); } } catch {} }); };
+    if (keep) open(window.__csheet.body());
+    else window.__csheet.show({ title: lab + ' · ' + items.length, html: '', tall: true, onOpen: bd => { open(bd); bd.onclick = e => { const x = e.target.closest('[data-x]'); if (x) { cur.splice(+x.dataset.x, 1); render(); $('#noteBody').dispatchEvent(new Event('input', { bubbles: true })); return; } const t = e.target.closest('[data-i]'); if (t) view(cur[+t.dataset.i]); }; }, onClose: () => { const bd = window.__csheet.body(); delete bd.dataset.grid; bd.onclick = null; } });
+  }
+  area.addEventListener('click', e => { const c = e.target.closest('[data-k]'); if (c) grid(c.dataset.k); });
   function saveBlob(blob, name) { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name || 'file'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000); toast('Download started'); }
   async function view(a) {
     const r = await get(a.id).catch(() => null); if (!r) { toast('This attachment file is missing', 'warn'); return; }
@@ -5478,7 +5593,11 @@ syncNav();
   }
   /* one path for photos, videos, audio and files: the native Android share sheet, straight from the tap */
   function share(a, blob) {
-    const f = new File([blob], a.name || (a.kind === 'video' ? 'video.mp4' : a.kind === 'audio' ? 'audio.m4a' : a.kind === 'file' ? 'file' : 'photo.jpg'), { type: blob.type || a.type || '' });
+    let nm = a.name || (a.kind === 'video' ? 'video.mp4' : a.kind === 'audio' ? 'audio.m4a' : a.kind === 'file' ? 'file' : 'photo.jpg');
+    const ex = (nm.match(/\.([A-Za-z0-9]{1,5})$/) || [])[1];
+    let ty = blob.type || a.type || (ex && MIME[ex.toLowerCase()]) || '';
+    if (!ex && ty) { const e = Object.keys(MIME).find(k => MIME[k] === ty); if (e) nm += '.' + e; }
+    const f = new File([blob], nm, { type: ty || 'application/octet-stream' });
     window.VoidShare.files([f], { title: a.name, note: (a.kind !== 'image' ? 'The original file (' + fmt(blob.size) + ') is sent untouched.' : 'Sent at the quality you saved it in (' + fmt(blob.size) + ').') + ' The app you share to may compress it.' });
   }
   const mk = acc => { const i = document.createElement('input'); i.type = 'file'; i.accept = acc; i.multiple = true; i.hidden = true; document.body.appendChild(i); return i; };
@@ -5488,15 +5607,21 @@ syncNav();
   au.onchange = () => { const l = [...au.files]; au.value = ''; addFiles(l, 'audio'); };
   fi.onchange = () => { const l = [...fi.files]; fi.value = ''; addFiles(l, 'file'); };   /* any file at all: sorted by what it really is */
   function menu() {
-    window.__vmodal({ title: 'Add to note', html: '<div class="att-q" id="attQ"><button type="button" data-q="original">Original</button><button type="button" data-q="hd">HD</button><button type="button" data-q="standard">Standard</button></div><small>Photos — Original keeps the full file. HD limits very large photos to 2560 px at high quality. Standard (1280 px) saves the most space. Videos, audio and other files are always kept as the original. Can’t find something? Choose Files to pick anything on your phone. Everything stays on this device.</small>', buttons: [{ label: 'Photos', primary: true, fn: () => { pi.click(); } }, { label: 'Videos', fn: () => { vi.click(); } }, { label: 'Audio', fn: () => { au.click(); } }, { label: 'Files', fn: () => { fi.click(); } }, { label: 'Cancel' }],
-      onOpen: () => { const b = [...document.querySelectorAll('#attQ button')], paint = () => b.forEach(x => x.classList.toggle('on', x.dataset.q === q)); paint(); b.forEach(x => x.onclick = () => { q = x.dataset.q; try { localStorage.setItem(QK, q); } catch {} paint(); }); } });
+    try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {}); } catch {}
+    const T = [['image', 'Photos', 'photo', pi], ['video', 'Videos', 'video', vi], ['audio', 'Audio', 'audio', au], ['file', 'Files', 'file', fi]];
+    window.__csheet.show({ title: 'Add to note', html: '<div class="am">' + T.map(t => `<button type="button" class="am-t" data-p="${t[0]}">${ic(t[2])}<span>${t[1]}</span></button>`).join('') + '</div><div class="am-q" id="attQ"><span>Photo quality ' + window.__info('Original keeps the full file. HD limits very large photos to 2560 px. Standard (1280 px) saves the most space. Videos, audio and files are always kept as the original. Everything stays on this device.') + '</span><div class="att-q"><button type="button" data-q="original">Original</button><button type="button" data-q="hd">HD</button><button type="button" data-q="standard">Standard</button></div></div>',
+      onOpen: (bd, close) => {
+        const b = [...bd.querySelectorAll('#attQ button[data-q]')], paint = () => b.forEach(x => x.classList.toggle('on', x.dataset.q === q)); paint();
+        b.forEach(x => x.onclick = () => { q = x.dataset.q; try { localStorage.setItem(QK, q); } catch {} paint(); });
+        bd.querySelectorAll('.am-t').forEach(x => x.onclick = () => { const t = T.find(z => z[0] === x.dataset.p); t[3].click(); close(); });
+      } });
   }
-  window.__att = { list: () => cur.map(a => ({ ...a })), attach: menu };
+  window.__att = { list: () => cur.map(a => ({ ...a })), attach: menu }; window.__attGet = get;
   const ed = $('#editorScreen'); let was = false;
   new MutationObserver(() => {
     const on = ed.classList.contains('open');
     if (on && !was) { cur = (editingNote && editingNote.att ? editingNote.att : []).map(a => ({ ...a })); render(); }
-    if (!on && was) { urls.forEach(u => URL.revokeObjectURL(u)); urls = []; setTimeout(() => { if (!ed.classList.contains('open')) { cur = []; area.innerHTML = ''; area.hidden = true; window.__mediaGC(); } }, 1500); }
+    if (!on && was) { window.__attClosed && window.__attClosed(cur); setTimeout(() => { const id = noteIdNow() || (typeof freshId !== 'undefined' ? freshId : null); jobs.forEach(j => { if (j.ref === cur && !j.noteId && (j.state === 'queued' || j.state === 'run')) j.late = id; }); }, 1000); urls.forEach(u => URL.revokeObjectURL(u)); urls = []; setTimeout(() => { if (!ed.classList.contains('open')) { cur = []; area.innerHTML = ''; area.hidden = true; window.__mediaGC(); } }, 1500); }
     was = on;
   }).observe(ed, { attributes: true, attributeFilter: ['class'] });
   setTimeout(() => (window.requestIdleCallback || (f => f()))(() => { if (!ed.classList.contains('open')) window.__mediaGC(); }), 4000);
@@ -5544,23 +5669,31 @@ syncNav();
   const bytes = b => b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : b < 1073741824 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1073741824).toFixed(2) + ' GB';
   const S = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const skip = fwd => S(`<path d="${fwd ? 'M12 4.6a7.9 7.9 0 1 1-7.9 7.9M12 1.6l3.4 3-3.4 3' : 'M12 4.6a7.9 7.9 0 1 0 7.9 7.9M12 1.6l-3.4 3 3.4 3'}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="16.1" text-anchor="middle" font-size="7.4" font-weight="700" fill="currentColor" font-family="-apple-system,Helvetica,Arial,sans-serif">10</text>`);
+  const st = (d, w = 2) => `fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
   const I = {
-    play: S('<path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="currentColor"/>'),
-    pause: S('<rect x="6.3" y="4.5" width="4.2" height="15" rx="1.5" fill="currentColor"/><rect x="13.5" y="4.5" width="4.2" height="15" rx="1.5" fill="currentColor"/>'),
-    replay: S('<path d="M4.6 12a7.4 7.4 0 1 0 2.3-5.4M4.4 3.8v4.3h4.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
-    vol: S('<path d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5z" fill="currentColor"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M17.9 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
-    mute: S('<path d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5z" fill="currentColor"/><path d="m15.6 9.4 5 5.2M20.6 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
-    pip: S('<rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11.5" y="11.5" width="7" height="5" rx="1.3" fill="currentColor"/>'),
-    fs: S('<path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
-    close: S('<path d="m6.5 6.5 11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'),
-    share: S('<path d="M12 15.4V4.4M7.4 8.6 12 4l4.6 4.6M5 12.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
-    repeat: S('<path d="M4 11.5V10a3.5 3.5 0 0 1 3.5-3.5H18M15 3.5l3 3-3 3M20 12.5V14a3.5 3.5 0 0 1-3.5 3.5H6M9 20.5l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'),
-    info: S('<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="currentColor"/>'),
-    min: S('<path d="M6.5 9.5 12 15l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'),
-    note: S('<path d="M9 17.4V6.6l9-2v10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="17.6" r="2.6" fill="currentColor"/><circle cx="15.8" cy="15.4" r="2.6" fill="currentColor"/>')
+    play: S('<path d="M8.2 5.6v12.8a1.3 1.3 0 0 0 2 1.1l9.4-6.4a1.3 1.3 0 0 0 0-2.2L10.2 4.5a1.3 1.3 0 0 0-2 1.1z" fill="currentColor"/>'),
+    pause: S('<rect x="6.2" y="4.6" width="4.1" height="14.8" rx="1.8" fill="currentColor"/><rect x="13.7" y="4.6" width="4.1" height="14.8" rx="1.8" fill="currentColor"/>'),
+    replay: S(`<path d="M4.6 12a7.4 7.4 0 1 0 2.3-5.4M4.4 3.8v4.3h4.3" ${st('', 2)}/>`),
+    vol: S(`<path d="M4.2 9.7v4.6h3.4l4.3 3.5V6.2L7.6 9.7z" fill="currentColor" fill-opacity=".9"/><path d="M15.6 9.2a4.1 4.1 0 0 1 0 5.6M18.2 6.8a7.5 7.5 0 0 1 0 10.4" ${st('', 1.9)}/>`),
+    mute: S(`<path d="M4.2 9.7v4.6h3.4l4.3 3.5V6.2L7.6 9.7z" fill="currentColor" fill-opacity=".9"/><path d="m15.8 9.6 4.4 4.8M20.2 9.6l-4.4 4.8" ${st('', 1.9)}/>`),
+    pip: S(`<rect x="3.2" y="5" width="17.6" height="14" rx="3.4" ${st('', 1.9)}/><rect x="11.6" y="11.4" width="6.6" height="4.6" rx="1.4" fill="currentColor"/>`),
+    fs: S(`<path d="M4.5 9V6.4a1.9 1.9 0 0 1 1.9-1.9H9M15 4.5h2.6a1.9 1.9 0 0 1 1.9 1.9V9M19.5 15v2.6a1.9 1.9 0 0 1-1.9 1.9H15M9 19.5H6.4a1.9 1.9 0 0 1-1.9-1.9V15" ${st('', 1.9)}/>`),
+    close: S(`<path d="m6.8 6.8 10.4 10.4M17.2 6.8 6.8 17.2" ${st('', 2.1)}/>`),
+    share: S(`<path d="M12 15V4.6M8 8.4 12 4.4l4 4M5.2 12.6v4.8a2.4 2.4 0 0 0 2.4 2.4h8.8a2.4 2.4 0 0 0 2.4-2.4v-4.8" ${st('', 1.9)}/>`),
+    repeat: S(`<path d="M4.2 11.2V10a3.5 3.5 0 0 1 3.5-3.5h10.1M15.2 3.6l2.9 2.9-2.9 2.9M19.8 12.8V14a3.5 3.5 0 0 1-3.5 3.5H6.2M8.8 20.4l-2.9-2.9 2.9-2.9" ${st('', 1.9)}/>`),
+    info: S(`<circle cx="12" cy="12" r="8.6" ${st('', 1.9)}/><path d="M12 11v5.2" ${st('', 2)}/><circle cx="12" cy="7.9" r="1.2" fill="currentColor"/>`),
+    min: S(`<path d="M6.6 9.6 12 15l5.4-5.4" ${st('', 2.3)}/>`),
+    bub: S(`<circle cx="12" cy="12" r="8" ${st('', 1.9)}/><circle cx="12" cy="12" r="2.8" fill="currentColor"/>`),
+    trash: S(`<path d="M5 7h14M9.6 7V5.4a1 1 0 0 1 1-1h2.8a1 1 0 0 1 1 1V7M7 7l.8 11a2 2 0 0 0 2 1.8h4.4a2 2 0 0 0 2-1.8L17 7M10.2 11v5M13.8 11v5" ${st('', 1.8)}/>`),
+    note: S(`<path d="M9.2 17.2V6.8l8.6-1.9v10.4" ${st('', 1.9)}/><circle cx="6.9" cy="17.4" r="2.5" fill="currentColor"/><circle cx="15.5" cy="15.3" r="2.5" fill="currentColor"/>`)
   };
   const RM = matchMedia('(prefers-reduced-motion: reduce)'), EASE = 'cubic-bezier(.2,.9,.25,1)', cl = (n, a, b) => Math.max(a, Math.min(b, n));
-  let cur = null, corner = 'bl';
+  let cur = null;
+  const MPK = 'void.mini.v2', MP = { fx: null, fy: null, bub: false };
+  try { Object.assign(MP, JSON.parse(localStorage.getItem(MPK) || '{}')); } catch {}
+  const saveMP = () => { try { localStorage.setItem(MPK, JSON.stringify({ fx: MP.fx, fy: MP.fy, bub: MP.bub })); } catch {} };
+  const snapOn = () => { try { return localStorage.getItem('void.mini.snap') === 'edge'; } catch { return false; } };
+  const trash = document.createElement('div'); trash.className = 'mp-trash'; trash.setAttribute('aria-hidden', 'true'); trash.innerHTML = I.trash; document.body.appendChild(trash);
   const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px) 0';
   const safeArea = () => { if (!probe.isConnected) document.body.appendChild(probe); const cs = getComputedStyle(probe); return { t: parseFloat(cs.paddingTop) || 0, b: parseFloat(cs.paddingBottom) || 0 }; };
   const shown = el => { if (!el) return false; const cs = getComputedStyle(el), r = el.getBoundingClientRect(); return cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > .5 && r.width > 0 && r.height > 0; };
@@ -5625,12 +5758,14 @@ syncNav();
         ${isAud ? `<div class="mp-art"><canvas class="mp-bars"></canvas></div>` : ''}
         <div class="mp-info"><b class="mp-t"></b><small class="mp-s">0:00</small></div>
         <button type="button" class="mp-btn mp-play" data-a="play" aria-label="Play">${I.play}</button>
+        <button type="button" class="mp-btn mp-bubbtn" data-a="bub" aria-label="Shrink to a bubble">${I.bub}</button>
         <button type="button" class="mp-btn mp-x" data-a="close" aria-label="Close player">${I.close}</button>
+        <svg class="mp-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.4" pathLength="100"/></svg>
         <i class="mp-prog"><b></b></i>
       </div>`;
     const q = s => root.querySelector(s);
     const v = q('video'), hit = q('.vp-hit'), load = q('.vp-load'), err = q('.vp-err'), playB = q('.vp-mid [data-a=play]'), miniPlay = q('.mp-play'), rng = q('.vp-range'), seek = q('.vp-seek'), vol = q('.vp-vol'), muteB = q('[data-a=mute]'), rateB = q('.vp-rate'), bub = q('.vp-bub');
-    const vmArt = q('.mp-art'), apArt = q('.ap-art'), miniProg = q('.mp-prog b'), miniSub = q('.mp-s');
+    const vmArt = q('.mp-art'), apArt = q('.ap-art'), miniProg = q('.mp-prog b'), miniSub = q('.mp-s'), miniRing = q('.mp-ring circle');
     q('.vp-title').textContent = isAud ? 'Now playing' : title; q('.mp-t').textContent = title;
     if (isAud) q('.ap-title').textContent = title;
     const url = URL.createObjectURL(blob);
@@ -5649,7 +5784,7 @@ syncNav();
       const d = v.duration, p = isFinite(d) && d > 0 ? v.currentTime / d : 0;
       q('.vp-prog').style.width = p * 100 + '%'; q('.vp-knob').style.left = p * 100 + '%'; if (!dragging) rng.value = Math.round(p * 1000);
       q('.vp-cur').textContent = tm(v.currentTime); q('.vp-rem').textContent = '-' + tm((v.duration || 0) - v.currentTime);
-      miniProg.style.width = p * 100 + '%'; miniSub.textContent = tm(v.currentTime) + (isFinite(d) && d ? ' / ' + tm(d) : '');
+      miniProg.style.width = p * 100 + '%'; miniRing.style.strokeDasharray = (p * 100).toFixed(1) + ' 100'; miniSub.textContent = tm(v.currentTime) + (isFinite(d) && d ? ' / ' + tm(d) : '');
     };
     const paintBuf = () => { const d = v.duration; if (!isFinite(d) || !d || !v.buffered.length) return; q('.vp-buf').style.width = v.buffered.end(v.buffered.length - 1) / d * 100 + '%'; };
     const paintPlay = () => {
@@ -5682,21 +5817,31 @@ syncNav();
       err.hidden = false; root.classList.add('show', 'failed'); clearTimeout(hideT);
     }
 
-    /* ---------- morph: the same element grows and shrinks between full screen and a floating mini player ---------- */
+    /* ---------- mini player: placement, morph, drag, bubble ---------- */
     const setBox = b => { root.style.left = b.left + 'px'; root.style.top = b.top + 'px'; root.style.width = b.width + 'px'; root.style.height = b.height + 'px'; };
     const clearBox = () => { root.style.left = root.style.top = root.style.width = root.style.height = ''; };
-    const miniBox = () => {
-      const W = innerWidth, H = innerHeight, sa = safeArea(), nav = document.querySelector('.bottom-nav');
-      const bottom = (nav && shown(nav) ? nav.getBoundingClientRect().top : H - sa.b - 16) - 12;
-      if (isAud) {
-        const fab = document.querySelector('.fab-plus'), room = fab && shown(fab) ? 84 : 0, w = Math.min(380, W - 24 - room), h = 66;
-        return { left: room ? 12 : (W - w) / 2, top: bottom - h, width: w, height: h };
-      }
+    const sizeOf = () => {
+      if (MP.bub) return { w: 68, h: 68 };
+      if (isAud) return { w: Math.min(310, innerWidth - 24), h: 66 };
       const ar = v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : 16 / 9;
       let w = 188, h = w / ar; if (h > 232) { h = 232; w = h * ar; } if (w < 112) { w = 112; h = w / ar; }
-      return { left: /l/.test(corner) ? 12 : W - 12 - w, top: /t/.test(corner) ? sa.t + 70 : bottom - h, width: w, height: h };
+      return { w, h };
     };
+    const bounds = (w, h) => { const sa = safeArea(); return { l: 8, r: Math.max(8, innerWidth - 8 - w), t: sa.t + 8, b: Math.max(sa.t + 8, innerHeight - sa.b - 8 - h) }; };
+    const home = h => {   /* where it sits until you move it: just above the bottom bar, or above the editor toolbar */
+      const sa = safeArea(), nav = document.querySelector('.bottom-nav'), fb = document.querySelector('#editorScreen.open .format-bar');
+      const base = fb && shown(fb) ? fb.getBoundingClientRect().top : nav && shown(nav) ? nav.getBoundingClientRect().top : innerHeight - sa.b - 16;
+      return base - 12 - h;
+    };
+    const miniBox = () => {
+      const { w, h } = sizeOf(), B = bounds(w, h);
+      if (MP.fx == null) { const fab = document.querySelector('.fab-plus'), room = fab && shown(fab) && isAud && !MP.bub ? 84 : 0; return { left: room || MP.bub ? 12 : isAud ? (innerWidth - w) / 2 : 12, top: cl(home(h), B.t, B.b), width: Math.min(w, innerWidth - 24 - room), height: h }; }
+      return { left: B.l + cl(MP.fx, 0, 1) * (B.r - B.l), top: B.t + cl(MP.fy, 0, 1) * (B.b - B.t), width: w, height: h };
+    };
+    const remember = b => { const B = bounds(b.width, b.height); MP.fx = B.r > B.l ? cl((b.left - B.l) / (B.r - B.l), 0, 1) : 0; MP.fy = B.b > B.t ? cl((b.top - B.t) / (B.b - B.t), 0, 1) : 0; saveMP(); };
     const rect = r => ({ left: r.left, top: r.top, width: r.width, height: r.height });
+    const stopAnims = () => { try { root.getAnimations().forEach(x => x.cancel()); } catch {} };
+    const radius = () => MP.bub ? '50%' : '22px';
     const go = (r0, r1, br0, br1, ms) => {
       if (RM.matches || !root.animate) return null;
       const f = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
@@ -5708,71 +5853,84 @@ syncNav();
       const dx = a.left - r0.left - (b.left - r1.left), dy = a.top - r0.top - (b.top - r1.top), s = a.width / b.width;
       el.animate([{ transformOrigin: '0 0', transform: `translate(${dx}px,${dy}px) scale(${s})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: ms, easing: EASE });
     };
+    const finishMorph = () => { root.classList.remove('morphing'); };
     function minimize() {
-      if (!cur || cur.root !== root || cur.mini || cur.busy) return;
+      if (!cur || cur.root !== root || cur.mini) return;
       closePop(); clearTimeout(hideT);
       const r0 = rect(root.getBoundingClientRect()), a0 = apArt ? rect(apArt.getBoundingClientRect()) : null;
-      root.style.transform = ''; root.style.opacity = '';
+      stopAnims(); root.style.transform = ''; root.style.opacity = '';
       try { if (document.fullscreenElement === root) document.exitFullscreen(); } catch {}
-      root.classList.remove('show'); root.classList.add('mini', 'morphing');
+      root.classList.remove('show'); root.classList.add('mini', 'morphing'); root.classList.toggle('bub', MP.bub);
       root.setAttribute('role', 'region'); root.setAttribute('aria-modal', 'false'); root.setAttribute('aria-label', (isAud ? 'Audio' : 'Video') + ' mini player. Tap to expand');
       setBox(miniBox());
       const r1 = rect(root.getBoundingClientRect()), b = vmArt ? rect(vmArt.getBoundingClientRect()) : null;
-      cur.mini = true; cur.busy = true;
-      const done = () => { root.classList.remove('morphing'); if (cur && cur.root === root) cur.busy = false; };
-      const an = go(r0, r1, '0px', '22px', 440);
-      if (a0 && b) flip(vmArt, a0, r0, r1, b, 440);
-      if (an) { an.onfinish = done; an.oncancel = done; } else done();
+      cur.mini = true;
+      const an = go(r0, r1, '0px', radius(), 460);
+      if (a0 && b && !MP.bub) flip(vmArt, a0, r0, r1, b, 460);
+      if (an) { an.onfinish = finishMorph; an.oncancel = finishMorph; } else finishMorph();
       kick();
     }
     function expand() {
-      if (!cur || cur.root !== root || !cur.mini || cur.busy) return;
-      const r0 = rect(root.getBoundingClientRect()), a0 = vmArt ? rect(vmArt.getBoundingClientRect()) : null;
-      root.style.transform = ''; root.style.opacity = '';
-      root.classList.remove('mini'); root.classList.add('morphing'); clearBox();
+      if (!cur || cur.root !== root || !cur.mini) return;
+      const r0 = rect(root.getBoundingClientRect()), a0 = vmArt && !MP.bub ? rect(vmArt.getBoundingClientRect()) : null;
+      stopAnims(); root.style.transform = ''; root.style.opacity = '';
+      root.classList.remove('mini', 'bub'); root.classList.add('morphing'); clearBox();
       root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', isAud ? 'Audio player' : 'Video player');
       const r1 = rect(root.getBoundingClientRect()), b = apArt ? rect(apArt.getBoundingClientRect()) : null;
-      cur.mini = false; cur.busy = true;
-      const done = () => { root.classList.remove('morphing'); if (cur && cur.root === root) { cur.busy = false; showUi(); } };
-      const an = go(r0, r1, '22px', '0px', 480);
-      if (a0 && b) flip(apArt, a0, r0, r1, b, 480);
-      setTimeout(() => { if (cur && cur.root === root && !cur.mini) showUi(); }, RM.matches ? 0 : 190);
-      if (an) { an.onfinish = done; an.oncancel = done; } else done();
+      cur.mini = false;
+      const an = go(r0, r1, MP.bub ? '50%' : '22px', '0px', 500);
+      if (a0 && b) flip(apArt, a0, r0, r1, b, 500);
+      setTimeout(() => { if (cur && cur.root === root && !cur.mini) showUi(); }, RM.matches ? 0 : 200);
+      const done = () => { finishMorph(); if (cur && cur.root === root && !cur.mini) showUi(); };
+      if (an) { an.onfinish = done; an.oncancel = finishMorph; } else done();
       kick();
     }
-    /* mini player: drag the video tile to any corner, swipe the audio pill sideways to dismiss it, tap either to expand */
+    /* bubble: the same player shrunk to a small round cover; it keeps its centre so it does not jump */
+    function bubble(on) {
+      if (!cur || cur.root !== root || !cur.mini || MP.bub === on) return;
+      const r0 = rect(root.getBoundingClientRect()), cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
+      stopAnims(); MP.bub = on; root.classList.toggle('bub', on); root.classList.add('morphing');
+      const { w, h } = sizeOf(), B = bounds(w, h), b = { left: cl(cx - w / 2, B.l, B.r), top: cl(cy - h / 2, B.t, B.b), width: w, height: h };
+      setBox(b); remember(b);
+      const an = go(r0, b, on ? '22px' : '50%', on ? '50%' : '22px', 420);
+      if (an) { an.onfinish = finishMorph; an.oncancel = finishMorph; } else finishMorph();
+      try { navigator.vibrate && navigator.vibrate(8); } catch {}
+    }
+    /* mini player: drag anywhere, drop it where it suits you. It only closes with the X button or by dropping it on the bin. */
     let md = null;
+    const nearBin = (x, y) => { const r = trash.getBoundingClientRect(); return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < 66; };
     root.addEventListener('pointerdown', e => {
-      if (!isMini() || cur.busy || e.target.closest('[data-a]')) return;
-      const r = root.getBoundingClientRect(); md = { id: e.pointerId, x: e.clientX, y: e.clientY, l: r.left, t: r.top, w: r.width, h: r.height, on: false };
+      if (!isMini()) return;
+      stopAnims(); const r = root.getBoundingClientRect(); md = { id: e.pointerId, x: e.clientX, y: e.clientY, l: r.left, t: r.top, w: r.width, h: r.height, on: false, lp: false };
+      if (MP.bub) md.lpT = setTimeout(() => { if (md && !md.on) { md.lp = true; bubble(false); } }, 520);
     });
     root.addEventListener('pointermove', e => {
       if (!md || e.pointerId !== md.id) return;
       const dx = e.clientX - md.x, dy = e.clientY - md.y;
-      if (!md.on) { if (Math.hypot(dx, dy) < 8) return; md.on = true; try { root.setPointerCapture(e.pointerId); } catch {} }
-      if (isAud) { root.style.transform = `translateX(${dx}px)`; root.style.opacity = String(Math.max(.25, 1 - Math.abs(dx) / 320)); }
-      else { root.style.left = cl(md.l + dx, 4, innerWidth - md.w - 4) + 'px'; root.style.top = cl(md.t + dy, 4, innerHeight - md.h - 4) + 'px'; }
+      if (!md.on) { if (md.lp || Math.hypot(dx, dy) < 7) return; md.on = true; clearTimeout(md.lpT); try { root.setPointerCapture(e.pointerId); } catch {} root.classList.add('dragging'); trash.classList.add('on'); }
+      const B = bounds(md.w, md.h), nx = cl(md.l + dx, B.l, B.r) - md.l, ny = cl(md.t + dy, B.t, B.b) - md.t, hot = nearBin(e.clientX, e.clientY);
+      root.style.transform = `translate(${nx}px,${ny}px)${hot ? ' scale(.72)' : ''}`; trash.classList.toggle('hot', hot); root.classList.toggle('hot', hot);
     });
     const mEnd = e => {
-      if (!md || e.pointerId !== md.id) return; const d = md; md = null; if (!d.on) return; sup = Date.now() + 400;
-      if (isAud) {
-        if (Math.abs(e.clientX - d.x) > 100) close();
-        else { const t0 = root.style.transform, o0 = root.style.opacity; root.style.transform = ''; root.style.opacity = ''; if (root.animate && !RM.matches) root.animate([{ transform: t0 || 'none', opacity: o0 || 1 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: EASE }); }
-      } else {
-        const r = rect(root.getBoundingClientRect());
-        corner = (r.top + r.height / 2 < innerHeight / 2 ? 't' : 'b') + (r.left + r.width / 2 < innerWidth / 2 ? 'l' : 'r');
-        const to = miniBox(); setBox(to); go(r, to, '22px', '22px', 320);
-      }
+      if (!md || e.pointerId !== md.id) return; const d = md; md = null; clearTimeout(d.lpT);
+      trash.classList.remove('on', 'hot'); root.classList.remove('dragging', 'hot');
+      if (d.lp) { sup = Date.now() + 500; return; }
+      if (!d.on) return; sup = Date.now() + 400;
+      if (nearBin(e.clientX, e.clientY) && e.type === 'pointerup') { close(); return; }
+      const B = bounds(d.w, d.h); let L = cl(d.l + (e.clientX - d.x), B.l, B.r); const T = cl(d.t + (e.clientY - d.y), B.t, B.b), from = L;
+      if (snapOn()) L = L + d.w / 2 < innerWidth / 2 ? B.l : B.r;
+      const box = { left: L, top: T, width: d.w, height: d.h }; setBox(box); root.style.transform = ''; remember(box);
+      if (root.animate && !RM.matches) root.animate([{ transform: `translate(${from - L}px,0)` }, { transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,1.2,.3,1)' });
     };
     root.addEventListener('pointerup', mEnd); root.addEventListener('pointercancel', mEnd);
-    const onResize = () => { if (isMini() && !cur.busy) setBox(miniBox()); };
+    const onResize = () => { if (isMini()) setBox(miniBox()); };
     addEventListener('resize', onResize);
-    /* the nav bar and + button come and go as you move around the app: glide the mini player out of their way */
+    /* until you place it yourself, glide it clear of the bottom bar, the + button and the editor toolbar as they come and go */
     const relT = setInterval(() => {
-      if (!isMini() || cur.busy || md || root.style.transform) return;
+      if (!isMini() || MP.fx != null || md || root.classList.contains('morphing') || root.style.transform) return;
       const b = miniBox(), r = root.getBoundingClientRect();
-      if (Math.abs(b.top - r.top) > 2 || Math.abs(b.left - r.left) > 2 || Math.abs(b.width - r.width) > 2) { const from = rect(r); setBox(b); go(from, b, '22px', '22px', 300); }
-    }, 350);
+      if (Math.abs(b.top - r.top) > 2 || Math.abs(b.left - r.left) > 2 || Math.abs(b.width - r.width) > 2) { const from = rect(r); setBox(b); go(from, b, radius(), radius(), 300); }
+    }, 400);
 
     /* ---------- audio: live spectrum ring, beat-reactive cover and glow ---------- */
     const NB = 40, bars = new Float32Array(NB), sm = new Float32Array(NB), dpr = Math.min(2, devicePixelRatio || 1);
@@ -5913,8 +6071,7 @@ syncNav();
     }
 
     root.addEventListener('click', e => {
-      if (isMini()) { if (Date.now() < sup || cur.busy) return; if (!e.target.closest('[data-a]')) { expand(); return; } }
-      else if (cur && cur.busy) return;
+      if (isMini()) { if (Date.now() < sup) return; if (!e.target.closest('[data-a]')) { expand(); return; } }
       const rb = e.target.closest('[data-r]'); if (rb) { v.playbackRate = +rb.dataset.r; closePop(); showUi(); return; }
       const b = e.target.closest('[data-a]'); if (!b) return;
       const a = b.dataset.a;
@@ -5923,6 +6080,7 @@ syncNav();
       showUi();
       if (a === 'close') close();
       else if (a === 'min') minimize();
+      else if (a === 'bub') bubble(true);
       else if (a === 'play') toggle();
       else if (a === 'back') nudge(-10);
       else if (a === 'fwd') nudge(10);
@@ -6003,25 +6161,27 @@ syncNav();
     if (sharing) return 'busy';
     sharing = true;
     try { await navigator.share(data); return 'shared'; }
-    catch (e) { return e && e.name === 'AbortError' ? 'cancelled' : 'failed'; }
+    catch (e) { window.__shareErr = e && e.name; return e && e.name === 'AbortError' ? 'cancelled' : 'failed'; }
     finally { sharing = false; }
   }
   const canFiles = fs => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: fs })); } catch { return false; } };
 
   function files(fs, o = {}) {
     if (!canFiles(fs)) { fallbackFiles(fs, o, 'unsupported'); return; }
-    native({ files: fs, title: o.title || undefined }).then(r => {
+    native({ files: fs }).then(r => {
       if (r === 'failed') fallbackFiles(fs, o, 'failed');
       else if (r === 'shared') { if (o.okMsg) toast(o.okMsg); if (o.closeOnShare) close(); }   /* cancelled / busy: stay put, no message */
     });
   }
   function fallbackFiles(fs, o, why) {
-    const lead = why === 'failed' ? 'Android didn’t open its share sheet this time.' : 'This browser can’t send files straight to other apps.';
+    const odd = fs.some(f => !/^(image|video|audio|text)\//.test(f.type) && f.type !== 'application/pdf');
+    const lead = odd ? 'Android doesn’t let web apps share this kind of file (zip, apk, documents) directly.' : why === 'failed' ? 'Android didn’t open its share sheet this time' + (window.__shareErr ? ' (' + window.__shareErr + ')' : '') + '. Very large files often can’t be handed over directly.' : 'This browser can’t send files straight to other apps.';
     show(`<div class="vs-h"><h3 id="vsT">${why === 'failed' ? 'Couldn’t open sharing' : 'Save it to share'}</h3></div>
       <p class="vs-p">${lead} Save ${fs.length > 1 ? 'these files' : 'the file'}, then send ${fs.length > 1 ? 'them' : 'it'} from your gallery or Files app.</p>
       <div class="vs-files">${fs.map(f => `<div class="vs-file"><span>${safe(f.name)}</span><small>${bytes(f.size)}</small></div>`).join('')}</div>
       ${o.note ? `<p class="vs-note">${safe(o.note)}</p>` : ''}
-      <div class="vs-btns"><button type="button" class="btn primary grow" data-a="save">${ic('download')}<span>Save to device</span></button><button type="button" class="btn grow" data-a="close">Not now</button></div>`);
+      <div class="vs-btns"><button type="button" class="btn primary grow" data-a="save">${ic('download')}<span>Save to device</span></button><button type="button" class="btn grow" data-a="close">Not now</button></div>
+      ${odd ? `<button type="button" class="btn" data-a="txtshare" style="width:100%;margin-top:8px">Share anyway, as .txt</button><p class="vs-note">The other person gets “name.ext.txt”. Remove the “.txt” to open it normally.</p>` : ''}`);
     ctx = Object.assign(ctx || {}, { saveFiles: fs });
   }
 
@@ -6396,6 +6556,7 @@ syncNav();
     else if (a === 'theme') imageView(b.dataset.t);
     else if (a === 'imgshare') files(ctx.files, { title: ctx.title, closeOnShare: true, okMsg: 'Image shared', note: 'Saved exactly as generated. The app you send it to may compress it.' });
     else if (a === 'imgsave') { ctx.files.forEach((f, i) => setTimeout(() => dl(f, f.name), i * 350)); toast(ctx.files.length > 1 ? 'Downloading ' + ctx.files.length + ' images' : 'Download started'); }
+    else if (a === 'txtshare') { const t = (ctx.saveFiles || []).map(f => new File([f], f.name + '.txt', { type: 'text/plain' })); if (canFiles(t)) native({ files: t }).then(r => { if (r === 'failed') toast('Couldn’t share. Use Save to device'); else if (r === 'shared') close(); }); else toast('Couldn’t share. Use Save to device'); }
     else if (a === 'save') { (ctx.saveFiles || []).forEach((f, i) => setTimeout(() => dl(f, f.name), i * 350)); toast('Download started'); }
     else if (a === 'copy') copy(ctx.full);
     else if (a === 'savetxt') { dl(new Blob([ctx.full], { type: 'text/plain' }), slug(ctx.title) + '.txt'); toast('Download started'); }
@@ -6453,7 +6614,7 @@ syncNav();
   }
 
   /* ---- back stack ---- */
-  const overlayOpen = () => !!document.querySelector('.sheet.open,.picker.open,.action-menu.open,.guide.open,#wn.open,#tour.open,#onboard.open,.ih.open,.att-view,.vs.open,.vp:not(.out):not(.mini)')
+  const overlayOpen = () => !!document.querySelector('.sheet.open,.picker.open,.action-menu.open,.guide.open,#wn.open,#tour.open,#onboard.open,.ih.open,.att-view,.vs.open,.cs.open,.vp:not(.out):not(.mini)')
     || document.body.classList.contains('ms-on') || document.body.classList.contains('searching');
   const depth = () => {
     const t = anyTabOpen();
@@ -6464,6 +6625,7 @@ syncNav();
     if ($('#onboard').classList.contains('open')) { onbFinish(); return true; }
     if (window.VoidShare && window.VoidShare.isOpen()) { window.VoidShare.close(); return true; }
     if (window.__vplayer && window.__vplayer.isOpen()) { window.__vplayer.minimize(); return true; }
+    if (window.__csheet && window.__csheet.isOpen()) { window.__csheet.close(); return true; }
     const av = document.querySelector('.att-view'); if (av) { const c = av.querySelector('[data-c]'); if (c) c.click(); else av.remove(); return true; }
     if ($('#tour').classList.contains('open')) { $('#tSkip').click(); return true; }
     if ($('#installHero').classList.contains('open')) { $('#ihNo').click(); return true; }
@@ -6578,6 +6740,50 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&Element.prototype.an
 new MutationObserver(function(){if(n.classList.contains('out')&&!n._closing){n._closing=true;n.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:n._clip}],{duration:200,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'})}}).observe(n,{attributes:true,attributeFilter:['class']})})})}).observe(document.body,{childList:true});
 })()</script>
 <script>(function(){
+/* v1.7.5 compact sheet, info popover and liquid origin. One small bottom sheet for everything that used to be a tall dialog. */
+var ox=innerWidth/2,oy=innerHeight-60;
+addEventListener('pointerdown',function(e){ox=e.clientX;oy=e.clientY},{capture:true,passive:true});
+var X='<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>';
+var root=document.createElement('div');root.className='cs';root.setAttribute('aria-hidden','true');
+root.innerHTML='<div class="cs-card" role="dialog" aria-modal="true" aria-labelledby="csT"><i class="cs-grab"></i><div class="cs-h"><b id="csT"></b><button type="button" class="cs-x" aria-label="Close">'+X+'</button></div><div class="cs-b"></div></div>';
+document.body.appendChild(root);
+var card=root.firstChild,tt=root.querySelector('#csT'),bd=root.querySelector('.cs-b'),isOpen=false,onClose=null,closing=0;
+function origin(){var r=card.getBoundingClientRect();card.style.transformOrigin=Math.max(0,Math.min(r.width,ox-r.left))+'px '+Math.max(0,Math.min(r.height,oy-r.top))+'px'}
+function show(o){
+ clearTimeout(closing);tt.textContent=o.title||'';
+ if(typeof o.html==='string')bd.innerHTML=o.html;else{bd.innerHTML='';if(o.html)bd.appendChild(o.html)}
+ root.classList.toggle('tall',!!o.tall);onClose=o.onClose||null;card.style.transform='';
+ root.classList.add('open');root.setAttribute('aria-hidden','false');isOpen=true;
+ card.classList.remove('pop');origin();void card.offsetWidth;card.classList.add('pop');
+ if(o.onOpen)o.onOpen(bd,close);return bd}
+function close(){
+ if(!isOpen)return;isOpen=false;root.classList.remove('open');root.setAttribute('aria-hidden','true');card.classList.remove('pop');
+ var f=onClose;onClose=null;closing=setTimeout(function(){bd.innerHTML=''},320);if(f)try{f()}catch(e){}}
+root.addEventListener('click',function(e){if(e.target===root||e.target.closest('.cs-x'))close()});
+/* drag the handle or title down to dismiss */
+var dy=0,sy=0,drag=false,t0=0;
+function ds(e){if(!isOpen)return;drag=true;sy=e.touches[0].clientY;dy=0;t0=Date.now();card.style.transition='none'}
+function dm(e){if(!drag)return;dy=Math.max(0,e.touches[0].clientY-sy);card.style.transform='translateY('+dy+'px)'}
+function de(){if(!drag)return;drag=false;card.style.transition='';var v=dy/Math.max(1,Date.now()-t0);if(dy>90||v>.6){close()}else card.style.transform=''}
+[root.querySelector('.cs-grab'),root.querySelector('.cs-h')].forEach(function(el){el.addEventListener('touchstart',ds,{passive:true});el.addEventListener('touchmove',dm,{passive:true});el.addEventListener('touchend',de);el.addEventListener('touchcancel',de)});
+window.__csheet={show:show,close:close,isOpen:function(){return isOpen},body:function(){return bd}};
+/* info bubble: one component for every long explanation */
+var tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);var tipOn=null,tipT=0;
+function hideTip(){tip.classList.remove('on');tipOn=null}
+function showTip(b){
+ var t=b.getAttribute('data-tip');if(!t)return;if(tipOn===b){hideTip();return}
+ tip.textContent=t;tip.classList.add('on');tipOn=b;
+ var r=b.getBoundingClientRect(),w=Math.min(280,innerWidth-24);tip.style.width=w+'px';
+ var h=tip.offsetHeight,x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2)),below=r.bottom+10+h<innerHeight-12,y=below?r.bottom+10:Math.max(12,r.top-10-h);
+ tip.style.left=x+'px';tip.style.top=y+'px';tip.style.transformOrigin=(r.left+r.width/2-x)+'px '+(below?'0':'100%');
+ clearTimeout(tipT);tipT=setTimeout(hideTip,7000)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-tip]');if(b){e.preventDefault();e.stopPropagation();showTip(b);return}if(tipOn&&!tip.contains(e.target))hideTip()},true);
+addEventListener('scroll',function(){if(tipOn)hideTip()},true);
+window.__info=function(text){return '<button type="button" class="info-i" data-tip="'+String(text).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" aria-label="More info"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></button>'};
+})()</script>
+<script>(function(){
+try{var sp=document.getElementById("prefMini");if(sp){var cur=localStorage.getItem("void.mini.snap")==="edge"?"edge":"free";var paint=function(){sp.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.m===cur)})};paint();sp.addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;cur=b.dataset.m;try{localStorage.setItem("void.mini.snap",cur)}catch(x){}paint()})}}catch(x){}
+try{var gp=document.getElementById("prefGlass");if(gp){var gcur=localStorage.getItem("void.glass")==="lite"?"lite":"auto";var gpaint=function(){gp.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.g===gcur)})};var gapply=function(){var d=document.documentElement,low=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||matchMedia("(prefers-reduced-transparency: reduce)").matches;d.setAttribute("data-glass",gcur==="lite"||(gcur==="auto"&&low)?"lite":"full")};gpaint();gp.addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b)return;gcur=b.dataset.g;try{localStorage.setItem("void.glass",gcur)}catch(x){}gpaint();gapply()})}}catch(x){}
 /* v1.7.4 note backgrounds. Static CSS gradients painted once behind the editor. No layers, filters or animation. */
 try{localStorage.removeItem('void.wp.v1')}catch(e){}document.documentElement.removeAttribute('data-wp');
 var KEY='void.edbg.v1',ed=document.getElementById('editorScreen'),bar=document.getElementById('formatBar');if(!ed||!bar)return;
@@ -6591,7 +6797,15 @@ var BG=[
 ['forest','Forest',['radial-gradient(80% 34% at 82% 2%,rgba(170,235,120,.2),transparent 70%)','radial-gradient(90% 44% at 8% 82%,rgba(40,170,105,.3),transparent 70%)','linear-gradient(180deg,#05150f,#0a2418 60%,#05130d)'],['radial-gradient(90% 44% at 8% 82%,rgba(90,200,140,.38),transparent 70%)','linear-gradient(180deg,#eff8ef,#e1f1e6)']],
 ['rose','Rose',['radial-gradient(90% 40% at 80% 0%,rgba(255,130,180,.3),transparent 70%)','linear-gradient(180deg,#1a0b14,#2a1020 60%,#170a12)'],['radial-gradient(90% 40% at 80% 0%,rgba(255,150,190,.4),transparent 70%)','linear-gradient(180deg,#fdeff4,#fbe3ec)']],
 ['graphite','Graphite',['radial-gradient(75% 34% at 70% 6%,rgba(255,255,255,.1),transparent 70%)','linear-gradient(180deg,#0e0e10,#1d1d21 55%,#0a0a0b)'],['linear-gradient(180deg,#f2f2f3,#e4e4e7)']],
-['paper','Paper',['linear-gradient(180deg,#17140e,#1f1b12)'],['linear-gradient(180deg,#fbf6ea,#f3ead6)']]];
+['paper','Paper',['linear-gradient(180deg,#17140e,#1f1b12)'],['linear-gradient(180deg,#fbf6ea,#f3ead6)']],
+['sunset','Sunset',['radial-gradient(110% 44% at 50% 104%,rgba(255,96,96,.4),transparent 70%)','radial-gradient(80% 36% at 12% 0%,rgba(255,190,90,.26),transparent 70%)','linear-gradient(180deg,#1a0c18,#2c1226 60%,#180a14)'],['radial-gradient(110% 44% at 50% 104%,rgba(255,130,120,.45),transparent 70%)','linear-gradient(180deg,#fff1e6,#fde3e0)']],
+['lavender','Lavender',['radial-gradient(90% 40% at 20% 0%,rgba(190,150,255,.3),transparent 70%)','linear-gradient(180deg,#120d20,#1c1530 60%,#0f0b1b)'],['radial-gradient(90% 40% at 20% 0%,rgba(190,160,255,.42),transparent 70%)','linear-gradient(180deg,#f4effd,#e9e2f9)']],
+['mint','Mint',['radial-gradient(90% 38% at 80% 0%,rgba(110,255,210,.24),transparent 70%)','linear-gradient(180deg,#06161a,#0a2a2a 60%,#05141a)'],['radial-gradient(90% 38% at 80% 0%,rgba(120,230,200,.42),transparent 70%)','linear-gradient(180deg,#eafaf5,#dcf3ee)']],
+['slate','Slate',['radial-gradient(80% 34% at 30% 0%,rgba(120,150,200,.2),transparent 70%)','linear-gradient(180deg,#0c1118,#161d28 58%,#0a0e14)'],['linear-gradient(180deg,#eef1f6,#dfe5ee)']],
+['sand','Sand',['radial-gradient(90% 38% at 78% 0%,rgba(230,190,120,.2),transparent 70%)','linear-gradient(180deg,#171309,#221b0f 58%,#140f07)'],['radial-gradient(90% 38% at 78% 0%,rgba(235,200,130,.4),transparent 70%)','linear-gradient(180deg,#faf3e3,#f1e5c9)']],
+['cherry','Cherry',['radial-gradient(100% 42% at 50% 104%,rgba(255,50,100,.36),transparent 70%)','linear-gradient(180deg,#19070d,#2a0c16 60%,#150609)'],['radial-gradient(100% 42% at 50% 104%,rgba(255,110,140,.4),transparent 70%)','linear-gradient(180deg,#fff0f3,#fddde5)']],
+['neon','Neon',['radial-gradient(70% 34% at 90% 8%,rgba(0,240,255,.28),transparent 70%)','radial-gradient(80% 40% at 6% 92%,rgba(255,0,200,.26),transparent 70%)','linear-gradient(180deg,#07060f,#0d0a1e 60%,#060510)'],['radial-gradient(70% 34% at 90% 8%,rgba(0,210,240,.32),transparent 70%)','radial-gradient(80% 40% at 6% 92%,rgba(255,80,210,.28),transparent 70%)','linear-gradient(180deg,#f5f3ff,#ece8fb)']],
+['sky','Sky',['radial-gradient(100% 40% at 50% 0%,rgba(110,170,255,.3),transparent 70%)','linear-gradient(180deg,#07101f,#0c1c36 60%,#060d1a)'],['radial-gradient(100% 40% at 50% 0%,rgba(130,185,255,.45),transparent 70%)','linear-gradient(180deg,#eaf3ff,#dbe9fb)']]];
 var PT=[['','None'],['grid','Grid'],['dots','Dots'],['lines','Lines']];
 var S={b:'',p:''};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function light(){return root.getAttribute('data-theme')==='light'}
@@ -6793,6 +7007,177 @@ build();apply();
 .net-badge svg{width:15px;height:15px}
 body.is-offline .net-badge{opacity:.95;transform:none}
 @media(prefers-reduced-motion:reduce){.net-pill.off .nb-ic::after{animation:none}}
+/* ============ v1.7.5 ============ */
+/* --- liquid pop: sheets grow out of the tap with a soft squash and settle --- */
+@keyframes lqPop{0%{opacity:0;transform:translateY(28px) scale(.88,.7)}34%{opacity:1;transform:translateY(-5px) scale(1.035,1.05)}58%{transform:translateY(1px) scale(.992,.988)}80%{transform:scale(1.004,1.003)}100%{opacity:1;transform:none}}
+@keyframes lqBubble{0%{opacity:0;transform:scale(.5,.38)}40%{opacity:1;transform:scale(1.06,1.1)}66%{transform:scale(.985,.975)}100%{opacity:1;transform:none}}
+@keyframes lqOut{to{opacity:0;transform:translateY(14px) scale(.96,.92)}}
+.sheet.open,.vs.open .vs-card,.guide.open .guide-card,.action-menu.open .action-card,.picker.open .picker-card{animation:lqPop .6s cubic-bezier(.2,.9,.3,1) both;transform-origin:50% 100%}
+.guide.open .guide-card.vm{transform-origin:50% 60%}
+.eb-pop.open{animation:lqBubble .5s cubic-bezier(.2,.9,.3,1) both}
+@media(prefers-reduced-motion:reduce){.sheet.open,.vs.open .vs-card,.guide.open .guide-card,.action-menu.open .action-card,.picker.open .picker-card,.eb-pop.open,.cs-card.pop{animation:none!important}}
+
+/* --- compact: smaller sheets everywhere --- */
+.sheet{padding:16px 16px 14px!important;max-height:min(46dvh,420px);overflow:auto}
+.sheet h3{font-size:17px!important;margin-bottom:4px}.sheet p{font-size:12.5px!important;line-height:1.5!important;margin:0 0 12px!important}
+.sheet-icon{width:40px!important;height:40px!important;margin:0 auto 8px!important}
+.sheet-actions{flex-direction:row-reverse!important;gap:8px!important}.sheet-actions .btn{height:44px!important;flex:1;width:auto!important;border-radius:22px!important;font-size:14px}
+.vs-card{max-height:min(58dvh,480px)!important;padding:14px 14px 12px!important}
+.vs-opt{padding:10px 12px!important;gap:11px!important}.vs-ico{width:38px!important;height:38px!important}
+.vs-p,.vs-note{font-size:12.5px;line-height:1.5}
+.guide-card{padding:16px 16px 14px!important;max-width:360px}.guide-card h3{font-size:17px;margin:8px 0 6px}
+.guide-card.vm{padding:16px!important}.vm-body{font-size:13px!important;margin-bottom:10px!important}
+.vm-btns{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;flex-direction:initial}
+.vm-btns .btn{height:42px!important;border-radius:21px!important;font-size:14px}
+.vm-btns .btn:last-child:nth-child(odd){grid-column:1/-1}
+.action-card{padding:12px!important}.action-icon-btn{height:60px!important;border-radius:20px!important}
+.picker-card{max-height:min(58dvh,460px)!important}
+
+/* --- compact sheet component --- */
+.cs{position:fixed;inset:0;z-index:69;display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(var(--safe-b,0px) + 10px);background:rgba(0,0,0,0);visibility:hidden;pointer-events:none;transition:background .25s,visibility 0s linear .3s}
+.cs.open{background:rgba(0,0,0,.46);visibility:visible;pointer-events:auto;transition:background .25s,visibility 0s}
+.cs-card{width:100%;max-width:460px;max-height:min(46dvh,400px);display:flex;flex-direction:column;border-radius:30px;padding:8px 14px 14px;background:linear-gradient(160deg,var(--lq-hi,rgba(255,255,255,.14)),rgba(255,255,255,0) 42%),var(--lq-bg,rgba(20,18,30,.86));border:1px solid var(--lq-edge,rgba(255,255,255,.14));box-shadow:0 26px 60px -18px rgba(0,0,0,.85),inset 0 1px 0 var(--lq-hi,rgba(255,255,255,.2));-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);opacity:0;transform:translateY(24px) scale(.94);transition:opacity .2s,transform .25s}
+.cs.open .cs-card{opacity:1;transform:none}
+.cs.tall .cs-card{max-height:min(70dvh,560px)}
+.cs-card.pop{animation:lqPop .6s cubic-bezier(.2,.9,.3,1) both}
+.cs-grab{display:block;width:34px;height:4px;border-radius:2px;background:var(--line-strong,rgba(255,255,255,.25));margin:2px auto 8px;touch-action:none}
+.cs-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px;touch-action:none}
+.cs-h b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.cs-x{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--lq-card,rgba(255,255,255,.06))}.cs-x .ic{width:16px;height:16px}
+.cs-b{overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px;scrollbar-width:none}.cs-b::-webkit-scrollbar{display:none}
+/* --- info bubble --- */
+.info-i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-left:6px;vertical-align:middle;color:var(--faint,#8a86a0);background:var(--lq-card,rgba(255,255,255,.06));-webkit-tap-highlight-color:transparent}.info-i .ic{width:14px;height:14px}
+.tip{position:fixed;z-index:140;padding:10px 12px;border-radius:16px;font-size:12.5px;line-height:1.5;color:var(--text);background:linear-gradient(160deg,var(--lq-hi,rgba(255,255,255,.14)),rgba(255,255,255,0) 50%),var(--lq-bg,rgba(24,22,34,.94));border:1px solid var(--lq-edge,rgba(255,255,255,.14));box-shadow:0 16px 40px -12px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transform:scale(.8);pointer-events:none;visibility:hidden;transition:opacity .15s,transform .26s cubic-bezier(.2,1.2,.3,1),visibility 0s linear .26s}
+.tip.on{opacity:1;transform:none;visibility:visible;transition:opacity .15s,transform .3s cubic-bezier(.2,1.2,.3,1),visibility 0s}
+
+/* --- Add to note --- */
+.am{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.am-t{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 4px 11px;border-radius:20px;background:var(--lq-card,rgba(255,255,255,.06));border:1px solid var(--lq-edge,rgba(255,255,255,.1));color:var(--text);font-size:12px;font-weight:700;transition:transform .2s cubic-bezier(.2,1.3,.3,1)}
+.am-t:active{transform:scale(.93)}
+.am-t .ic{width:26px;height:26px;color:var(--accent)}
+.am-q{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.am-q>span{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.am-q .att-q{display:flex;gap:5px;margin:0}.am-q .att-q button{height:30px;padding:0 11px;border-radius:15px;font-size:12px;font-weight:700;background:var(--lq-card,rgba(255,255,255,.06));color:var(--muted)}
+.am-q .att-q button.on{background:var(--accent);color:var(--accent-ink,#14072e)}
+
+/* --- attachments in a note: one quiet row --- */
+.att-area{display:flex!important;flex-wrap:wrap;gap:8px;overflow:visible!important;padding:2px 0 10px!important}
+.att-chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 10px;border-radius:18px;background:var(--lq-card,rgba(255,255,255,.06));border:1px solid var(--lq-edge,rgba(255,255,255,.1));color:var(--text);font-size:13px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.att-chip .ic{width:18px;height:18px;color:var(--accent)}.att-chip b{font-weight:800}.att-chip span{color:var(--muted)}
+.att-chip.busy{color:var(--muted)}
+.att-spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--accent-line,rgba(150,120,255,.3));border-top-color:var(--accent);animation:attSp .8s linear infinite}
+@keyframes attSp{to{transform:rotate(360deg)}}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:4px}
+.ag-t{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--lq-card,rgba(255,255,255,.06));border:1px solid var(--lq-edge,rgba(255,255,255,.1))}
+.ag-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ag-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;color:var(--accent);text-align:center}.ag-ph .ic{width:28px;height:28px}.ag-ph small{font-size:10.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ag-k{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:9px;font-size:10.5px;font-weight:800;color:#fff;background:rgba(10,8,18,.62)}
+.ag-x{position:absolute;right:5px;top:5px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(10,8,18,.62)}.ag-x .ic{width:13px;height:13px}
+
+/* --- import tray --- */
+.imp{position:fixed;z-index:60;left:50%;bottom:calc(var(--safe-b,0px) + 96px);width:min(340px,calc(100vw - 28px));transform:translate(-50%,24px) scale(.9);opacity:0;pointer-events:none;transition:opacity .25s,transform .45s cubic-bezier(.2,1.2,.3,1)}
+.imp.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+body:has(#editorScreen.open) .imp{bottom:calc(var(--safe-b,0px) + 86px)}
+.imp-main{display:flex;align-items:center;gap:11px;width:100%;padding:8px 14px 8px 8px;border-radius:26px;text-align:left;color:var(--text);background:linear-gradient(180deg,var(--fr-tint,rgba(255,255,255,.08)),var(--fr-tint2,rgba(255,255,255,.03))),color-mix(in srgb,var(--bg,#0a0a0f) 70%,transparent);border:1px solid var(--fr-edge,rgba(255,255,255,.16));box-shadow:inset 0 1px 0 var(--fr-hl,rgba(255,255,255,.2)),0 16px 36px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+.imp-ring{flex:none;width:38px;height:38px;transform:rotate(-90deg)}.imp-ring circle{fill:none;stroke-width:3.6;stroke:var(--lq-edge,rgba(255,255,255,.14))}
+.imp-arc{stroke:var(--accent)!important;stroke-linecap:round;transition:stroke-dasharray .4s ease}
+.imp:not(.done) .imp-arc{animation:impPulse 1.6s ease-in-out infinite}@keyframes impPulse{50%{opacity:.6}}
+.imp.done .imp-arc{stroke:#35c98e!important}.imp.bad .imp-arc{stroke:#f0a050!important}
+.imp-t{flex:1;min-width:0;display:grid;gap:2px}.imp-t b{font-size:14px;font-weight:800;letter-spacing:-.01em}.imp-t small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.imp-ch{width:16px;height:16px;color:var(--faint)}
+.imp-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.imp-l li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--lq-card,rgba(255,255,255,.05))}
+.imp-l li>span{flex:1;min-width:0;display:grid}.imp-l b{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.imp-l small{font-size:11px;color:var(--muted)}
+.imp-l i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.imp-l i.ok{background:rgba(53,201,142,.18);color:#35c98e}.imp-l i.no{background:rgba(240,160,80,.2);color:#f0a050}.imp-l i.wt{border:2px solid var(--line-strong,rgba(255,255,255,.2))}
+.imp-l button{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}.imp-l button .ic{width:14px;height:14px}
+
+/* --- storage page --- */
+.vault .vt-hero{display:flex;align-items:center;gap:16px;margin:6px 0 4px}
+.vt-ring{position:relative;flex:none;width:112px;height:112px}
+.vt-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.vt-ring circle{fill:none;stroke-width:5.2}
+.vt-ring .rb{stroke:var(--lq-edge,rgba(255,255,255,.1))}
+.vt-ring .rs{stroke-linecap:butt;transition:stroke-dasharray .6s cubic-bezier(.2,.9,.3,1),stroke-dashoffset .6s}
+.vt-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;letter-spacing:-.03em}
+.vt-ring b small{display:block;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:-18px}
+.vt-hero .vt-fig{flex:1;min-width:0;display:grid;gap:3px;margin:0}
+.vt-hero .vt-fig b{font-size:30px;line-height:1.05}
+.vt-hero .vt-fig span{font-size:13px;color:var(--muted)}
+.vt-q{font-size:12px;color:var(--faint);display:flex;align-items:center}
+.vt-strip{display:none!important}
+.vt-cats{list-style:none;margin:12px 0 4px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vt-cats button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;border-radius:18px;text-align:left;color:var(--text);background:var(--lq-card,rgba(255,255,255,.05));border:1px solid var(--lq-edge,rgba(255,255,255,.08));transition:transform .2s cubic-bezier(.2,1.3,.3,1)}
+.vt-cats button:active{transform:scale(.96)}
+.vt-cats button.zero{opacity:.55}
+.vt-cats i{flex:none;width:10px;height:34px;border-radius:5px}
+.vt-cats span{display:grid;gap:1px;min-width:0}.vt-cats b{font-size:13.5px;font-weight:700}.vt-cats small{font-size:12px;color:var(--muted)}
+.vt-sug{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.vt-sug button{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:17px;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line)}.vt-sug .ic{width:15px;height:15px}
+.vt-acts{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin-top:14px}
+.vt-acts .btn{flex-direction:column;height:62px!important;padding:8px 2px!important;gap:5px;font-size:11.5px!important;border-radius:18px!important;min-width:0}
+.vt-acts .btn .ic{width:20px;height:20px}
+.vt-acts #vtImport{grid-column:auto!important}
+.sl{display:flex;align-items:center;gap:11px;width:100%;padding:8px 6px;border-radius:14px;text-align:left;color:var(--text)}
+.sl+.sl{border-top:1px solid var(--line,rgba(255,255,255,.06))}
+.sl-t{flex:none;width:42px;height:42px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:var(--lq-card,rgba(255,255,255,.06));color:var(--accent)}.sl-t img{width:100%;height:100%;object-fit:cover}.sl-t .ic{width:20px;height:20px}
+.sl>span:nth-child(2){flex:1;min-width:0;display:grid;gap:1px}.sl b{font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sl small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--muted)}
+.cs-p{margin:2px 2px 8px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.vt-acts .btn,.vt-acts .btn.primary{grid-column:auto!important;width:auto!important;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.vt-acts .btn:not(.primary){background:var(--lq-card,rgba(255,255,255,.05));border:1px solid var(--lq-edge,rgba(255,255,255,.1))}
+.imp{left:14px;right:84px;width:auto;transform:translateY(24px) scale(.94)}
+.imp.on{transform:none}
+body:has(#editorScreen.open) .imp{right:14px}
+/* ============ v1.7.5 player ============ */
+/* smaller, calmer glass controls */
+.vp-top{padding:calc(var(--safe-t,0px) + 8px) 12px 30px!important;gap:8px!important}
+.vp-btn.vp-glass{width:38px!important;height:38px!important}
+.vp-btn .ic,.vp-btn svg{width:20px!important;height:20px!important}
+.vp-mid{gap:22px!important}
+.vp-mid .vp-btn{width:46px!important;height:46px!important}
+.vp-mid .vp-btn svg{width:26px!important;height:26px!important}
+.vp-play{width:66px!important;height:66px!important}
+.vp-play svg{width:28px!important;height:28px!important}
+.vp-tools .vp-btn{width:36px!important;height:36px!important}
+.vp-rate{height:30px!important;min-width:46px!important;font-size:12.5px!important}
+.vp-panel{border-radius:22px!important;padding:4px 12px 6px!important}
+.vp-title{font-size:14px!important}
+/* the morph is cheap: no live blur, no drifting blobs, no heavy layers while it runs */
+.vp.morphing .vp-glass,.vp.morphing .mp-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.vp.morphing .ap-bg i{display:none}
+.vp.morphing .ap-ring,.vp.morphing .ap-cover::after{display:none}
+.vp.morphing .vp-ui{transition:opacity .16s}
+.vp.mini{will-change:transform;contain:layout paint}
+.vp.mini.dragging{transition:none;cursor:grabbing;box-shadow:0 24px 50px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.2)}
+.vp.mini.hot{opacity:.75}
+.vp.aud.mini .mp{gap:9px!important;padding:0 10px 0 9px!important}
+.mp-bubbtn{display:none}
+.vp.mini:not(.bub) .mp-bubbtn{display:grid}
+.vp.aud .mp-bubbtn{position:static;width:30px;height:30px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:none;backdrop-filter:none}
+.vp:not(.aud) .mp-bubbtn{left:6px;top:6px;width:28px;height:28px}
+.mp-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);display:none;pointer-events:none}
+.mp-ring circle{fill:none;stroke:var(--c1,#fff);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0 100;filter:drop-shadow(0 0 4px var(--c1,rgba(255,255,255,.5)))}
+.vp.bub .mp-ring{display:block}
+.vp.mini.bub{border-radius:50%!important;box-shadow:0 12px 30px -8px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.2)}
+.vp.bub .mp-info,.vp.bub .mp-x,.vp.bub .mp-prog,.vp.bub .mp-bubbtn{display:none!important}
+.vp.bub.aud .mp{display:block!important;padding:0!important}
+.vp.bub .mp-art{position:absolute;inset:5px;width:auto;height:auto;border-radius:50%}
+.vp.bub .mp-play,.vp.bub.aud .mp-play{position:absolute!important;right:3px;bottom:3px;left:auto!important;top:auto!important;margin:0!important;width:24px!important;height:24px!important}
+.vp.bub .mp-play svg{width:58%;height:58%}
+.vp.bub:not(.aud) .mp-play{width:26px!important;height:26px!important}
+.mp-trash{position:fixed;z-index:95;left:50%;bottom:calc(var(--safe-b,0px) + 30px);width:60px;height:60px;margin-left:-30px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(240,85,111,.28);border:1px solid rgba(240,85,111,.55);box-shadow:0 12px 28px -10px rgba(240,85,111,.7);opacity:0;transform:translateY(40px) scale(.5);pointer-events:none;transition:opacity .2s,transform .4s cubic-bezier(.2,1.3,.3,1),background .15s}
+.mp-trash svg{width:26px;height:26px}
+.mp-trash.on{opacity:1;transform:none}
+.mp-trash.hot{background:#f0556f;transform:scale(1.2)}
+/* Lite also stops purely decorative looping effects and blurred glow layers */
+:root[data-glass=lite] .wave,:root[data-glass=lite] .wave-wrap:before,:root[data-glass=lite] .create-btn:after,:root[data-glass=lite] .ap-bg i,:root[data-glass=lite] .ap-cover::after,:root[data-glass=lite] .vt-strip i::after,:root[data-glass=lite] .mascot svg,:root[data-glass=lite] .mascot .sprout,:root[data-glass=lite] .ih img{animation:none!important}
+:root[data-glass=lite] .create-btn:after,:root[data-glass=lite] .wave{filter:none!important}
+:root[data-glass=lite] .ap-bg{display:none}
+/* ============ Glass: Lite turns off live backdrop blur everywhere (Auto does this on low-end devices) ============ */
+:root[data-glass=lite] *,:root[data-glass=lite] *::before,:root[data-glass=lite] *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-glass=lite] .bottom-nav,:root[data-glass=lite] .format-bar,:root[data-glass=lite] .ms-acts{background-color:color-mix(in srgb,var(--bg) 88%,transparent)!important}
+:root[data-glass=lite] .sheet,:root[data-glass=lite] .vs-card,:root[data-glass=lite] .action-card,:root[data-glass=lite] .guide-card,:root[data-glass=lite] .picker-card{background-color:var(--sheet)!important}
 </style>
 
 </body>

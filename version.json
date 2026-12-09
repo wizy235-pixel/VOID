@@ -1,17 +1,18 @@
 {
-  "version": "1.7.4",
+  "version": "1.7.5",
   "type": "fix",
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "notes": [
-    "Settings no longer freezes after you scroll: the wallpaper gallery blocked vertical swipes, so it was removed from Settings",
-    "New Background button in the note editor: pick a gradient and a grid, dots or lines pattern for your notes",
-    "Frostier, faster interface: lighter blur and no per-card layers, so lists and menus stay smooth",
-    "Redesigned offline indicator with a clear no-signal icon"
+    "Compact sheets and an info bubble instead of long text",
+    "Imports queue in the background with a live counter and category chips",
+    "New storage page with a donut ring and category sheets",
+    "Mini player drops anywhere, bubble mode, close only with X or the bin",
+    "Redrawn icons, liquid-pop animations, sharing fix"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "8f5213f08100120fff983b69a79625b2c734ef78b71511ca7b0495d14109bc85"
+      "sha256": "c3ceb828cbe50d2bb71cd03a4804631dc0ed6140bd1507ba2a7cb33c1e13792d"
     },
     {
       "path": "manifest.webmanifest",
@@ -35,6 +36,17 @@
     }
   ],
   "history": [
+    {
+      "version": "1.7.4",
+      "type": "fix",
+      "date": "2026-12-08",
+      "notes": [
+        "Settings no longer freezes after you scroll: the wallpaper gallery blocked vertical swipes, so it was removed from Settings",
+        "New Background button in the note editor: pick a gradient and a grid, dots or lines pattern for your notes",
+        "Frostier, faster interface: lighter blur and no per-card layers, so lists and menus stay smooth",
+        "Redesigned offline indicator with a clear no-signal icon"
+      ]
+    },
     {
       "version": "1.7.3",
       "type": "fix",
@@ -162,7 +174,7 @@
         "A calmer, springier motion language across pages, sheets, buttons and lists",
         "A new minimal pull-to-refresh with a liquid wave",
         "Optional updates: VOID downloads new versions quietly and you choose when to install. Later keeps your current version",
-        "Refined update screens: wavy download progress, a clear install step, What\u2019s New and Update History",
+        "Refined update screens: wavy download progress, a clear install step, What’s New and Update History",
         "Layout fixes for overlapping buttons, popups and small or split-screen windows",
         "Faster, smoother scrolling and navigation",
         "Notes tab, System/Light/Dark themes, a larger on-device Storage center with backup and restore, and safer saving"
