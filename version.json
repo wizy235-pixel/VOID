@@ -1,18 +1,16 @@
 {
-  "version": "1.7.6",
+  "version": "1.8.1",
   "type": "fix",
   "date": "2026-12-09",
   "notes": [
-    "New Glass setting under Appearance: Auto or Full",
-    "8 new note backgrounds: Sunset, Lavender, Mint, Slate, Sand, Cherry, Neon and Sky",
-    "Sheets, menus and the bottom bar are now solid and easy to read",
-    "Tapping a file or video closes the picker so Open / share and the player show alone",
-    "Storage buttons no longer overlap"
+    "Liquid Glass now covers the whole app: sheets, menus, popups, cards, buttons and the mini player",
+    "Bright glass rims and soft glow in dark and light themes",
+    "Blur only on popups and bars so scrolling stays smooth"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "691bf499ae2af30865205deb3e418ae7746ea68d24f57b065fb9694579fde723"
+      "sha256": "be4873c27e0a9924bc3927cf192d4366db85433df86bef44812095cc88fa4ac9"
     },
     {
       "path": "manifest.webmanifest",
@@ -36,6 +34,28 @@
     }
   ],
   "history": [
+    {
+      "version": "1.8.0",
+      "type": "minor",
+      "date": "2026-12-09",
+      "notes": [
+        "Liquid Glass navigation: the dock splits into circles when you scroll down and melts back when you scroll up",
+        "Drag your finger across the dock and the highlight follows like a drop of liquid",
+        "Glass look with stretch and squash motion across the dock and the + button"
+      ]
+    },
+    {
+      "version": "1.7.6",
+      "type": "fix",
+      "date": "2026-12-09",
+      "notes": [
+        "New Glass setting under Appearance: Auto or Full",
+        "8 new note backgrounds: Sunset, Lavender, Mint, Slate, Sand, Cherry, Neon and Sky",
+        "Sheets, menus and the bottom bar are now solid and easy to read",
+        "Tapping a file or video closes the picker so Open / share and the player show alone",
+        "Storage buttons no longer overlap"
+      ]
+    },
     {
       "version": "1.7.5",
       "type": "fix",

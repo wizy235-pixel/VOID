@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#040406">
-<meta name="void-version" content="1.7.6">
+<meta name="void-version" content="1.8.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -2463,6 +2463,71 @@ html,body{overscroll-behavior:none}
     transition:none!important;animation:none!important;will-change:auto!important
   }
 }
+</style>
+
+
+<style id="void-18-liquid-glass">
+/* VOID 1.8.0 Liquid Glass dock: the nav pill splits into circles on scroll and melts back on scroll up. */
+:root{--lg-spring:cubic-bezier(.34,1.5,.5,1);--lg-t:.64s;
+--lg-bg:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 46%,rgba(255,255,255,.09)),rgba(18,16,28,.4);
+--lg-edge:rgba(255,255,255,.24);
+--lg-shadow:0 16px 36px -14px rgba(0,0,0,.72),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1.5px 0 rgba(255,255,255,.12),inset 0 0 20px rgba(255,255,255,.05)}
+:root[data-theme=light]{--lg-bg:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.4) 50%,rgba(255,255,255,.6)),rgba(255,255,255,.3);--lg-edge:rgba(255,255,255,.9);
+--lg-shadow:0 14px 32px -14px rgba(60,45,30,.34),inset 0 1.5px 0 #fff,inset 0 -1.5px 0 rgba(255,255,255,.6)}
+body .bottom-nav,body .nav-mid{background:var(--lg-bg)!important;border:1px solid var(--lg-edge)!important;box-shadow:var(--lg-shadow)!important;-webkit-backdrop-filter:blur(16px) saturate(210%) brightness(1.08)!important;backdrop-filter:blur(16px) saturate(210%) brightness(1.08)!important}
+body .bottom-nav{width:min(calc(100vw - 28px),420px)!important;height:78px!important;min-height:78px!important;border-radius:39px!important;padding:7px!important;touch-action:pan-y;
+transition:width var(--lg-t) var(--lg-spring),height var(--lg-t) var(--lg-spring),border-radius var(--lg-t) var(--lg-spring),padding var(--lg-t) var(--lg-spring),transform var(--lg-t) var(--lg-spring),opacity .25s ease,visibility 0s!important}
+body.nav-min .bottom-nav{width:64px!important;height:64px!important;min-height:64px!important;border-radius:32px!important;padding:0!important;gap:0!important;transform:translateX(calc(14px - 50vw))!important}
+body .bottom-nav .nav-btn{transition:flex .5s var(--lg-spring),width .5s var(--lg-spring),opacity .22s ease,color .24s ease,transform .42s var(--lg-spring)!important}
+body.nav-min .bottom-nav .nav-btn:not(.active){flex:0 0 0!important;width:0!important;min-width:0!important;padding:0!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+body.nav-min .bottom-nav .nav-btn.active{flex:1 1 auto!important;width:100%!important;color:var(--accent)!important}
+body .bottom-nav .nav-btn small{max-height:16px;transition:opacity .2s ease,max-height .4s var(--lg-spring)}
+body.nav-min .bottom-nav .nav-btn small{opacity:0;max-height:0;margin:0;overflow:hidden}
+body.nav-min .bottom-nav .nav-indicator,body.nav-morph .bottom-nav .nav-indicator{opacity:0!important}
+.bottom-nav.lg-drag .nav-indicator{transition:none!important;filter:brightness(1.12) saturate(1.2)}
+.bottom-nav .nav-btn.lg-near{color:var(--accent-ink)!important}.bottom-nav .nav-btn.lg-near .ic{transform:scale(1.14)}
+body .nav-mid{position:fixed;z-index:21;left:88px;right:88px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;margin:0;color:var(--text);font-family:inherit;font-weight:800;font-size:16px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;
+opacity:0;pointer-events:none;visibility:hidden;translate:0 -30px;scale:.55 .75;transform-origin:20% 50%;
+transition:translate var(--lg-t) var(--lg-spring),scale var(--lg-t) var(--lg-spring),opacity .26s ease,visibility 0s .64s}
+body.nav-min .nav-mid{opacity:1;pointer-events:auto;visibility:visible;translate:0 0;scale:1 1;transition:translate var(--lg-t) var(--lg-spring),scale var(--lg-t) var(--lg-spring),opacity .22s ease,visibility 0s}
+.nav-mid .ic{width:22px;height:22px;color:var(--accent)}.nav-mid .chev{width:16px;height:16px;opacity:.6;transform:rotate(-90deg);margin-left:auto}
+.nav-mid span{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-mid:active{scale:.96 .94}
+body #navCreateBtn{transition:bottom var(--lg-t) var(--lg-spring),right var(--lg-t) var(--lg-spring),width var(--lg-t) var(--lg-spring),height var(--lg-t) var(--lg-spring),border-radius var(--lg-t) var(--lg-spring),transform .38s cubic-bezier(.34,1.56,.64,1),opacity .25s ease,visibility 0s!important}
+body.nav-min #navCreateBtn{right:14px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;width:64px!important;height:64px!important;border-radius:32px!important}
+@keyframes lgGoo{0%{scale:1 1}28%{scale:1.1 .88}58%{scale:.96 1.05}80%{scale:1.02 .99}100%{scale:1 1}}
+body.nav-morph .bottom-nav,body.nav-morph #navCreateBtn,body.nav-morph .nav-mid{animation:lgGoo .62s var(--lg-spring)}
+body.editor-open .nav-mid,body.kb-open .nav-mid,body.searching .nav-mid,body.ms-on .nav-mid,
+body:has(.action-menu.open,.sheet.open,.picker.open,.scrim.open,.guide.open,.vs.open,#wn.open,#tour.open,.att-view,input:focus,textarea:focus,[contenteditable=true]:focus) .nav-mid{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+:root[data-glass=lite] body .bottom-nav,:root[data-glass=lite] body .nav-mid{background:var(--glass)!important}
+@media(max-width:380px){body .bottom-nav{width:calc(100vw - 20px)!important}}
+@media(prefers-reduced-motion:reduce){body .bottom-nav,body .bottom-nav .nav-btn,body .nav-mid,body #navCreateBtn{transition:none!important;animation:none!important}}
+</style>
+
+
+<style id="void-18-liquid-all">
+/* VOID 1.8.0 Liquid Glass everywhere. Real blur only on overlays and bars; cards get the same bright edge without blur so scrolling stays smooth. */
+:root{--lgx-sheet:linear-gradient(165deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 38%,rgba(255,255,255,.07)),rgba(20,18,32,.84);
+--lgx-edge:rgba(255,255,255,.26);--lgx-soft:rgba(255,255,255,.15);
+--lgx-sheet-sh:0 30px 70px -20px rgba(0,0,0,.85),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(255,255,255,.1),inset 0 0 26px rgba(255,255,255,.05);
+--lgx-card-sh:0 10px 26px -16px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -1.5px 0 rgba(255,255,255,.07)}
+:root[data-theme=light]{--lgx-sheet:linear-gradient(165deg,rgba(255,255,255,.95),rgba(255,255,255,.7) 40%,rgba(255,255,255,.82)),rgba(255,255,255,.7);
+--lgx-edge:rgba(255,255,255,.95);--lgx-soft:rgba(255,255,255,.8);
+--lgx-sheet-sh:0 26px 60px -22px rgba(60,45,30,.4),inset 0 2px 0 #fff,inset 0 -2px 0 rgba(255,255,255,.7);
+--lgx-card-sh:0 10px 24px -16px rgba(60,45,30,.3),inset 0 1.5px 0 #fff,inset 0 -1.5px 0 rgba(255,255,255,.6)}
+/* overlays: sheets, menus, popups, toolbars */
+body .sheet,body .vs-card,body .action-card,body .guide-card,body .picker-card,body .cs-card,body .action-menu,body .pop,body .format-bar,body .ms-acts{background:var(--lgx-sheet)!important;border:1px solid var(--lgx-edge)!important;box-shadow:var(--lgx-sheet-sh)!important;-webkit-backdrop-filter:blur(24px) saturate(220%) brightness(1.06)!important;backdrop-filter:blur(24px) saturate(220%) brightness(1.06)!important}
+/* cards and tiles: same bright rim and soft underglow, no blur layer */
+body .sg,body .set-page .sg,body .set-page .vault,body .note-card,body .list-row,body .fl-card,body .hx-tile,body .hx-hero,body .recent-card,body #home #recentCard,body .rel,body .empty,body .set-hero,body .set-page .set-hero,body .hs-hero{border-color:var(--lgx-soft)!important;box-shadow:var(--lgx-card-sh)!important}
+/* buttons and chips */
+body .icon-btn,body .screen-head .back,body .pick-opt,body .vs-opt,body .action-icon-btn,body .ms-act,body .seg-mini,body .rel-tag,body .btn:not(.primary){border:1px solid var(--lgx-soft)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 -1.5px 0 rgba(255,255,255,.06)!important}
+:root[data-theme=light] body .icon-btn,:root[data-theme=light] body .screen-head .back,:root[data-theme=light] body .pick-opt,:root[data-theme=light] body .vs-opt,:root[data-theme=light] body .action-icon-btn,:root[data-theme=light] body .ms-act,:root[data-theme=light] body .seg-mini,:root[data-theme=light] body .btn:not(.primary){box-shadow:inset 0 1.5px 0 #fff,inset 0 -1.5px 0 rgba(255,255,255,.6)!important}
+body .btn.primary,body .fab-plus,body .create-btn{box-shadow:0 14px 30px -12px var(--accent-glow),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(255,255,255,.14)!important}
+/* mini player and the Back-up style rows get the rim too */
+body .vp.mini{border:1px solid var(--lgx-edge)!important;box-shadow:0 18px 44px -12px rgba(0,0,0,.7),inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1.5px 0 rgba(255,255,255,.1)!important}
+/* weak-device mode: no blur, solid readable surfaces */
+:root[data-glass=lite][data-theme=dark] body .sheet,:root[data-glass=lite][data-theme=dark] body .vs-card,:root[data-glass=lite][data-theme=dark] body .action-card,:root[data-glass=lite][data-theme=dark] body .guide-card,:root[data-glass=lite][data-theme=dark] body .picker-card,:root[data-glass=lite][data-theme=dark] body .cs-card,:root[data-glass=lite][data-theme=dark] body .action-menu,:root[data-glass=lite][data-theme=dark] body .pop,:root[data-glass=lite][data-theme=dark] body .format-bar,:root[data-glass=lite][data-theme=dark] body .ms-acts{background:#14121e!important}
+:root[data-glass=lite][data-theme=light] body .sheet,:root[data-glass=lite][data-theme=light] body .vs-card,:root[data-glass=lite][data-theme=light] body .action-card,:root[data-glass=lite][data-theme=light] body .guide-card,:root[data-glass=lite][data-theme=light] body .picker-card,:root[data-glass=lite][data-theme=light] body .cs-card,:root[data-glass=lite][data-theme=light] body .action-menu,:root[data-glass=lite][data-theme=light] body .pop,:root[data-glass=lite][data-theme=light] body .format-bar,:root[data-glass=lite][data-theme=light] body .ms-acts{background:#fff!important}
 </style>
 
 </head>
@@ -7184,6 +7249,43 @@ body:has(#editorScreen.open) .imp{right:14px}
 .set-page .vault .vt-acts .btn.primary{background:var(--accent-soft,rgba(150,120,255,.2))!important;border-color:var(--accent-line,rgba(150,120,255,.4))!important;color:var(--accent)!important}
 .set-page .vault .vt-acts .btn .ic{width:19px;height:19px;flex:none}
 </style>
+
+
+<script>
+/* VOID 1.8.0 Liquid Glass dock: collapse on scroll down, melt back on scroll up, drag the capsule with a finger. */
+(function(){try{
+var body=document.body,nav=document.querySelector('.bottom-nav');if(!nav)return;
+var mid=document.createElement('button');mid.type='button';mid.className='nav-mid';mid.setAttribute('aria-label','Show navigation');body.appendChild(mid);
+var min=false,tm=0;
+function active(){return nav.querySelector('.nav-btn.active')||nav.querySelector('.nav-btn')}
+function paint(){var a=active(),u=a&&a.querySelector('use'),t=a&&a.querySelector('small');
+mid.innerHTML='<svg class="ic" aria-hidden="true"><use href="'+(u?u.getAttribute('href'):'#i-home')+'"/></svg><span>'+(t?t.textContent:'')+'</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg>'}
+function set(v){if(v===min)return;min=v;if(v)paint();body.classList.add('nav-morph');body.classList.toggle('nav-min',v);clearTimeout(tm);
+tm=setTimeout(function(){var a=active();if(!v&&a&&window.updateIndicator)window.updateIndicator(a,false);body.classList.remove('nav-morph')},700)}
+mid.addEventListener('click',function(){set(false)});
+var last=new WeakMap(),raf=0;
+document.addEventListener('scroll',function(e){var t=e.target;if(!(t instanceof Element))return;
+if(body.classList.contains('editor-open')||body.classList.contains('searching')||body.classList.contains('ms-on'))return;
+if(t.closest('.sheet,.cs,.guide,.picker,.att-view,.vp'))return;
+var top=t.scrollTop,prev=last.has(t)?last.get(t):top;last.set(t,top);var d=top-prev;
+if(top<28){if(min)set(false);return}
+if(d>7)set(true);else if(d<-7)set(false)},{capture:true,passive:true});
+var dr=null;
+nav.addEventListener('pointerdown',function(e){if(min||(e.button&&e.button>0))return;var ind=document.getElementById('navIndicator');if(!ind||!active())return;dr={x0:e.clientX,id:e.pointerId,on:false,ind:ind,near:null}});
+nav.addEventListener('pointermove',function(e){if(!dr)return;
+if(!dr.on){if(Math.abs(e.clientX-dr.x0)<8)return;dr.on=true;try{nav.setPointerCapture(dr.id)}catch(_){}nav.classList.add('lg-drag');dr.ind.style.transition='none'}
+var btns=[].slice.call(nav.querySelectorAll('.nav-btn')),nr=nav.getBoundingClientRect(),pad=parseFloat(getComputedStyle(dr.ind).left)||7,w=btns[0].getBoundingClientRect().width,
+maxX=btns[btns.length-1].getBoundingClientRect().left-nr.left-pad-(nav.clientLeft||0),x=Math.max(-6,Math.min(maxX+6,e.clientX-nr.left-pad-w/2));
+dr.ind.style.width=w+'px';dr.ind.style.transform='translateX('+x+'px) scale(1.14,.92)';
+var best=null,bd=1e9;btns.forEach(function(b){var r=b.getBoundingClientRect(),dd=Math.abs(e.clientX-(r.left+r.width/2));if(dd<bd){bd=dd;best=b}});
+if(best!==dr.near){if(dr.near)dr.near.classList.remove('lg-near');dr.near=best;best.classList.add('lg-near')}});
+function end(cancel){if(!dr)return;var d=dr;dr=null;if(!d.on)return;nav.classList.remove('lg-drag');d.ind.style.transition='';
+nav.querySelectorAll('.lg-near').forEach(function(b){b.classList.remove('lg-near')});
+if(d.near&&!cancel&&d.near!==active())d.near.click();else if(window.updateIndicator&&active())window.updateIndicator(active(),true);
+var sw=function(ev){ev.stopPropagation();ev.preventDefault()};window.addEventListener('click',sw,true);setTimeout(function(){window.removeEventListener('click',sw,true)},80)}
+nav.addEventListener('pointerup',function(){end(false)});nav.addEventListener('pointercancel',function(){end(true)});
+}catch(x){}})();
+</script>
 
 </body>
 </html>
