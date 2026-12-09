@@ -26,9 +26,9 @@ try{
   if(m) m.setAttribute('content', t === 'light' ? '#f4f1ec' : '#040406');
 }catch(e){}
 try{
-  var g = localStorage.getItem('void.glass') === 'lite' ? 'lite' : 'auto';
+  var g = localStorage.getItem('void.glass') === 'full' ? 'full' : 'auto';
   var low = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || matchMedia('(prefers-reduced-transparency: reduce)').matches;
-  document.documentElement.setAttribute('data-glass', g === 'lite' || (g === 'auto' && low) ? 'lite' : 'full');
+  document.documentElement.setAttribute('data-glass', g === 'auto' && low ? 'lite' : 'full');
 }catch(e){}
 </script>
 <script>
@@ -62,10 +62,10 @@ if(mq('standalone')||mq('fullscreen')||mq('minimal-ui')||mq('window-controls-ove
   color-scheme:dark;
   --bg:#040406;
   --bg-2:#08080c;
-  --surface:rgba(22,22,30,.72);
-  --surface-2:rgba(30,30,42,.6);
-  --surface-3:rgba(40,40,55,.7);
-  --glass:rgba(16,16,24,.72);
+  --surface:rgba(22,22,30,.88);
+  --surface-2:rgba(30,30,42,.8);
+  --surface-3:rgba(40,40,55,.88);
+  --glass:rgba(16,16,24,.9);
   --glass-line:rgba(255,255,255,.09);
   --card-top:rgba(30,28,44,.78);
   --card-bot:rgba(12,12,20,.88);
@@ -109,10 +109,10 @@ if(mq('standalone')||mq('fullscreen')||mq('minimal-ui')||mq('window-controls-ove
   color-scheme:light;
   --bg:#f4f1ec;
   --bg-2:#faf7f1;
-  --surface:rgba(255,255,255,.7);
-  --surface-2:rgba(255,255,255,.5);
-  --surface-3:rgba(240,236,228,.8);
-  --glass:rgba(250,248,243,.82);
+  --surface:rgba(255,255,255,.88);
+  --surface-2:rgba(255,255,255,.74);
+  --surface-3:rgba(240,236,228,.9);
+  --glass:rgba(250,248,243,.92);
   --glass-line:rgba(60,45,30,.1);
   --card-top:rgba(255,255,255,.88);
   --card-bot:rgba(248,244,236,.92);
@@ -1549,8 +1549,8 @@ body{padding-bottom:0}
 .wp-rf:active{transform:scale(.9)}.wp-rf.spin .ic{animation:ptrSpin .8s linear infinite}
 
 /* ============ VOID 1.0 - REBUILD (supersedes earlier skins) ============ */
-:root[data-theme=dark]{--lq-bg:rgba(20,18,30,.74);--lq-hi:rgba(255,255,255,.17);--lq-edge:rgba(255,255,255,.14);--lq-card:rgba(255,255,255,.055)}
-:root[data-theme=light]{--lq-bg:rgba(255,255,255,.82);--lq-hi:rgba(255,255,255,.9);--lq-edge:rgba(20,10,50,.1);--lq-card:rgba(255,255,255,.7)}
+:root[data-theme=dark]{--lq-bg:rgba(20,18,30,.95);--lq-hi:rgba(255,255,255,.17);--lq-edge:rgba(255,255,255,.14);--lq-card:rgba(255,255,255,.09)}
+:root[data-theme=light]{--lq-bg:rgba(255,255,255,.96);--lq-hi:rgba(255,255,255,.9);--lq-edge:rgba(20,10,50,.1);--lq-card:rgba(255,255,255,.7)}
 /* --- navigation: filled liquid pill --- */
 /* --- popups: detached floating glass panels --- */
 .sheet,.vs-card,.action-card,.guide-card{background:linear-gradient(160deg,var(--lq-hi),rgba(255,255,255,0) 42%),var(--lq-bg)!important;border:1px solid var(--lq-edge)!important;border-radius:34px!important;box-shadow:0 28px 70px -18px rgba(0,0,0,.85),inset 0 1px 0 var(--lq-hi)!important;-webkit-backdrop-filter:blur(26px) saturate(180%)!important;backdrop-filter:blur(26px) saturate(180%)!important}
@@ -2629,7 +2629,7 @@ html,body{overscroll-behavior:none}
           <div class="appearance-mode"><span class="appearance-mode-icon" id="appearanceModeIcon">☾</span><span><b id="appearanceModeTitle">Dark mode</b><small id="themeHint">Deep focus, low-glare surfaces</small></span></div>
           <button class="mode-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Dark mode"><span></span></button>
         </div>
-        <div class="pref-row"><span>Glass</span><div class="seg-mini" id="prefGlass"><button type="button" data-g="auto">Auto</button><button type="button" data-g="lite">Lite</button></div></div>
+        <div class="pref-row"><span>Glass</span><div class="seg-mini" id="prefGlass"><button type="button" data-g="auto">Auto</button><button type="button" data-g="full">Full</button></div></div>
       </div>
 
       <h3 class="group">Notes preferences</h3>
@@ -5572,7 +5572,7 @@ syncNav();
     const html = '<div class="ag">' + items.map(([a, i]) => `<div class="ag-t" data-i="${i}">${a.kind === 'image' || a.kind === 'video' ? `<img alt="" data-id="${a.id}">` : `<span class="ag-ph">${ic(k === 'audio' ? 'audio' : 'file')}<small>${safe(a.name || lab)}</small></span>`}${a.kind === 'video' ? `<span class="ag-k">${durT(a.dur) || '▶'}</span>` : a.kind === 'audio' ? `<span class="ag-k">${durT(a.dur)}</span>` : a.kind === 'file' ? `<span class="ag-k">${safe(extOf(a.name).slice(0, 4).toUpperCase() || 'FILE')}</span>` : ''}<button type="button" class="ag-x" data-x="${i}" aria-label="Remove">${ic('x')}</button></div>`).join('') + '</div>';
     const open = bd => { bd.dataset.grid = k; bd.innerHTML = html; bd.querySelectorAll('img').forEach(async im => { try { const r = await get(im.dataset.id); if (r) { im.onerror = () => im.remove(); im.src = urlOf(r.thumb || r.blob); } } catch {} }); };
     if (keep) open(window.__csheet.body());
-    else window.__csheet.show({ title: lab + ' · ' + items.length, html: '', tall: true, onOpen: bd => { open(bd); bd.onclick = e => { const x = e.target.closest('[data-x]'); if (x) { cur.splice(+x.dataset.x, 1); render(); $('#noteBody').dispatchEvent(new Event('input', { bubbles: true })); return; } const t = e.target.closest('[data-i]'); if (t) view(cur[+t.dataset.i]); }; }, onClose: () => { const bd = window.__csheet.body(); delete bd.dataset.grid; bd.onclick = null; } });
+    else window.__csheet.show({ title: lab + ' · ' + items.length, html: '', tall: true, onOpen: bd => { open(bd); bd.onclick = e => { const x = e.target.closest('[data-x]'); if (x) { cur.splice(+x.dataset.x, 1); render(); $('#noteBody').dispatchEvent(new Event('input', { bubbles: true })); return; } const t = e.target.closest('[data-i]'); if (t) { const at = cur[+t.dataset.i]; window.__csheet.close(); view(at); } }; }, onClose: () => { const bd = window.__csheet.body(); delete bd.dataset.grid; bd.onclick = null; } });
   }
   area.addEventListener('click', e => { const c = e.target.closest('[data-k]'); if (c) grid(c.dataset.k); });
   function saveBlob(blob, name) { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name || 'file'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000); toast('Download started'); }
@@ -6783,7 +6783,7 @@ window.__info=function(text){return '<button type="button" class="info-i" data-t
 })()</script>
 <script>(function(){
 try{var sp=document.getElementById("prefMini");if(sp){var cur=localStorage.getItem("void.mini.snap")==="edge"?"edge":"free";var paint=function(){sp.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.m===cur)})};paint();sp.addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;cur=b.dataset.m;try{localStorage.setItem("void.mini.snap",cur)}catch(x){}paint()})}}catch(x){}
-try{var gp=document.getElementById("prefGlass");if(gp){var gcur=localStorage.getItem("void.glass")==="lite"?"lite":"auto";var gpaint=function(){gp.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.g===gcur)})};var gapply=function(){var d=document.documentElement,low=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||matchMedia("(prefers-reduced-transparency: reduce)").matches;d.setAttribute("data-glass",gcur==="lite"||(gcur==="auto"&&low)?"lite":"full")};gpaint();gp.addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b)return;gcur=b.dataset.g;try{localStorage.setItem("void.glass",gcur)}catch(x){}gpaint();gapply()})}}catch(x){}
+try{var gp=document.getElementById("prefGlass");if(gp){var gcur=localStorage.getItem("void.glass")==="full"?"full":"auto";var gpaint=function(){gp.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.g===gcur)})};var gapply=function(){var d=document.documentElement,low=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||matchMedia("(prefers-reduced-transparency: reduce)").matches;d.setAttribute("data-glass",gcur==="auto"&&low?"lite":"full")};gpaint();gp.addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b)return;gcur=b.dataset.g;try{localStorage.setItem("void.glass",gcur)}catch(x){}gpaint();gapply()})}}catch(x){}
 /* v1.7.4 note backgrounds. Static CSS gradients painted once behind the editor. No layers, filters or animation. */
 try{localStorage.removeItem('void.wp.v1')}catch(e){}document.documentElement.removeAttribute('data-wp');
 var KEY='void.edbg.v1',ed=document.getElementById('editorScreen'),bar=document.getElementById('formatBar');if(!ed||!bar)return;
@@ -7176,8 +7176,13 @@ body:has(#editorScreen.open) .imp{right:14px}
 :root[data-glass=lite] .ap-bg{display:none}
 /* ============ Glass: Lite turns off live backdrop blur everywhere (Auto does this on low-end devices) ============ */
 :root[data-glass=lite] *,:root[data-glass=lite] *::before,:root[data-glass=lite] *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-:root[data-glass=lite] .bottom-nav,:root[data-glass=lite] .format-bar,:root[data-glass=lite] .ms-acts{background-color:color-mix(in srgb,var(--bg) 88%,transparent)!important}
-:root[data-glass=lite] .sheet,:root[data-glass=lite] .vs-card,:root[data-glass=lite] .action-card,:root[data-glass=lite] .guide-card,:root[data-glass=lite] .picker-card{background-color:var(--sheet)!important}
+:root[data-glass=lite][data-theme=dark]{--lq-bg:#14121e;--lq-card:#201d2c;--surface:#181822;--surface-2:#1e1e2a;--surface-3:#282837;--glass:#101018}
+:root[data-glass=lite][data-theme=light]{--lq-bg:#ffffff;--lq-card:#f4f1ec;--surface:#ffffff;--surface-2:#f6f3ee;--surface-3:#eeeae2;--glass:#faf8f3}
+/* storage actions: 2x2 buttons, readable, no overlap */
+.set-page .vault .vt-acts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:14px 16px 0!important;border-top:0!important}
+.set-page .vault .vt-acts .btn,.set-page .vault .vt-acts .btn.primary{grid-column:auto!important;flex-direction:row!important;justify-content:center!important;gap:8px!important;height:54px!important;min-height:54px!important;padding:0 10px!important;border-radius:18px!important;font-size:14px!important;font-weight:800!important;white-space:nowrap;overflow:hidden;background:var(--lq-card)!important;border:1px solid var(--lq-edge)!important;color:var(--text)!important;border-top:1px solid var(--lq-edge)!important}
+.set-page .vault .vt-acts .btn.primary{background:var(--accent-soft,rgba(150,120,255,.2))!important;border-color:var(--accent-line,rgba(150,120,255,.4))!important;color:var(--accent)!important}
+.set-page .vault .vt-acts .btn .ic{width:19px;height:19px;flex:none}
 </style>
 
 </body>
