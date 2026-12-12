@@ -1,16 +1,21 @@
 {
-  "version": "1.8.1",
-  "type": "fix",
-  "date": "2026-12-09",
+  "version": "1.9.0",
+  "type": "minor",
+  "date": "2026-12-11",
   "notes": [
-    "Liquid Glass now covers the whole app: sheets, menus, popups, cards, buttons and the mini player",
-    "Bright glass rims and soft glow in dark and light themes",
-    "Blur only on popups and bars so scrolling stays smooth"
+    "New Customize page in Settings: liquid glass on or off, glass style, quality, dock and tab options, performance and animations",
+    "Personalize: accent colors, fonts and wallpapers (including your own photo)",
+    "App lock with a PIN and fingerprint, plus lock single notes",
+    "Reminders, a tools sheet with tables, code blocks and a Markdown preview with tappable checklists",
+    "Sketch pad and voice notes you can add to any note",
+    "Smart filters on Notes, Markdown and ZIP export, and automatic backup copies",
+    "Home: writing streak, daily note, calendar and a focus timer",
+    "Player tools: sleep timer, equalizer and an audio library with play all"
   ],
   "files": [
     {
       "path": "index.html",
-      "sha256": "be4873c27e0a9924bc3927cf192d4366db85433df86bef44812095cc88fa4ac9"
+      "sha256": "069ed7d118bf2265b841d615f48f1c63a22004aea6185b334a43f6f43967dca2"
     },
     {
       "path": "manifest.webmanifest",
@@ -34,6 +39,16 @@
     }
   ],
   "history": [
+    {
+      "version": "1.8.1",
+      "type": "fix",
+      "date": "2026-12-09",
+      "notes": [
+        "Liquid Glass now covers the whole app: sheets, menus, popups, cards, buttons and the mini player",
+        "Bright glass rims and soft glow in dark and light themes",
+        "Blur only on popups and bars so scrolling stays smooth"
+      ]
+    },
     {
       "version": "1.8.0",
       "type": "minor",
